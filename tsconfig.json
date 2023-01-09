@@ -13,7 +13,18 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "preserve",
-    "incremental": true
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@redux/*": [ "redux/*" ],
+      "@component/*": [ "component/*" ],
+      "@styles/*": [ "styles/*" ],
+      "@lib/*": [ "lib/*" ],
+      "@schema/*": [ "schema/*" ],
+      "@utils/*": [ "utils/*" ],
+      "@hooks/*": [ "hooks/*" ],
+      "@api/*": [ "api/*" ],
+    }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
   "exclude": ["node_modules"]
