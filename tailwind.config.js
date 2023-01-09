@@ -11,6 +11,5 @@ module.exports = {
     require('@tailwindcss/forms'),
     require('tw-elements/dist/plugin')
 
-
   ],
 }

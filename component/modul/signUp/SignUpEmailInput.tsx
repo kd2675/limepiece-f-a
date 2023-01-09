@@ -1,5 +1,6 @@
 import React from 'react'
 import { UseFormRegisterReturn } from 'react-hook-form'
+import BasicCheckBtn from '@component/modul/common/BasicCheckBtn'
 
 type PropsType = {
 	register: UseFormRegisterReturn
@@ -8,7 +9,7 @@ type PropsType = {
 const SignUpEmailInput = (props: PropsType) => {
 	return (
 		<>
-			<div className="col-span-6 sm:col-span-6">
+			<div className="col-span-4 sm:col-span-4">
 				<label htmlFor="email" className="block text-sm font-medium text-gray-700">
 					email
 				</label>
@@ -20,6 +21,7 @@ const SignUpEmailInput = (props: PropsType) => {
 					{...props.register}
 				/>
 			</div>
+			<BasicCheckBtn checkPromise={() => {}}></BasicCheckBtn>
 		</>
 	)
 }
