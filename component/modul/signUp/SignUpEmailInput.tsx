@@ -1,27 +1,31 @@
-import React from 'react'
-import { UseFormRegisterReturn } from 'react-hook-form'
+import React, { useEffect, useState } from 'react'
+import { useFormContext, UseFormRegisterReturn } from 'react-hook-form'
 import BasicCheckBtn from '@component/modul/common/BasicCheckBtn'
+import BasicInput from '@component/modul/common/BasicInput'
+import {selSignUpEmailCheck} from "@api/signUp";
+import {UseFormReturn} from "react-hook-form/dist/types";
+import {SignUpRegisterSchemaType} from "@schema/signUp";
 
 type PropsType = {
-	register: UseFormRegisterReturn
+	register: UseFormRegisterReturn<keyof SignUpRegisterSchemaType>
 }
 
 const SignUpEmailInput = (props: PropsType) => {
+	const { getValues } = useFormContext<SignUpRegisterSchemaType>()
+
+	const check = async () => {
+		await selSignUpEmailCheck(getValues('userEmail'));
+	}
+
 	return (
 		<>
 			<div className="col-span-4 sm:col-span-4">
 				<label htmlFor="email" className="block text-sm font-medium text-gray-700">
 					email
 				</label>
-				<input
-					type="text"
-					id="email"
-					autoComplete="email"
-					className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-					{...props.register}
-				/>
+				<BasicInput id={'email'} autoComplete={'email'} register={props.register}></BasicInput>
 			</div>
-			<BasicCheckBtn checkPromise={() => {}}></BasicCheckBtn>
+			<BasicCheckBtn checkPromise={() => {check()}}></BasicCheckBtn>
 		</>
 	)
 }

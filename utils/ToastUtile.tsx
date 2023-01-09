@@ -26,7 +26,11 @@ const ToastUtils = () => {
 		}
 	}, [toast])
 
-	return <>{toast.length > 0 && <ToastPop msg={toast[0].msg}></ToastPop>}</>
+	const closeCallback = () => {
+		dispatch(toastActions.deleteToast());
+	}
+
+	return <>{toast.length > 0 && <ToastPop msg={toast[0].msg} closeCallback={closeCallback}></ToastPop>}</>
 }
 
 export default ToastUtils

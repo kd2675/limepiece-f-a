@@ -1,8 +1,10 @@
 import React from 'react'
 import { UseFormRegisterReturn } from 'react-hook-form'
+import BasicInput from "@component/modul/common/BasicInput";
+import {SignUpRegisterSchemaType} from "@schema/signUp";
 
 type PropsType = {
-	register: UseFormRegisterReturn
+	register: UseFormRegisterReturn<keyof SignUpRegisterSchemaType>
 }
 
 const SignUpNameInput = (props: PropsType) => {
@@ -12,13 +14,8 @@ const SignUpNameInput = (props: PropsType) => {
 				<label htmlFor="name" className="block text-sm font-medium text-gray-700">
 					name
 				</label>
-				<input
-					type="text"
-					id="name"
-					autoComplete="name"
-					className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-					{...props.register}
-				/>
+				<BasicInput id={'name'} autoComplete={"off"} register={props.register}></BasicInput>
+
 			</div>
 		</>
 	)

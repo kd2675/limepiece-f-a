@@ -1,9 +1,11 @@
 import React from 'react'
 import { UseFormRegisterReturn } from 'react-hook-form'
-import BasicCheckBtn from "@component/modul/common/BasicCheckBtn";
+import BasicCheckBtn from '@component/modul/common/BasicCheckBtn'
+import BasicInput from '@component/modul/common/BasicInput'
+import {SignUpRegisterSchemaType} from "@schema/signUp";
 
 type PropsType = {
-	register: UseFormRegisterReturn
+	register: UseFormRegisterReturn<keyof SignUpRegisterSchemaType>
 }
 
 const SignUpNickInput = (props: PropsType) => {
@@ -13,15 +15,9 @@ const SignUpNickInput = (props: PropsType) => {
 				<label htmlFor="nickName" className="block text-sm font-medium text-gray-700">
 					닉네임
 				</label>
-				<input
-					type="text"
-					id="nickName"
-					autoComplete="nickName"
-					className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-					{...props.register}
-				/>
+				<BasicInput id={'nickName'} autoComplete={'nickName'} register={props.register}></BasicInput>
 			</div>
-			<BasicCheckBtn checkPromise={()=>{}}></BasicCheckBtn>
+			<BasicCheckBtn checkPromise={() => {}}></BasicCheckBtn>
 		</>
 	)
 }

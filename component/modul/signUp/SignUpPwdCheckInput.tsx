@@ -1,8 +1,10 @@
 import React from 'react'
 import { UseFormRegisterReturn } from 'react-hook-form'
+import BasicInput from '@component/modul/common/BasicInput'
+import {SignUpRegisterSchemaType} from "@schema/signUp";
 
 type PropsType = {
-	register: UseFormRegisterReturn
+	register: UseFormRegisterReturn<keyof SignUpRegisterSchemaType>
 }
 
 const SignUpPwdCheckInput = (props: PropsType) => {
@@ -10,15 +12,9 @@ const SignUpPwdCheckInput = (props: PropsType) => {
 		<>
 			<div className="col-span-6 sm:col-span-6">
 				<label htmlFor="passwordCheck" className="block text-sm font-medium text-gray-700">
-					passwordCheck
+					pwdCheck
 				</label>
-				<input
-					type="text"
-					id="passwordCheck"
-					autoComplete="off"
-					className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-					{...props.register}
-				/>
+				<BasicInput id={'pwdCheck'} autoComplete={'pwdCheck'} register={props.register}></BasicInput>
 			</div>
 		</>
 	)

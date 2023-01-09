@@ -2,13 +2,14 @@ import React, { ReactNode } from 'react'
 
 type PropsType = {
 	msg: ReactNode | string
+	closeCallback: ()=>void
 }
 const ToastPop = (props: PropsType) => {
 	return (
 		<>
 			<div className="fixed" style={{ margin: '0 auto', left: '0', right: '0', top: '40%' }}>
 				<div
-					className="bg-white shadow-lg mx-auto w-96 max-w-full text-sm pointer-events-auto bg-clip-padding rounded-lg block"
+					className="bg-white shadow-lg mx-auto w-60 max-w-full text-sm pointer-events-auto bg-clip-padding rounded-lg block"
 					id="static-example"
 					role="alert"
 					aria-live="assertive"
@@ -23,6 +24,7 @@ const ToastPop = (props: PropsType) => {
 								className=" btn-close box-content w-4 h-4 ml-2 text-black border-none rounded-none opacity-50 focus:shadow-none focus:outline-none focus:opacity-100 hover:text-black hover:opacity-75 hover:no-underline"
 								data-mdb-dismiss="toast"
 								aria-label="Close"
+								onClick={props.closeCallback}
 							></button>
 						</div>
 					</div>
