@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Toast } from '../redux/types/toastType'
 import { SetStateAction, useEffect, useRef } from 'react'
 import { RootState } from '../redux/store/store'
-import { toastActions } from '@redux/reducers/toast'
+import { toastActions } from '@redux/reducers/toast/index'
 import ToastPop from '@component/modul/toast/toastPop'
 
 const ToastUtils = () => {

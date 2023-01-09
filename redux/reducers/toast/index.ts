@@ -2,9 +2,9 @@
 // 슬라이스를 생성해준다.
 
 import { createSlice, PayloadAction, createAsyncThunk, AnyAction } from '@reduxjs/toolkit';
-import { RootState } from '../store/store';
-import {Toast} from "../types/toastType";
+
 import {v4} from "uuid";
+import {Toast} from "@redux/types/toastType";
 
 // initialState 타입 정의
 // export interface CounterState {

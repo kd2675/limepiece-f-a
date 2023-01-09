@@ -11,10 +11,10 @@ const SignUpNameInput = (props: PropsType) => {
 	return (
 		<>
 			<div className="col-span-2 sm:col-span-2">
-				<label htmlFor="name" className="block text-sm font-medium text-gray-700">
+				<label htmlFor="userName" className="block text-sm font-medium text-gray-700">
 					name
 				</label>
-				<BasicInput id={'name'} autoComplete={"off"} register={props.register}></BasicInput>
+				<BasicInput id={'userName'} autoComplete={"off"} register={props.register}></BasicInput>
 
 			</div>
 		</>

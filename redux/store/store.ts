@@ -6,12 +6,14 @@
 import { configureStore, Reducer, AnyAction, ThunkAction, Action, CombinedState, getDefaultMiddleware } from '@reduxjs/toolkit';
 import { HYDRATE, createWrapper } from 'next-redux-wrapper';
 import { combineReducers } from 'redux';
-import toast from '../reducers/toast';
-import {Toast} from "../types/toastType";
+import toast from '../reducers/toast/index';
+import {Toast} from "@redux/types/toastType";
+import signUp, {signUpReducerType} from "@redux/reducers/signUp";
 
 // ### 리듀서 State 타입 정의
 export interface ReducerStates {
     toast: Toast[];
+    signUp: signUpReducerType
 }
 
 // ### 루트 리듀서 생성
@@ -27,7 +29,8 @@ const rootReducer = (state: ReducerStates, action: AnyAction): CombinedState<Red
         // 슬라이스 통합
         default: {
             const combinedReducer = combineReducers({
-                toast
+                toast,
+                signUp
             });
             return combinedReducer(state, action);
         }

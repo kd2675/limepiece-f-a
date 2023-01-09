@@ -1,8 +1,8 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import { FormProvider, SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form'
 import { SignUpRegisterSchema, SignUpRegisterSchemaType } from '@schema/signUp'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { toastActions } from '@redux/reducers/toast'
+import { toastActions } from '@redux/reducers/toast/index'
 import { useDispatch } from 'react-redux'
 import SignUpEmailInput from '@component/modul/signUp/SignUpEmailInput'
 import SignUpPwdInput from '@component/modul/signUp/SignUpPwdInput'
@@ -11,6 +11,7 @@ import SignUpNameInput from '@component/modul/signUp/SignUpNameInput'
 import SignUpPhoneInput from '@component/modul/signUp/SignUpPhoneInput'
 import SignUpNickInput from '@component/modul/signUp/SignUpNickInput'
 import { insSignUp } from '@api/signUp'
+import {signUpActions} from "@redux/reducers/signUp";
 
 const SignUp = () => {
 	const dispatch = useDispatch()
@@ -38,6 +39,11 @@ const SignUp = () => {
 
 		dispatch(toastActions.addToast({ msg: value.message }))
 	}
+
+	useEffect(()=>{
+		dispatch(signUpActions.setEmailCheckYn('n'))
+		dispatch(signUpActions.setNickCheckYn('n'))
+	}, [])
 
 	return (
 		<>

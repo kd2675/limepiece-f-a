@@ -11,10 +11,10 @@ const SignUpPwdCheckInput = (props: PropsType) => {
 	return (
 		<>
 			<div className="col-span-6 sm:col-span-6">
-				<label htmlFor="passwordCheck" className="block text-sm font-medium text-gray-700">
+				<label htmlFor="userPwdCheck" className="block text-sm font-medium text-gray-700">
 					pwdCheck
 				</label>
-				<BasicInput id={'pwdCheck'} autoComplete={'pwdCheck'} register={props.register}></BasicInput>
+				<BasicInput id={'userPwdCheck'} autoComplete={'off'} register={props.register}></BasicInput>
 			</div>
 		</>
 	)
