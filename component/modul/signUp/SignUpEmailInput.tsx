@@ -23,15 +23,16 @@ const SignUpEmailInput = (props: PropsType) => {
 	const check = async () => {
 		let values = getValues('userEmail')
 		if (values.length > 0) {
-			let { data } = await selSignUpEmailCheck(getValues('userEmail'))
-			if (data == 1) {
+			let res = await selSignUpEmailCheck(getValues('userEmail'))
+			console.log(res);
+			if (res.data == 1) {
 				dispatch(signUpActions.setEmailCheckYn('y'))
 				dispatch(toastActions.addToast({ msg: '사용 가능한 이메일입니다.' }))
 			} else {
 				dispatch(toastActions.addToast({ msg: '중복된 이메일입니다.' }))
 			}
 		} else {
-			dispatch(toastActions.addToast({ msg: '닉네임을 입력해주세요' }))
+			dispatch(toastActions.addToast({ msg: '이메일을 입력해주세요' }))
 		}
 	}
 
