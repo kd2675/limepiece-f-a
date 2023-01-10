@@ -35,13 +35,19 @@ const SignUpEmailInput = (props: PropsType) => {
 		}
 	}
 
+	const onChange = () => {
+		if (emailCheckYn === 'y') {
+			dispatch(signUpActions.setEmailCheckYn('n'))
+		}
+	}
+
 	return (
 		<>
 			<div className="col-span-4 sm:col-span-4">
 				<label htmlFor="email" className="block text-sm font-medium text-gray-700">
 					email
 				</label>
-				<BasicInput id={'userEmail'} autoComplete={'userEmail'} register={props.register}></BasicInput>
+				<BasicInput id={'userEmail'} autoComplete={'userEmail'} register={props.register} onChange={onChange}></BasicInput>
 			</div>
 			<BasicCheckBtn
 				checkPromise={() => {

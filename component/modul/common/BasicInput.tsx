@@ -6,6 +6,7 @@ type PropsType = {
 	id: string
 	autoComplete: string
 	register: UseFormRegisterReturn<keyof SignUpRegisterSchemaType>
+	onChange?: ()=>void
 }
 
 const BasicInput = (props: PropsType) => {
@@ -36,6 +37,9 @@ const BasicInput = (props: PropsType) => {
 					if (formStateData == 'error') {
 						await setFormStateData('default')
 						clearErrors(props.register.name)
+					}
+					if (props.onChange) {
+						props.onChange();
 					}
 				}}
 				onFocus={async (e) => {
