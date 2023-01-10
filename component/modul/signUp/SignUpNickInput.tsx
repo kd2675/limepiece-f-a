@@ -5,9 +5,9 @@ import BasicInput from '@component/modul/common/BasicInput'
 import { SignUpRegisterSchemaType } from '@schema/signUp'
 import { selSignUpEmailCheck, selSignUpNickCheck } from '@api/signUp'
 import { signUpActions } from '@redux/reducers/signUp'
-import {useDispatch, useSelector} from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { toastActions } from '@redux/reducers/toast'
-import {RootState} from "@redux/store/store";
+import { RootState } from '@redux/store/store'
 
 type PropsType = {
 	register: UseFormRegisterReturn<keyof SignUpRegisterSchemaType>
@@ -41,10 +41,7 @@ const SignUpNickInput = (props: PropsType) => {
 	return (
 		<>
 			<div className="col-span-4 sm:col-span-4">
-				<label htmlFor="userNick" className="block text-sm font-medium text-gray-700">
-					닉네임
-				</label>
-				<BasicInput id={'userNick'} autoComplete={'off'} register={props.register} onChange={onChange}></BasicInput>
+				<BasicInput id={'userNick'} type={'text'} labelName={'닉네임'} autoComplete={'off'} register={props.register} onChange={onChange}></BasicInput>
 			</div>
 			<BasicCheckBtn
 				checkPromise={() => {

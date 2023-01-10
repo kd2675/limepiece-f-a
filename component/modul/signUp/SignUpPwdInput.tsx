@@ -12,10 +12,7 @@ const SignUpPwdInput = (props: PropsType) => {
 	return (
 		<>
 			<div className="col-span-6 sm:col-span-6">
-				<label htmlFor="userPwd" className="block text-sm font-medium text-gray-700">
-					password
-				</label>
-				<BasicInput id={'userPwd'} autoComplete={"off"} register={props.register}></BasicInput>
+				<BasicInput id={'userPwd'} type={'password'} labelName={'패스워드'} placeholder={'*********'} autoComplete={"off"} register={props.register}></BasicInput>
 			</div>
 		</>
 	)

@@ -11,10 +11,7 @@ const SignUpPhoneInput = (props: PropsType) => {
 	return (
 		<>
 			<div className="col-span-4">
-				<label htmlFor="userPhone" className="block text-sm font-medium text-gray-700">
-					phone
-				</label>
-				<BasicInput id={'userPhone'} autoComplete={'off'} register={props.register}></BasicInput>
+				<BasicInput id={'userPhone'} type={'tel'} labelName={'전화번호'} autoComplete={'off'} register={props.register}></BasicInput>
 			</div>
 		</>
 	)

@@ -4,7 +4,7 @@ import {useRouter} from "next/router";
 const Index = () => {
     let router = useRouter();
     useEffect(()=>{
-        router.push('/signup')
+        router.push('/login')
     }, [])
     return (
         <div>

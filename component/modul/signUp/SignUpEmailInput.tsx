@@ -5,10 +5,10 @@ import BasicInput from '@component/modul/common/BasicInput'
 import { selSignUpEmailCheck } from '@api/signUp'
 import { UseFormReturn } from 'react-hook-form/dist/types'
 import { SignUpRegisterSchemaType } from '@schema/signUp'
-import {useDispatch, useSelector} from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { signUpActions } from '@redux/reducers/signUp'
 import { toastActions } from '@redux/reducers/toast'
-import {RootState} from "@redux/store/store";
+import { RootState } from '@redux/store/store'
 
 type PropsType = {
 	register: UseFormRegisterReturn<keyof SignUpRegisterSchemaType>
@@ -17,7 +17,7 @@ type PropsType = {
 const SignUpEmailInput = (props: PropsType) => {
 	let dispatch = useDispatch()
 
-	let emailCheckYn = useSelector((state: RootState) => state.signUp.emailCheckYn);
+	let emailCheckYn = useSelector((state: RootState) => state.signUp.emailCheckYn)
 	const { getValues } = useFormContext<SignUpRegisterSchemaType>()
 
 	const check = async () => {
@@ -44,10 +44,7 @@ const SignUpEmailInput = (props: PropsType) => {
 	return (
 		<>
 			<div className="col-span-4 sm:col-span-4">
-				<label htmlFor="email" className="block text-sm font-medium text-gray-700">
-					email
-				</label>
-				<BasicInput id={'userEmail'} autoComplete={'userEmail'} register={props.register} onChange={onChange}></BasicInput>
+				<BasicInput id={'userEmail'} type={'text'} labelName={'이메일'} placeholder={'email'} autoComplete={'userEmail'} register={props.register} onChange={onChange}></BasicInput>
 			</div>
 			<BasicCheckBtn
 				checkPromise={() => {
