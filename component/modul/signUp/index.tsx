@@ -3,7 +3,7 @@ import { FormProvider, SubmitErrorHandler, SubmitHandler, useForm } from 'react-
 import { SignUpRegisterSchema, SignUpRegisterSchemaType } from '@schema/signUp'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { toastActions } from '@redux/reducers/toast/index'
-import { useDispatch } from 'react-redux'
+import {useDispatch, useSelector} from 'react-redux'
 import SignUpEmailInput from '@component/modul/signUp/SignUpEmailInput'
 import SignUpPwdInput from '@component/modul/signUp/SignUpPwdInput'
 import SignUpPwdCheckInput from '@component/modul/signUp/SignUpPwdCheckInput'
@@ -12,9 +12,13 @@ import SignUpPhoneInput from '@component/modul/signUp/SignUpPhoneInput'
 import SignUpNickInput from '@component/modul/signUp/SignUpNickInput'
 import { insSignUp } from '@api/signUp'
 import {signUpActions} from "@redux/reducers/signUp";
+import {RootState} from "@redux/store/store";
 
 const SignUp = () => {
 	const dispatch = useDispatch()
+
+	let emailCheckYn = useSelector((state: RootState) => state.signUp.emailCheckYn);
+	let nickCheckYn = useSelector((state: RootState) => state.signUp.nickCheckYn);
 
 	const methods = useForm<SignUpRegisterSchemaType>({
 		resolver: yupResolver(SignUpRegisterSchema),
@@ -30,8 +34,16 @@ const SignUp = () => {
 	const nickRegister = methods.register('userNick')
 
 	const submitHandler: SubmitHandler<SignUpRegisterSchemaType> = async (data) => {
-		console.log('submitData : ', data)
-		await insSignUp(data)
+		if (emailCheckYn === 'y' && nickCheckYn === 'y') {
+			await insSignUp(data);
+			dispatch(toastActions.addToast({msg: '가입이 완료되었습니다.'}));
+		} else if(emailCheckYn === 'y') {
+			dispatch(toastActions.addToast({msg:'닉네임 중복체크를 해주세요'}))
+		} else if (nickCheckYn === 'y') {
+			dispatch(toastActions.addToast({msg: '이메일 중복체크를 해주세요'}));
+		} else {
+			dispatch(toastActions.addToast({msg: '이메일, 닉네임 중복체크를 해주세요'}));
+		}
 	}
 	const submitErrorHandler: SubmitErrorHandler<SignUpRegisterSchemaType> = (data) => {
 		let value = Object.values(data)[0]

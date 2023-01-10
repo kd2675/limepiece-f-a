@@ -8,7 +8,7 @@ import ToastPop from '@component/modul/toast/toastPop'
 const ToastUtils = () => {
 	let dispatch = useDispatch()
 	const toast: Toast[] = useSelector((state: RootState) => state.toast)
-
+	useSelector((state) => state)
 	const fire = useRef<SetStateAction<any>>()
 
 	const timeOut = () => {
