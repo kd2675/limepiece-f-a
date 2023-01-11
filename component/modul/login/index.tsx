@@ -10,6 +10,8 @@ import BasicInput from '@component/modul/common/BasicInput'
 import { insSignUp } from '@api/signUp'
 import { toastActions } from '@redux/reducers/toast'
 import { LoginV1 } from '@api/login'
+import LoginEmailInput from "@component/modul/login/LoginEmailInput";
+import LoginPwdInput from "@component/modul/login/LoginPwdInput";
 
 const Index = () => {
 	let dispatch = useDispatch()
@@ -41,12 +43,8 @@ const Index = () => {
 				<div className="w-full max-w-xs">
 					<FormProvider {...methods}>
 						<div className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
-							<div className="mb-2">
-								<BasicInput id={'userEmail'} type={'email'} autoComplete={'email'} register={emailRegister} labelName={'이메일'} placeholder={'email'}></BasicInput>
-							</div>
-							<div className="mb-6">
-								<BasicInput id={'userPwd'} type={'password'} autoComplete={'off'} register={pwdRegister} labelName={'비밀번호'} placeholder={'********'}></BasicInput>
-							</div>
+							<LoginEmailInput register={emailRegister}></LoginEmailInput>
+							<LoginPwdInput register={pwdRegister}></LoginPwdInput>
 							<div className="flex items-center justify-between">
 								<button
 									className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"

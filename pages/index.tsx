@@ -1,16 +1,17 @@
-import React, {useEffect} from 'react';
-import {useRouter} from "next/router";
+import React, { useEffect } from 'react'
+import { useRouter } from 'next/router'
+import Main from '@component/modul/main'
 
 const Index = () => {
-    let router = useRouter();
-    useEffect(()=>{
-        router.push('/login')
-    }, [])
-    return (
-        <div>
+	let router = useRouter()
+	useEffect(() => {
+		// router.push('/login')
+	}, [])
+	return (
+		<>
+			<Main></Main>
+		</>
+	)
+}
 
-        </div>
-    );
-};
-
-export default Index;
+export default Index
