@@ -1,11 +1,11 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 
-export type signUpReducerType = {
+export type SignUpReducerType = {
 	emailCheckYn: 'y' | 'n'
 	nickCheckYn: 'y' | 'n'
 }
 
-const initState: signUpReducerType = {
+const initState: SignUpReducerType = {
 	emailCheckYn: 'n',
 	nickCheckYn: 'n',
 }

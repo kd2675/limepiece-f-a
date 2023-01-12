@@ -8,12 +8,14 @@ import { HYDRATE, createWrapper } from 'next-redux-wrapper';
 import { combineReducers } from 'redux';
 import toast from '../reducers/toast/index';
 import {Toast} from "@redux/types/toastType";
-import signUp, {signUpReducerType} from "@redux/reducers/signUp";
+import signUp, {SignUpReducerType} from "@redux/reducers/signUp";
+import main, {MainReducerType} from "@redux/reducers/main";
 
 // ### 리듀서 State 타입 정의
 export interface ReducerStates {
     toast: Toast[];
-    signUp: signUpReducerType
+    signUp: SignUpReducerType
+    main: MainReducerType
 }
 
 // ### 루트 리듀서 생성
@@ -30,7 +32,9 @@ const rootReducer = (state: ReducerStates, action: AnyAction): CombinedState<Red
         default: {
             const combinedReducer = combineReducers({
                 toast,
-                signUp
+                signUp,
+                main,
+
             });
             return combinedReducer(state, action);
         }
