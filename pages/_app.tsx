@@ -1,25 +1,32 @@
 import '../styles/globals.css'
-import type {AppProps} from 'next/app'
-import SSRProvider from 'react-bootstrap/SSRProvider';
-import wrapper2 from "../redux/store/store";
-import {Provider} from "react-redux";
-import ToastUtils from "@utils/ToastUtile";
+import type { AppProps } from 'next/app'
+import SSRProvider from 'react-bootstrap/SSRProvider'
+import wrapper2 from '../redux/store/store'
+import { Provider } from 'react-redux'
+import ToastUtils from '@utils/ToastUtile'
 
-import 'bootstrap/dist/css/bootstrap.min.css';
-import "tailwindcss/tailwind.css";
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'tailwindcss/tailwind.css'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { useState } from 'react'
+import { QueryClient } from '@tanstack/query-core'
 
-function App({Component, pageProps}: AppProps) {
-  let {store, props} = wrapper2.useWrappedStore(pageProps);
-  return (
-      <>
-        <Provider store={store}>
-          <ToastUtils/>
-          <SSRProvider>
-            <Component {...props.pageProps} />
-          </SSRProvider>
-        </Provider>
-      </>
-  )
+function App({ Component, pageProps }: AppProps) {
+	let { store, props } = wrapper2.useWrappedStore(pageProps)
+	const [queryClient] = useState(() => new QueryClient())
+
+	return (
+		<>
+			<QueryClientProvider client={queryClient}>
+				<Provider store={store}>
+					<ToastUtils />
+					<SSRProvider>
+						<Component {...props.pageProps} />
+					</SSRProvider>
+				</Provider>
+			</QueryClientProvider>
+		</>
+	)
 }
 
-export default App;
+export default App

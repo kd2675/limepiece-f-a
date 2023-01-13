@@ -8,27 +8,22 @@ const ToastPop = (props: PropsType) => {
 	return (
 		<>
 			<div className="fixed" style={{ margin: '0 auto', left: '0', right: '0', top: '40%' }}>
-				<div
-					className="bg-white shadow-lg mx-auto w-60 max-w-full text-sm pointer-events-auto bg-clip-padding rounded-lg block"
-					id="static-example"
-					role="alert"
-					aria-live="assertive"
-					aria-atomic="true"
-					data-mdb-autohide="false"
-				>
-					<div className=" bg-white flex justify-between items-center py-2 px-3 bg-clip-padding border-b border-gray-200 rounded-t-lg">
-						<p className="font-bold text-gray-500">운영자</p>
-						<div className="flex items-center">
-							<button
-								type="button"
-								className=" btn-close box-content w-4 h-4 ml-2 text-black border-none rounded-none opacity-50 focus:shadow-none focus:outline-none focus:opacity-100 hover:text-black hover:opacity-75 hover:no-underline"
-								data-mdb-dismiss="toast"
-								aria-label="Close"
-								onClick={props.closeCallback}
-							></button>
+				<div className="max-w-xs bg-red-400 border border-gray-400 text-sm text-white rounded-md shadow-lg mb-3 ml-3 mx-auto" role="alert">
+					<div className="flex p-4">
+						{props.msg}
+						<div className="ml-auto">
+							<button type="button"
+									className="inline-flex flex-shrink-0 justify-center items-center h-4 w-4 rounded-md text-white/[.5] hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-red-800 focus:ring-red-500 transition-all text-sm dark:focus:ring-offset-red-500 dark:focus:ring-red-700">
+							</button>
+								<button
+									type="button"
+									className=" btn-close box-content w-4 h-4 ml-2 text-black border-none rounded-none opacity-50 focus:shadow-none focus:outline-none focus:opacity-100 hover:text-black hover:opacity-75 hover:no-underline"
+									data-mdb-dismiss="toast"
+									aria-label="Close"
+									onClick={props.closeCallback}
+								></button>
 						</div>
 					</div>
-					<div className="p-3 bg-white rounded-b-lg break-words text-gray-700">{props.msg}</div>
 				</div>
 			</div>
 		</>
