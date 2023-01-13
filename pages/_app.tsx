@@ -10,6 +10,9 @@ import 'tailwindcss/tailwind.css'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { useState } from 'react'
 import { QueryClient } from '@tanstack/query-core'
+import process from "process";
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+
 
 function App({ Component, pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
@@ -22,6 +25,7 @@ function App({ Component, pageProps }: AppProps) {
 					<ToastUtils />
 					<SSRProvider>
 						<Component {...props.pageProps} />
+						{process.env.NODE_ENV === 'development' && <ReactQueryDevtools />}
 					</SSRProvider>
 				</Provider>
 			</QueryClientProvider>

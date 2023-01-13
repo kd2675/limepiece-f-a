@@ -12,7 +12,7 @@ const Header = () => {
 	}
 	return (
 		<>
-			<nav className="bg-white border-b border-gray-200 fixed z-30 w-full">
+			<nav className="bg-gray-50 border-b border-gray-200 fixed z-50 w-full xl:ml-96 pr-96">
 				<div className="px-3 py-3 lg:px-5 lg:pl-3">
 					<div className="flex items-center justify-between">
 						<div className="flex items-center justify-start">

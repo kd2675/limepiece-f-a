@@ -10,7 +10,7 @@ const Index = () => {
 	return (
 		<>
 			<Header></Header>
-			<div className="flex overflow-hidden bg-white">
+			<div className="flex overflow-hidden bg-gray-50">
 				<LeftSidebar></LeftSidebar>
 				<RightSidebar></RightSidebar>
 				<Main></Main>

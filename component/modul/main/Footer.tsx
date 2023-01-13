@@ -6,7 +6,7 @@ const Footer = () => {
             <footer>
                 <div className="fixed left-0 right-0 bottom-0  w-full">
                     <div className="w-full">
-                        <div className="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8">
+                        <div className="shadow rounded-lg p-4 sm:p-6 xl:p-8">
                             <div className="flex justify-center space-x-6">
                                 <a href="#" className="text-gray-500 hover:text-gray-900">
                                     <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

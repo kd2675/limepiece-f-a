@@ -3,7 +3,7 @@ import React from 'react'
 const MainCategory = () => {
 	return (
 		<>
-			<div className="fixed w-full left-0 right-0 z-40 mt-2 ">
+			<div className="fixed w-full left-0 right-0 z-30 mt-2 ">
 				<div className="flex justify-center lg:mx-96 border">
 					<div className="bg-white dark:bg-slate-800 rounded-xl shadow-md flex w-full p-2 justify-between h-12 lg:h-fit items-center">
 						<button className="ml-12 border-slate-500 dark:border-slate-100 hover:text-blue-500 dark:hover:text-blue-400 border hover:border-blue-500 dark:hover:border-blue-400 w-6 h-6 rounded-xl duration-150 hover:scale-105 active:scale-95">
@@ -14,7 +14,7 @@ const MainCategory = () => {
 							</svg>
 						</button>
 
-						<button className="relative z-20 flex items-center p-2 text-sm text-gray-600 bg-white border border-transparent rounded-md focus:border-blue-500 focus:ring-opacity-40 dark:focus:ring-opacity-40 focus:ring-blue-300 dark:focus:ring-blue-400 focus:ring dark:text-white dark:bg-gray-800 focus:outline-none">
+						<button className="relative z-20 flex items-center p-2 text-sm text-gray-600 bg-white border-transparent rounded-md focus:border-blue-500 focus:ring-opacity-40 dark:focus:ring-opacity-40 focus:ring-blue-300 dark:focus:ring-blue-400 focus:ring dark:text-white dark:bg-gray-800 focus:outline-none">
 							<span className="ml-2">전체</span>
 							<svg className="w-12 right-0 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 								<path d="M12 15.713L18.01 9.70299L16.597 8.28799L12 12.888L7.40399 8.28799L5.98999 9.70199L12 15.713Z" fill="currentColor"></path>
