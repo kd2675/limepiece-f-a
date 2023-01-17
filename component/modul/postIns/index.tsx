@@ -32,7 +32,7 @@ const Index = () => {
     const submitHandler: SubmitHandler<PostInsRegisterSchemaType> = async (data) => {
         let res = await insPost(data)
 
-        console.log('res : ', data)
+        console.log('res : ', res.data)
     }
     const submitErrorHandler: SubmitErrorHandler<PostInsRegisterSchemaType> = (data) => {
         let value = Object.values(data)[0]

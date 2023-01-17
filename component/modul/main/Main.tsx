@@ -41,6 +41,7 @@ const Main = () => {
 								title={'글쓰기'}
 								content={'글을써보세요!'}
 								subTitle={'good'}
+								btnText={'글쓰기'}
 								onClick={() => {
 									router.push('/postIns')
 								}}
