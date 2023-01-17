@@ -3,7 +3,7 @@ import type { AppProps } from 'next/app'
 import SSRProvider from 'react-bootstrap/SSRProvider'
 import wrapper2 from '../redux/store/store'
 import { Provider } from 'react-redux'
-import ToastUtils from '@utils/ToastUtile'
+import ToastUtils from '@utils/toastUtil'
 
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'tailwindcss/tailwind.css'

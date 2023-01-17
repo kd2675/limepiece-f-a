@@ -5,12 +5,16 @@ import { LoginRegisterSchemaType } from '@schema/login'
 import { PostInsRegisterSchemaType } from '@schema/postIns'
 import PostInsContentInputBtn from '@component/modul/postIns/PostInsContentInputBtn'
 import BasicTextarea from "@component/modul/common/BasicTextarea";
+import usePhotoInput from "@hooks/usePhotoInput";
+import PostInsContentInputPhoto from "@component/modul/postIns/PostInsContentInputPhoto";
 
 type PropsType = {
 	register: UseFormRegisterReturn<keyof PostInsRegisterSchemaType>
 }
 
 const PostInsTitleInput = (props: PropsType) => {
+
+
 	return (
 		<>
 			<div className="max-w-2xl mx-auto">
@@ -20,7 +24,7 @@ const PostInsTitleInput = (props: PropsType) => {
 							<div className="flex items-center space-x-1 sm:pr-4">
 								<PostInsContentInputBtn d={'M8 4a3 3 0 00-3 3v4a5 5 0 0010 0V7a1 1 0 112 0v4a7 7 0 11-14 0V7a5 5 0 0110 0v4a3 3 0 11-6 0V7a1 1 0 012 0v4a1 1 0 102 0V7a3 3 0 00-3-3z'}></PostInsContentInputBtn>
 								{/*<PostInsContentBtn d={'M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z'}></PostInsContentBtn>*/}
-								<PostInsContentInputBtn d={'M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z'}></PostInsContentInputBtn>
+								<PostInsContentInputPhoto></PostInsContentInputPhoto>
 								<PostInsContentInputBtn
 									d={
 										'M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z'
