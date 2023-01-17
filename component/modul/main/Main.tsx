@@ -1,13 +1,19 @@
-import React, {useEffect, useState} from 'react'
+import React, { useEffect, useState } from 'react'
 import MainPplCard from '@component/modul/main/MainPplCard'
 import MainCard from '@component/modul/main/MainCard'
 import MainPplLargeCard from '@component/modul/main/MainPplLargeCard'
 import MainCategory from '@component/modul/main/MainCategory'
 
 import { useInView } from 'react-intersection-observer'
-import {useMainInfiniteQuery} from "../../../query/main";
+import { useMainInfiniteQuery } from '../../../query/main'
+import MainPostInsCard from '@component/modul/main/MainPostInsCard'
+import { useRouter } from 'next/router'
+import { useDispatch } from 'react-redux'
 
 const Main = () => {
+	let router = useRouter()
+	let dispatch = useDispatch()
+
 	const [cateSlct, setCateSlct] = useState(1)
 	const [ref, inView] = useInView()
 	//리스트 데이터
@@ -24,7 +30,6 @@ const Main = () => {
 		}
 	}, [inView])
 
-
 	return (
 		<>
 			<div id="main-content" className="h-full w-full bg-gray-50 relative overflow-y-auto lg:mx-96 mt-16">
@@ -32,6 +37,14 @@ const Main = () => {
 				<main>
 					<div className="pt-12 px-4">
 						<div className="w-full box-border max-w-7xl mt-4 sm:columns-1">
+							<MainPostInsCard
+								title={'글쓰기'}
+								content={'글을써보세요!'}
+								subTitle={'good'}
+								onClick={() => {
+									router.push('/postIns')
+								}}
+							></MainPostInsCard>
 							<MainPplCard></MainPplCard>
 							<MainCard></MainCard>
 							<MainCard></MainCard>

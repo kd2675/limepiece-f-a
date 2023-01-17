@@ -8,13 +8,13 @@ type PropsType = {
 	type: string
 	placeholder?: string
 	autoComplete: string
-	register: UseFormRegisterReturn<keyof SignUpRegisterSchemaType>
+	register: UseFormRegisterReturn<any>
 	onChange?: () => void
 	labelName?: string
 }
 
 const BasicInput = (props: PropsType) => {
-	const { formState, clearErrors } = useFormContext<SignUpRegisterSchemaType>()
+	const { formState, clearErrors } = useFormContext()
 	let [formStateData, setFormStateData] = useState<'default' | 'focus' | 'error'>('default')
 
 	useEffect(() => {
