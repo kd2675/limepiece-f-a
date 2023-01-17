@@ -4,7 +4,7 @@ import {selMainList} from "@api/main";
 export const useMainInfiniteQuery = (cateSlct: number) => {
 	return useInfiniteQuery(
 		['mainList', cateSlct],
-		async ({ pageParam = 1 }) => {
+		async ({ pageParam = 0 }) => {
 			const res = await selMainList({ pageNo: pageParam, cateSlct: cateSlct, pagePerCnt: 10 })
 			return {
 				data: [...res.data],

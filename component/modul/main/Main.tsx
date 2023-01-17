@@ -8,7 +8,7 @@ import { useInView } from 'react-intersection-observer'
 import {useMainInfiniteQuery} from "../../../query/main";
 
 const Main = () => {
-	const [cateSlct, setCateSlct] = useState(0)
+	const [cateSlct, setCateSlct] = useState(1)
 	const [ref, inView] = useInView()
 	//리스트 데이터
 	const { data, fetchNextPage, hasNextPage } = useMainInfiniteQuery(cateSlct)
