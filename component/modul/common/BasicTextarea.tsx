@@ -43,7 +43,7 @@ const BasicTextarea = (props: PropsType) => {
                 placeholder={props.placeholder ? props.placeholder : ''}
                 autoComplete={props.autoComplete}
                 rows={props.rows}
-                className="sm:w20 block px-0 w-full text-sm text-gray-800 bg-white border-0 dark:bg-gray-800 focus:ring-0 dark:text-white dark:placeholder-gray-400"
+                className="sm:w20 block px-0 w-full text-sm text-gray-800 border-0 focus:ring-0"
                 {...props.register}
                 onChange={async () => {
                     if (formStateData == 'error') {
