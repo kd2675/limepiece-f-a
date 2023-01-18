@@ -1,5 +1,4 @@
 import axios from '@api/index'
-import { SignUpRegisterSchemaType } from '@schema/signUp'
 import {PostInsRegisterSchemaType} from "@schema/postIns";
 
 export const selMainList = async ({ pageNo, cateSlct, pagePerCnt }: SelMainListType) => {
@@ -7,7 +6,7 @@ export const selMainList = async ({ pageNo, cateSlct, pagePerCnt }: SelMainListT
 }
 
 export const insPost = async (data: insPostType) => {
-	return await axios.post('/api/post/ins'+data)
+	return await axios.post('/api/post/ins', data)
 }
 
 export type SelMainListType = {

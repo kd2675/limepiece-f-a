@@ -1,7 +1,7 @@
 import * as yup from 'yup'
 
 export const PostInsRegisterSchema = yup.object({
-    postCategoryId: yup.string()
+    postCategoryId: yup.number()
         .required('카테고리를 입력하세요'),
     postTitle: yup.string()
         .required('제목을 입력하세요'),

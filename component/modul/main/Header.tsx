@@ -47,7 +47,7 @@ const Header = () => {
 							</a>
 						</div>
 						<div className="flex items-center justify-end">
-							<BasicUrlBtn url={'/signUp'} text={'회원가입'}></BasicUrlBtn>
+							<BasicUrlBtn url={'/signup'} text={'회원가입'}></BasicUrlBtn>
 
 							<BasicUrlBtn url={'/login'} text={'로그인'}></BasicUrlBtn>
 						</div>
