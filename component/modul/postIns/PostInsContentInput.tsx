@@ -5,7 +5,6 @@ import { LoginRegisterSchemaType } from '@schema/login'
 import { PostInsRegisterSchemaType } from '@schema/postIns'
 import PostInsContentInputBtn from '@component/modul/postIns/PostInsContentInputBtn'
 import BasicTextarea from "@component/modul/common/BasicTextarea";
-import usePhotoInput from "@hooks/usePhotoInput";
 import PostInsContentInputPhoto from "@component/modul/postIns/PostInsContentInputPhoto";
 
 type PropsType = {
