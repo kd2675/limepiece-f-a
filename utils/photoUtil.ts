@@ -1,5 +1,3 @@
-import * as ExifReader from 'exifreader'
-
 export const setInputEvent = ({ MAX, callback }: setInputPropsType) => {
     const hiddenInput: HTMLInputElement = document.createElement('input')
     hiddenInput.accept = 'image/jpeg, image/jpg, image/png'

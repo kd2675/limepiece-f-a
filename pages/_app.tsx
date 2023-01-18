@@ -7,6 +7,8 @@ import ToastUtils from '@utils/toastUtil'
 
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'tailwindcss/tailwind.css'
+import '@toast-ui/editor/dist/toastui-editor.css';
+
 import { QueryClientProvider } from '@tanstack/react-query'
 import { useState } from 'react'
 import { QueryClient } from '@tanstack/query-core'

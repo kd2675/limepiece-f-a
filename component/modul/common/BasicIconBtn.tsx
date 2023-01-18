@@ -5,7 +5,7 @@ type PropsType = {
 	onClick?: () => void
 }
 
-const PostInsContentInputBtn = (props: PropsType) => {
+const BasicIconBtn = (props: PropsType) => {
 	const onClick = () => {
 		if (props.onClick) {
 			props.onClick()
@@ -29,4 +29,4 @@ const PostInsContentInputBtn = (props: PropsType) => {
 	)
 }
 
-export default PostInsContentInputBtn
+export default BasicIconBtn
