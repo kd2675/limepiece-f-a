@@ -105,3 +105,14 @@ a {
     color-scheme: dark;
   }
 }
+
+@media only screen and (max-width: 480px) {
+  .toastui-editor-popup {
+    max-width: 300px;
+    margin-left: 0px;
+  }
+
+  .toastui-editor-dropdown-toolbar {
+    max-width: none;
+  }
+}

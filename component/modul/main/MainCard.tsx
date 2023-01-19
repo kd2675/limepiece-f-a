@@ -1,6 +1,11 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Navigation, Pagination, Autoplay, EffectCoverflow } from 'swiper'
 
 const MainCard = () => {
+	useEffect(() => {
+		console.log('123')
+	}, [])
 	return (
 		<>
 			<article className="mb-4 break-inside break-inside-avoid p-6 rounded-xl bg-white flex flex-col bg-clip-border">
@@ -20,25 +25,49 @@ const MainCard = () => {
 					</div>
 				</div>
 				<h2 className="text-3xl font-extrabold">Web Design templates Selection</h2>
-				<div className="py-4">
+				<div className="pt-4 py-4">
 					<div className="flex justify-between gap-1 mb-1">
-						<a className="flex" href="#">
-							<img className="max-w-full rounded-tl-lg" src="https://images.pexels.com/photos/2457278/pexels-photo-2457278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-						</a>
-						<a className="flex" href="#">
-							<img className="max-w-full" src="https://images.pexels.com/photos/1343537/pexels-photo-1343537.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-						</a>
-						<a className="flex" href="#">
-							<img className="max-w-full rounded-tr-lg" src="https://images.pexels.com/photos/327331/pexels-photo-327331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-						</a>
-					</div>
-					<div className="flex justify-between gap-1">
-						<a className="flex" href="#">
-							<img className="max-w-full rounded-bl-lg" src="https://images.pexels.com/photos/1279813/pexels-photo-1279813.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-						</a>
-						<a className="flex" href="#">
-							<img className="max-w-full rounded-br-lg" src="https://images.pexels.com/photos/1209843/pexels-photo-1209843.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-						</a>
+						<Swiper
+							modules={[Autoplay, EffectCoverflow]}
+							spaceBetween={-60}
+							effect={'coverflow'}
+							centeredSlides={true}
+							slidesPerView={2.5}
+							coverflowEffect={{
+								rotate: 50,
+								stretch: 0,
+								depth: 100,
+								modifier: 1,
+								slideShadows: true,
+							}}
+							autoplay={{
+								delay: 2500,
+								disableOnInteraction: true,
+							}}
+							scrollbar={{ draggable: true }}
+							pagination={{ clickable: true }}
+						>
+							<SwiperSlide>
+								<div className={'rounded h-100 w-full'}>
+									<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/2457278/pexels-photo-2457278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
+								</div>
+							</SwiperSlide>
+							<SwiperSlide>
+								<div className={'rounded h-100 w-full'}>
+									<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/2457278/pexels-photo-2457278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
+								</div>
+							</SwiperSlide>
+							<SwiperSlide>
+								<div className={'rounded h-100 w-full'}>
+									<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/327331/pexels-photo-327331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
+								</div>
+							</SwiperSlide>
+							<SwiperSlide>
+								<div className={'rounded h-100 w-full'}>
+									<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/1343537/pexels-photo-1343537.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
+								</div>
+							</SwiperSlide>
+						</Swiper>
 					</div>
 				</div>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -125,7 +154,7 @@ const MainCard = () => {
 					{/*<!-- More comments*/}
 					<div className="w-full">
 						<a href="#" className="py-3 px-4 w-full block bg-slate-100 text-center rounded-lg font-medium hover:bg-slate-200 transition ease-in-out delay-75">
-							Show more comments
+							Show more
 						</a>
 					</div>
 					{/*<!-- End More comments */}

@@ -50,6 +50,20 @@ const Main = () => {
 							<MainCard></MainCard>
 							<MainCard></MainCard>
 							<MainCard></MainCard>
+
+							{data?.pages.map((v, index, array) => (
+								<div key={index}>
+									{v.data.map((s, index, array) => (
+										<div key={index}>
+											<MainCard></MainCard>
+											{index}
+										</div>
+									))}
+								</div>
+							))}
+							{/*인피니티 스크롤 옵저버*/}
+							<div ref={ref} style={{ position: 'absolute', bottom: '100px' }}></div>
+
 						</div>
 						<MainPplLargeCard></MainPplLargeCard>
 					</div>
