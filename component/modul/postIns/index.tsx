@@ -30,6 +30,7 @@ const Index = () => {
     const postPictureRegister = methods.register('postPicture')
 
     const submitHandler: SubmitHandler<PostInsRegisterSchemaType> = async (data) => {
+        console.log('insData : ', data);
         let res = await insPost(data)
 
         console.log('res : ', res.data)
