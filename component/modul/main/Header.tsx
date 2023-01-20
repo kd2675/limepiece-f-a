@@ -46,11 +46,6 @@ const Header = () => {
 								<span className="self-center whitespace-nowrap">WithCommu</span>
 							</a>
 						</div>
-						<div className="flex items-center justify-end">
-							<BasicUrlBtn url={'/signup'} text={'회원가입'}></BasicUrlBtn>
-
-							<BasicUrlBtn url={'/login'} text={'로그인'}></BasicUrlBtn>
-						</div>
 					</div>
 				</div>
 			</nav>

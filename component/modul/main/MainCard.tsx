@@ -1,8 +1,19 @@
 import React, { useEffect } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation, Pagination, Autoplay, EffectCoverflow } from 'swiper'
+import {Autoplay, EffectCoverflow} from 'swiper'
+import {useRouter} from "next/router";
+import {useDispatch} from "react-redux";
 
-const MainCard = () => {
+type PropsType = {
+	postTitle: string
+	postContent: string
+	postPicture: []
+}
+
+const MainCard = (props: PropsType) => {
+	let router = useRouter();
+	let dispatch = useDispatch();
+
 	useEffect(() => {
 		console.log('123')
 	}, [])
@@ -24,7 +35,7 @@ const MainCard = () => {
 						</div>
 					</div>
 				</div>
-				<h2 className="text-3xl font-extrabold">Web Design templates Selection</h2>
+				<h2 className="text-3xl font-extrabold">{props.postTitle}</h2>
 				<div className="pt-4 py-4">
 					<div className="flex justify-between gap-1 mb-1">
 						<Swiper
@@ -33,6 +44,7 @@ const MainCard = () => {
 							effect={'coverflow'}
 							centeredSlides={true}
 							slidesPerView={2.5}
+							grabCursor={true}
 							coverflowEffect={{
 								rotate: 50,
 								stretch: 0,
@@ -44,8 +56,6 @@ const MainCard = () => {
 								delay: 2500,
 								disableOnInteraction: true,
 							}}
-							scrollbar={{ draggable: true }}
-							pagination={{ clickable: true }}
 						>
 							<SwiperSlide>
 								<div className={'rounded h-100 w-full'}>
@@ -70,7 +80,7 @@ const MainCard = () => {
 						</Swiper>
 					</div>
 				</div>
-				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+				<p>{props.postContent}</p>
 				<div className="py-4">
 					<a className="inline-flex items-center" href="#">
 						<span className="mr-2">

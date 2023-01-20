@@ -32,42 +32,38 @@ const Main = () => {
 
 	return (
 		<>
-			<div id="main-content" className="h-full w-full bg-gray-50 relative overflow-y-auto lg:mx-96 mt-16">
+			<div id="main-content" className="h-full w-full bg-gray-50 relative overflow-y-auto lg:mx-96 mt-14">
 				<MainCategory></MainCategory>
-				<main>
-					<div className="pt-12 px-4">
-						<div className="w-full box-border max-w-7xl mt-4 sm:columns-1">
-							<MainPostInsCard
-								title={'글쓰기'}
-								content={'글을써보세요!'}
-								subTitle={'good'}
-								btnText={'글쓰기'}
-								onClick={() => {
-									router.push('/postIns')
-								}}
-							></MainPostInsCard>
-							<MainPplCard></MainPplCard>
-							<MainCard></MainCard>
-							<MainCard></MainCard>
-							<MainCard></MainCard>
-
-							{data?.pages.map((v, index, array) => (
-								<div key={index}>
-									{v.data.map((s, index, array) => (
-										<div key={index}>
-											<MainCard></MainCard>
-											{index}
-										</div>
-									))}
-								</div>
-							))}
-							{/*인피니티 스크롤 옵저버*/}
-							<div ref={ref} style={{ position: 'absolute', bottom: '100px' }}></div>
-
-						</div>
+				<div className="pt-12 px-4">
+					<div className="w-full box-border max-w-7xl mt-4 sm:columns-1">
+						<MainPostInsCard
+							title={'글쓰기'}
+							content={'글을써보세요!'}
+							subTitle={'good'}
+							btnText={'글쓰기'}
+							onClick={() => {
+								router.push('/postIns')
+							}}
+						></MainPostInsCard>
+						{data && (
+							<>
+								{data?.pages.map((v, index, array) => (
+									<div key={index}>
+										{v.data.map((s, index, array) => (
+											<div key={index}>
+												<MainCard {...s}></MainCard>
+											</div>
+										))}
+									</div>
+								))}
+								{/*인피니티 스크롤 옵저버*/}
+								<div ref={ref} style={{ position: 'absolute', bottom: '100px' }}></div>
+							</>
+						)}
+						<MainPplCard></MainPplCard>
 						<MainPplLargeCard></MainPplLargeCard>
 					</div>
-				</main>
+				</div>
 			</div>
 		</>
 	)
