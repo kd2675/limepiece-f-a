@@ -18,7 +18,6 @@ const ToastUiReactEditor = () => {
             let instance = editorRef.current.getInstance()
             let html = instance.getHTML();
             setEditorRefContent(html);
-            console.log(instance.getHTML())
         }
     }
 

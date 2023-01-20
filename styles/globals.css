@@ -115,9 +115,3 @@ a {
         max-width: none;
     }
 }
-
-
-swiper-slide-active {
-    transform: scale(2);
-    background: #fc0
-}
