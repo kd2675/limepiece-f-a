@@ -3,7 +3,7 @@ import React from 'react';
 const RightSidebar = () => {
     return (
         <>
-            <aside id="rightSidebar" className="fixed hidden mt-10 z-20 h-full top-0 right-0 flex lg:flex flex-shrink-0 flex-col w-96 transition-width duration-75" aria-label="Sidebar">
+            <aside id="rightSidebar" className="fixed hidden mt-10 z-20 h-full top-0 right-0 xl:flex lg:hidden flex-shrink-0 flex-col w-96 transition-width duration-75" aria-label="Sidebar">
                 <div className="relative flex-1 flex flex-col min-h-0 border-l border-gray-200 bg-gray-50 pt-0">
                     <div className="flex-1 flex flex-col pt-5 pb-4 overflow-y-auto">
                         <div className="flex-1 px-3 bg-gray-50 divide-y space-y-1">

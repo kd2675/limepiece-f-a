@@ -32,7 +32,7 @@ const Main = () => {
 
 	return (
 		<>
-			<div id="main-content" className="h-full w-full bg-gray-50 relative overflow-y-auto lg:mx-96 mt-14">
+			<div id="main-content" className="h-full w-full bg-gray-50 relative overflow-y-auto xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
 				<MainCategory></MainCategory>
 				<div className="pt-12 px-4">
 					<div className="w-full box-border max-w-7xl mt-4 sm:columns-1">

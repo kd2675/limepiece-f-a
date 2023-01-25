@@ -1,25 +1,31 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import {Autoplay, EffectCoverflow} from 'swiper'
-import {useRouter} from "next/router";
-import {useDispatch} from "react-redux";
+import { Autoplay, EffectCoverflow } from 'swiper'
+import { useRouter } from 'next/router'
+import { useDispatch } from 'react-redux'
+import MainCardSwiper from '@component/modul/main/MainCardSwiper'
+import { useInView } from 'react-intersection-observer'
+import { useMainCardQuery, useMainInfiniteQuery } from '../../../query/main'
 
 type PropsType = {
+	postId: number
 	postTitle: string
 	postContent: string
 	postPicture: []
 }
 
 const MainCard = (props: PropsType) => {
-	let router = useRouter();
-	let dispatch = useDispatch();
+	let router = useRouter()
+	let dispatch = useDispatch()
+
+	const [ref, inView] = useInView()
 
 	useEffect(() => {
 		console.log('123')
 	}, [])
 	return (
 		<>
-			<article className="mb-4 break-inside break-inside-avoid p-6 rounded-xl bg-white flex flex-col bg-clip-border">
+			<article className="mb-4 break-inside break-inside-avoid p-6 rounded-xl bg-white flex flex-col bg-clip-border" ref={ref}>
 				<div className="flex pb-6 items-center justify-between">
 					<div className="flex">
 						<a className="inline-block mr-4" href="#">
@@ -36,50 +42,9 @@ const MainCard = (props: PropsType) => {
 					</div>
 				</div>
 				<h2 className="text-3xl font-extrabold">{props.postTitle}</h2>
-				<div className="pt-4 py-4">
-					<div className="flex justify-between gap-1 mb-1">
-						<Swiper
-							modules={[Autoplay, EffectCoverflow]}
-							spaceBetween={-60}
-							effect={'coverflow'}
-							centeredSlides={true}
-							slidesPerView={2.5}
-							grabCursor={true}
-							coverflowEffect={{
-								rotate: 50,
-								stretch: 0,
-								depth: 100,
-								modifier: 1,
-								slideShadows: true,
-							}}
-							autoplay={{
-								delay: 2500,
-								disableOnInteraction: true,
-							}}
-						>
-							<SwiperSlide>
-								<div className={'rounded h-100 w-full'}>
-									<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/2457278/pexels-photo-2457278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-								</div>
-							</SwiperSlide>
-							<SwiperSlide>
-								<div className={'rounded h-100 w-full'}>
-									<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/2457278/pexels-photo-2457278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-								</div>
-							</SwiperSlide>
-							<SwiperSlide>
-								<div className={'rounded h-100 w-full'}>
-									<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/327331/pexels-photo-327331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-								</div>
-							</SwiperSlide>
-							<SwiperSlide>
-								<div className={'rounded h-100 w-full'}>
-									<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/1343537/pexels-photo-1343537.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-								</div>
-							</SwiperSlide>
-						</Swiper>
-					</div>
-				</div>
+
+				{inView && <MainCardSwiper postId={props.postId}></MainCardSwiper>}
+
 				<p>{props.postContent}</p>
 				<div className="py-4">
 					<a className="inline-flex items-center" href="#">

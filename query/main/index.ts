@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import {selMainList} from "@api/main";
+import {selMainList, selPostPicture} from "@api/main";
 
 export const useMainInfiniteQuery = (cateSlct: number) => {
 	return useInfiniteQuery(
@@ -17,6 +17,20 @@ export const useMainInfiniteQuery = (cateSlct: number) => {
 				return !lastPage.isLast && lastPage.pageNo + 1
 			},
 			enabled: !(cateSlct === undefined || cateSlct === null),
+			refetchOnWindowFocus: false,
+		}
+	)
+}
+
+export const useMainCardQuery = (postId: number) => {
+	return useQuery(
+		['mainCard', postId],
+		async () => {
+			const res = await selPostPicture({ postId: postId })
+			return res.data;
+		},
+		{
+			refetchOnWindowFocus: false,
 		}
 	)
 }

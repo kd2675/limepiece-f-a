@@ -4,8 +4,8 @@ const MainCategory = () => {
 	return (
 		<>
 			<div className="fixed w-full left-0 right-0 z-30">
-				<div className="flex justify-center lg:mx-96">
-					<div className="bg-white dark:bg-slate-800 rounded-xl shadow-md flex w-full p-2 justify-between h-12 lg:h-fit items-center">
+				<div className="flex justify-center xl:mx-96 lg:ml-96 lg:mr-0">
+					<div className="bg-white dark:bg-slate-800 rounded-b-lg shadow-md flex w-full p-2 justify-between h-12 lg:h-fit items-center">
 						<button className="ml-12 border-slate-500 dark:border-slate-100 hover:text-blue-500 dark:hover:text-blue-400 border hover:border-blue-500 dark:hover:border-blue-400 w-6 h-6 rounded-xl duration-150 hover:scale-105 active:scale-95">
 							<svg height="22" viewBox="0 0 21 21" width="22" xmlns="http://www.w3.org/2000/svg">
 								<g fill="none" fillRule="evenodd" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" transform="translate(2 2)">

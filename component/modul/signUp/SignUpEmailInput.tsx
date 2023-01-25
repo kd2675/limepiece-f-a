@@ -45,7 +45,7 @@ const SignUpEmailInput = (props: PropsType) => {
 	return (
 		<>
 			<div className="col-span-4 sm:col-span-4">
-				<BasicInput id={'userEmail'} type={'text'} labelName={'이메일'} placeholder={'email'} autoComplete={'userEmail'} register={props.register} onChange={onChange}></BasicInput>
+				<BasicInput id={'userEmail'} type={'text'} labelName={'이메일'} placeholder={'email'} autoComplete={'email'} register={props.register} onChange={onChange}></BasicInput>
 			</div>
 			<BasicCheckBtn
 				checkPromise={() => {
