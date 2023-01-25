@@ -2,8 +2,12 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Editor } from '@toast-ui/react-editor'
 import axios from '@api/index'
 import { useFormContext } from 'react-hook-form'
+import {checkFile, checkFiles} from "@utils/photoUtil";
+import {useDispatch} from "react-redux";
+import {toastActions} from "@redux/reducers/toast";
 
 const ToastUiReactEditor = () => {
+	let dispatch = useDispatch();
 	const editorRef = useRef<Editor>(null)
 	const [editorRefContent, setEditorRefContent] = useState<string>()
 	const { control, setValue, formState, getValues } = useFormContext()
@@ -27,7 +31,13 @@ const ToastUiReactEditor = () => {
 
 	const uploadImage = async (blob: Blob) => {
 		let formData = new FormData()
-		formData.append('file', blob)
+		let check = checkFile({file: blob, allowFileType: ['image/jpeg', 'image/jpg', 'image/png']});
+		if (check.isError) {
+			dispatch(toastActions.addToast({msg:check.msg}))
+			return;
+		}
+
+		formData.append('file', blob);
 		formData.append('path', 'issue')
 
 		let res = await axios.post('/api/photo/upload', formData, {
@@ -36,9 +46,15 @@ const ToastUiReactEditor = () => {
 				// 'Authorization': `Bearer ${getToken()}`,
 			},
 		})
-        setValue('postPicture', [res.data])
+		console.log(res.data);
+		let values = getValues('postPicture');
+		if (values) {
+			setValue('postPicture', [...values, res.data.fileName]);
+		} else {
+			setValue('postPicture', [res.data.fileName]);
+		}
 
-		return res.data
+		return res.data.pathUrl
     }
 	return (
 		<>

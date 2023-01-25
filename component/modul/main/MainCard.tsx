@@ -6,26 +6,20 @@ import { useDispatch } from 'react-redux'
 import MainCardSwiper from '@component/modul/main/MainCardSwiper'
 import { useInView } from 'react-intersection-observer'
 import { useMainCardQuery, useMainInfiniteQuery } from '../../../query/main'
+import {PostType} from "@api/main";
 
-type PropsType = {
-	postId: number
-	postTitle: string
-	postContent: string
-	postPicture: []
-}
+type PropsType = PostType
 
 const MainCard = (props: PropsType) => {
 	let router = useRouter()
 	let dispatch = useDispatch()
-
-	const [ref, inView] = useInView()
 
 	useEffect(() => {
 		console.log('123')
 	}, [])
 	return (
 		<>
-			<article className="mb-4 break-inside break-inside-avoid p-6 rounded-xl bg-white flex flex-col bg-clip-border" ref={ref}>
+			<article className="mb-4 break-inside break-inside-avoid p-6 rounded-xl bg-white flex flex-col bg-clip-border">
 				<div className="flex pb-6 items-center justify-between">
 					<div className="flex">
 						<a className="inline-block mr-4" href="#">
@@ -43,7 +37,7 @@ const MainCard = (props: PropsType) => {
 				</div>
 				<h2 className="text-3xl font-extrabold">{props.postTitle}</h2>
 
-				{inView && <MainCardSwiper postId={props.postId}></MainCardSwiper>}
+				<MainCardSwiper data={props.postPicture}></MainCardSwiper>
 
 				<p>{props.postContent}</p>
 				<div className="py-4">

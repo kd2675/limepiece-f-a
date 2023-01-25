@@ -7,7 +7,7 @@ type PropsType = {
 const ToastPop = (props: PropsType) => {
 	return (
 		<>
-			<div className="fixed" style={{ margin: '0 auto', left: '0', right: '0', top: '40%' }}>
+			<div className="fixed z-50" style={{ margin: '0 auto', left: '0', right: '0', top: '40%' }}>
 				<div className="max-w-xs bg-red-400 border border-gray-400 text-sm text-white rounded-md shadow-lg mb-3 ml-3 mx-auto" role="alert">
 					<div className="flex p-4">
 						{props.msg}

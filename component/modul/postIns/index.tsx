@@ -30,6 +30,21 @@ const Index = () => {
     const postPictureRegister = methods.register('postPicture')
 
     const submitHandler: SubmitHandler<PostInsRegisterSchemaType> = async (data) => {
+        const map = new Map();
+
+        if (data.postPicture) {
+            data.postPicture.map((v, i, a)=>{
+                let indexOf = data.postContent.indexOf(v);
+                if (indexOf !== -1) {
+                    if (data.postPicture) {
+                        map.set(indexOf, v);
+                    }
+                }
+            });
+            let array = Array.from(map);
+            let result = new Map(array.sort((a, b)=>a[0] - b[0]));
+            data.postPicture = Array.from(result.values());
+        }
         console.log('insData : ', data);
         let res = await insPost(data)
 
