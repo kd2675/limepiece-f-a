@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class',
   content: [
     "./pages/**/*.{js,jsx,ts,tsx}",
     "./component/**/*.{js,jsx,ts,tsx}",
@@ -12,4 +13,4 @@ module.exports = {
     require('tw-elements/dist/plugin')
 
   ],
-}
+};

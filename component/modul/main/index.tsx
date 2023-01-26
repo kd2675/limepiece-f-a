@@ -8,15 +8,15 @@ import Main from '@component/modul/main/Main'
 const Index = () => {
 
 	return (
-		<>
+		<div className={''}>
 			<Header></Header>
-			<div className="flex overflow-hidden bg-gray-50">
+			<div className="flex overflow-hidden text-black dark:text-white">
 				<LeftSidebar></LeftSidebar>
 				<RightSidebar></RightSidebar>
 				<Main></Main>
 			</div>
 			<Footer></Footer>
-		</>
+		</div>
 	)
 }
 

@@ -32,8 +32,7 @@ const Main = () => {
 
 	return (
 		<>
-			<div id="main-content" className="h-full w-full bg-gray-50 relative overflow-y-auto xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
-				<MainCategory></MainCategory>
+			<div id="main-content" className="bg-gray-50 dark:bg-gray-500 h-full w-full relative overflow-y-auto xl:mx-96 lg:ml-96 lg:mr-0 mt-2">
 				<div className="pt-12 px-4">
 					<div className="w-full box-border max-w-7xl mt-4 sm:columns-1">
 						<MainPostInsCard
@@ -57,11 +56,11 @@ const Main = () => {
 									</div>
 								))}
 								{/*인피니티 스크롤 옵저버*/}
-								<div ref={ref} style={{ position: 'absolute', bottom: '100px' }}></div>
+								<div ref={ref} style={{ position: 'absolute' }}></div>
 							</>
 						)}
-						<MainPplCard></MainPplCard>
-						<MainPplLargeCard></MainPplLargeCard>
+						{/*<MainPplCard></MainPplCard>*/}
+						{/*<MainPplLargeCard></MainPplLargeCard>*/}
 					</div>
 				</div>
 			</div>

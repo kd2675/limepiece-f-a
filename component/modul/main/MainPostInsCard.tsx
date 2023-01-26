@@ -11,7 +11,7 @@ type PropsType = {
 const MainPostInsCard = (props: PropsType) => {
 	return (
 		<>
-			<div className="bg-white  mb-4 shadow-xl shadow-gray-100 w-full flex flex-col sm:flex-row gap-3 sm:items-center  justify-between px-5 py-4 rounded-md">
+			<div className="bg-white dark:bg-black mb-4 shadow-xl shadow rounded-md w-full flex flex-col sm:flex-row gap-3 sm:items-center justify-between px-5 py-4 ">
 				<div>
 					<span className="text-purple-800 text-sm">{props.title}</span>
 					<h3 className="font-bold mt-px">{props.content}</h3>

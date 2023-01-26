@@ -4,7 +4,6 @@ import wrapper2 from '../redux/store/store'
 import { Provider } from 'react-redux'
 import ToastUtils from '@utils/toastUtil'
 
-import 'bootstrap/dist/css/bootstrap.min.css'
 import 'tailwindcss/tailwind.css'
 import '@toast-ui/editor/dist/toastui-editor.css';
 

@@ -2,7 +2,7 @@ import React from 'react'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import { mainActions } from '@redux/reducers/main'
-import BasicUrlBtn from "@component/modul/common/BasicUrlBtn";
+import BasicUrlBtn from '@component/modul/common/BasicUrlBtn'
 
 const Header = () => {
 	let dispatch = useDispatch()
@@ -13,15 +13,15 @@ const Header = () => {
 	}
 	return (
 		<>
-			<nav className="bg-gray-50 border-b border-gray-200 fixed z-50 w-full xl:ml-96 pr-96 h-16">
-				<div className="px-3 py-3 lg:px-5 lg:pl-3">
+			<nav className="fixed z-40 bg-gray-50 dark:bg-black text-black dark:text-white border-b border-gray-200 dark:border-gray-600 rounded-b-lg w-full lg:ml-96 pr-96 h-16">
+				<div className="px-3 py-3 lg:py-4 lg:px-5 lg:pl-3">
 					<div className="flex items-center justify-between">
 						<div className="flex items-center justify-start">
 							<button
 								id="toggleSidebarMobile"
 								aria-expanded="true"
 								aria-controls="sidebar"
-								className="lg:hidden mr-2 text-gray-600 hover:text-gray-900 cursor-pointer p-2 hover:bg-gray-100 focus:bg-gray-100 focus:ring-2 focus:ring-gray-100 rounded"
+								className="lg:hidden mr-2 cursor-pointer p-2 hover:ring-2 hover:ring-gray-100 focus:ring-2 focus:ring-gray-100 rounded"
 								onClick={() => {
 									onClick()
 								}}

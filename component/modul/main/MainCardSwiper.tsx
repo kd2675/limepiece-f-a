@@ -35,31 +35,21 @@ const MainCardSwiper = (props: PropsType) => {
 						{props.data.map((v, i, a) => {
 							return (
 								<SwiperSlide key={v.postPictureId}>
-									<div className={'rounded h-100 w-full'}>
-										<img className="max-w-full h-100 rounded" src={v.postPictureContent} />
-									</div>
+									<img className="h-full rounded" src={process.env.NEXT_PUBLIC_API_SERVER_URL + v.postPictureContent} />
 								</SwiperSlide>
 							)
 						})}
 						<SwiperSlide>
-							<div className={'rounded h-100 w-full'}>
-								<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/2457278/pexels-photo-2457278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-							</div>
+							<img className="h-full w-full rounded" src="https://images.pexels.com/photos/2457278/pexels-photo-2457278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
 						</SwiperSlide>
 						<SwiperSlide>
-							<div className={'rounded h-100 w-full'}>
-								<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/2457278/pexels-photo-2457278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-							</div>
+							<img className="h-full rounded" src="https://images.pexels.com/photos/2457278/pexels-photo-2457278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
 						</SwiperSlide>
 						<SwiperSlide>
-							<div className={'rounded h-100 w-full'}>
-								<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/327331/pexels-photo-327331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-							</div>
+							<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/327331/pexels-photo-327331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
 						</SwiperSlide>
 						<SwiperSlide>
-							<div className={'rounded h-100 w-full'}>
-								<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/1343537/pexels-photo-1343537.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-							</div>
+							<img className="h-full w-full rounded" src="https://images.pexels.com/photos/1343537/pexels-photo-1343537.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
 						</SwiperSlide>
 					</Swiper>
 				</div>
