@@ -3,7 +3,7 @@ import React from 'react'
 const BasicLoading = () => {
 	return (
 		<>
-			<div>loading...</div>
+			<div className={'h-32 lg:h-64'}>loading...</div>
 		</>
 	)
 }

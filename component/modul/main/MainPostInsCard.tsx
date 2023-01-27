@@ -1,4 +1,7 @@
 import React from 'react'
+import {useDispatch} from "react-redux";
+import {mainActions} from "@redux/reducers/main";
+import {useRouter} from "next/router";
 
 type PropsType = {
 	title: string
@@ -9,6 +12,9 @@ type PropsType = {
 }
 
 const MainPostInsCard = (props: PropsType) => {
+	const dispatch = useDispatch();
+	let router = useRouter();
+
 	return (
 		<>
 			<div className="bg-white dark:bg-black mb-4 shadow-xl shadow rounded-md w-full flex flex-col sm:flex-row gap-3 sm:items-center justify-between px-5 py-4 ">
@@ -23,7 +29,8 @@ const MainPostInsCard = (props: PropsType) => {
 					<button
 						className="bg-purple-900 text-white font-medium px-4 py-2 rounded-md flex gap-1 items-center"
 						onClick={() => {
-							props.onClick()
+							// dispatch(mainActions.setSelect(2))
+							router.push({query:'select=2'})
 						}}
 					>
 						{props.btnText}{' '}

@@ -1,7 +1,9 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useRouter } from 'next/router'
 import { RootState } from '@redux/store/store'
+import BasicSwitchBtn from '@component/modul/common/BasicSwitchBtn'
+import ModalBg from '@component/modul/common/ModalBg'
 
 const LeftSidebar = () => {
 	let dispatch = useDispatch()
@@ -11,6 +13,7 @@ const LeftSidebar = () => {
 
 	return (
 		<>
+			{isLeftSidebar =='y' ? <ModalBg></ModalBg>:<></>}
 			<aside
 				id="leftSidebar"
 				className={
@@ -22,20 +25,23 @@ const LeftSidebar = () => {
 				<div className="relative flex-1 flex flex-col min-h-0 pt-20 lg:pt-8">
 					<div className="flex-1 flex flex-col pb-4 overflow-y-auto">
 						<div className="flex-1 px-3 divide-y space-y-1">
-							<ul className="space-y-2 pb-2">
-								<li>
-									<div className="flex justify-start pb-4">
-										<a href="#" className="text-4xl font-bold lg:ml-2.5">
-											<span className="whitespace-nowrap">menu</span>
-										</a>
+							<div className="space-y-2 pt-2">
+								<div className="flex pb-4">
+									<a href="#" className="flex-2 justify-start relative w-48 text-4xl font-bold ml-8">
+										<span className="whitespace-nowrap">menu</span>
+									</a>
+									<div className={'flex-1 justify-end'}>
+										<BasicSwitchBtn></BasicSwitchBtn>
 									</div>
-								</li>
+								</div>
+							</div>
+							<ul className="space-y-2 pt-4 pb-2">
 								<li>
 									<a
 										onClick={() => {
 											router.push('/login')
 										}}
-										className="text-base font-normal rounded-lg flex items-center p-2 hover:bg-gray-200 group"
+										className="text-base font-normal cursor-pointer rounded-lg flex items-center p-2 hover:bg-gray-200 group"
 									>
 										<svg className="w-6 h-6 group-hover:text-gray-900 transition duration-75" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
 											<path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"></path>
@@ -50,7 +56,7 @@ const LeftSidebar = () => {
 											router.push('/signup')
 										}}
 										target="_blank"
-										className="text-base font-normal rounded-lg hover:bg-gray-200 flex items-center p-2 group "
+										className="text-base font-normal cursor-pointer rounded-lg hover:bg-gray-200 flex items-center p-2 group "
 									>
 										<svg className="w-6 h-6 flex-shrink-0 group-hover:text-gray-900 transition duration-75" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
 											<path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
@@ -77,18 +83,18 @@ const LeftSidebar = () => {
 										<span className="ml-3 flex-1 whitespace-nowrap">4번 메뉴</span>
 									</a>
 								</li>
-								<li>
-									<a href="#" className="text-base font-normal rounded-lg hover:bg-gray-200 flex items-center p-2 group ">
-										<svg className="w-6 h-6 flex-shrink-0 group-hover:text-gray-900 transition duration-75" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-											<path
-												fillRule="evenodd"
-												d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z"
-												clipRule="evenodd"
-											></path>
-										</svg>
-										<span className="ml-3 flex-1 whitespace-nowrap">5번메뉴</span>
-									</a>
-								</li>
+								{/*<li>*/}
+								{/*	<a href="#" className="text-base font-normal rounded-lg hover:bg-gray-200 flex items-center p-2 group ">*/}
+								{/*		<svg className="w-6 h-6 flex-shrink-0 group-hover:text-gray-900 transition duration-75" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">*/}
+								{/*			<path*/}
+								{/*				fillRule="evenodd"*/}
+								{/*				d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z"*/}
+								{/*				clipRule="evenodd"*/}
+								{/*			></path>*/}
+								{/*		</svg>*/}
+								{/*		<span className="ml-3 flex-1 whitespace-nowrap">5번메뉴</span>*/}
+								{/*	</a>*/}
+								{/*</li>*/}
 								<li>
 									<a href="#" className="text-base font-normal rounded-lg hover:bg-gray-200 flex items-center p-2 group ">
 										<svg className="w-6 h-6 flex-shrink-0 group-hover:text-gray-900 transition duration-75" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">

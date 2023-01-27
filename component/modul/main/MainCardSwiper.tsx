@@ -11,7 +11,7 @@ type PropsType = {
 const MainCardSwiper = (props: PropsType) => {
 	return (
 		<>
-			<div className="pt-4 py-4">
+			<div className="pt-4 py-4 h-full">
 				<div className="flex justify-between gap-1 mb-1">
 					<Swiper
 						modules={[Autoplay, EffectCoverflow]}

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import BasicInput from '@component/modul/common/BasicInput'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
@@ -12,6 +12,7 @@ import PostInsTitleInput from '@component/modul/postIns/PostInsTitleInput'
 import PostInsCateInput from '@component/modul/postIns/PostInsCateInput'
 import PostInsContentInput from '@component/modul/postIns/PostInsContentInput'
 import { insPost } from '@api/main'
+import { mainActions } from '@redux/reducers/main'
 
 const Index = () => {
 	let dispatch = useDispatch()
@@ -32,7 +33,6 @@ const Index = () => {
 		const map = new Map()
 
 		if (data.postPicture) {
-
 			data.postPicture.map((v, i, a) => {
 				let indexOf = data.postContent.indexOf(v)
 				if (indexOf !== -1) {
@@ -47,15 +47,15 @@ const Index = () => {
 		let res = await insPost(data)
 
 		if (res.data == 1) {
-			dispatch(toastActions.addToast({msg: '게시글이 저장되었습니다.'}));
+			dispatch(toastActions.addToast({ msg: '게시글이 저장되었습니다.' }))
 			setTimeout(() => {
 				router.push('/')
-			}, 3000);
+			}, 3000)
 		} else {
-			dispatch(toastActions.addToast({msg: '서버오류'}))
+			dispatch(toastActions.addToast({ msg: '서버오류' }))
 		}
 
-		console.log('res : ', res.data);
+		console.log('res : ', res.data)
 	}
 	const submitErrorHandler: SubmitErrorHandler<PostInsRegisterSchemaType> = (data) => {
 		let value = Object.values(data)[0]
@@ -64,12 +64,35 @@ const Index = () => {
 		dispatch(toastActions.addToast({ msg: value.message }))
 	}
 
+	useEffect(()=>{
+		router.push({query: 'select=2'})
+		router.beforePopState((state) => {
+			dispatch(mainActions.setSelect(1));
+			return true;
+		});
+	}, [])
+
 	return (
 		<>
-			<FormProvider {...methods}>
-				<div className="bg-gray-50 min-h-screen md:px-20 pt-6 py-6">
+			<div className="w-full bg-gray-50 min-h-screen md:px-20 pt-12 py-6">
+				<FormProvider {...methods}>
 					<div className="rounded-md px-6 py-10 max-w-2xl mx-auto">
-						<h1 className="text-center text-2xl font-bold text-gray-500 mb-10">ADD POST</h1>
+						<div className={'flex'}>
+							<div className="flex-1 justify-start">
+								<button
+									type="button"
+									className="btn-close box-content w-4 h-4 ml-2 text-black border-none rounded-none opacity-50 focus:shadow-none focus:outline-none focus:opacity-100 hover:text-black hover:opacity-75 hover:no-underline"
+									data-mdb-dismiss="toast"
+									aria-label="Close"
+									onClick={() => {
+										router.back()
+									}}
+								></button>
+							</div>
+							<h1 className="justify-center text-center text-2xl font-bold text-gray-500 mb-4">ADD POST</h1>
+							<div className={'flex-1 justify-end'}></div>
+						</div>
+
 						<div className="space-y-4">
 							<PostInsCateInput register={postCategoryIdRegister}></PostInsCateInput>
 							<PostInsTitleInput register={postTitleRegister}></PostInsTitleInput>
@@ -86,8 +109,8 @@ const Index = () => {
 							</button>
 						</div>
 					</div>
-				</div>
-			</FormProvider>
+				</FormProvider>
+			</div>
 		</>
 	)
 }

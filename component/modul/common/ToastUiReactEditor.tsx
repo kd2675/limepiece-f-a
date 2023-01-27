@@ -62,7 +62,7 @@ const ToastUiReactEditor = () => {
 				ref={editorRef}
 				initialEditType="wysiwyg"
 				previewStyle={window.innerWidth > 1000 ? 'vertical' : 'tab'}
-				height="600px"
+				height="430px"
 				hideModeSwitch={true}
 				useCommandShortcut={false}
 				toolbarItems={toolbarItems}

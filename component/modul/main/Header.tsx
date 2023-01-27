@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import { mainActions } from '@redux/reducers/main'
 import BasicUrlBtn from '@component/modul/common/BasicUrlBtn'
+import HeaderCategory from "@component/modul/main/HeaderCategory";
 
 const Header = () => {
 	let dispatch = useDispatch()
