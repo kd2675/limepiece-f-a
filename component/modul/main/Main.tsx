@@ -56,7 +56,7 @@ const Main = () => {
 									</div>
 								))}
 								{/*인피니티 스크롤 옵저버*/}
-								<div ref={ref} style={{ position: 'absolute' }}></div>
+								<div ref={ref} style={{ position: 'absolute', bottom: '100px'}}></div>
 							</>
 						)}
 						{/*<MainPplCard></MainPplCard>*/}

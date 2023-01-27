@@ -27,12 +27,13 @@ const LeftSidebar = () => {
 						<div className="flex-1 px-3 divide-y space-y-1">
 							<div className="space-y-2 pt-2">
 								<div className="flex pb-4">
-									<a href="#" className="flex-2 justify-start relative w-48 text-4xl font-bold ml-8">
-										<span className="whitespace-nowrap">menu</span>
+									<a href="#" className="flex-1 justify-start relative w-48 text-4xl font-bold ml-8">
+										{/*<span className="whitespace-nowrap">menu</span>*/}
 									</a>
-									<div className={'flex-1 justify-end'}>
+									<div className={'flex-1 justify-center'}>
 										<BasicSwitchBtn></BasicSwitchBtn>
 									</div>
+									<div className={'flex-1 justify-end'}></div>
 								</div>
 							</div>
 							<ul className="space-y-2 pt-4 pb-2">
