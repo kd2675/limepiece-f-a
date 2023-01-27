@@ -12,6 +12,7 @@ import { toastActions } from '@redux/reducers/toast'
 import { LoginV1 } from '@api/login'
 import LoginEmailInput from "@component/modul/login/LoginEmailInput";
 import LoginPwdInput from "@component/modul/login/LoginPwdInput";
+import {authActions} from "@redux/reducers/auth";
 
 const Index = () => {
 	let dispatch = useDispatch()
@@ -27,8 +28,9 @@ const Index = () => {
 	const pwdRegister = methods.register('userPwd')
 
 	const submitHandler: SubmitHandler<LoginRegisterSchemaType> = async (data) => {
-		let res = await LoginV1(data)
-		console.log('res : ', res.data)
+		// let res = await LoginV1(data)
+		dispatch(authActions.login(data))
+		// console.log('res : ', res.data)
 	}
 	const submitErrorHandler: SubmitErrorHandler<LoginRegisterSchemaType> = (data) => {
 		let value = Object.values(data)[0]

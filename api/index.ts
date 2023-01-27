@@ -1,10 +1,12 @@
 import axiosLib from 'axios'
+import {useSelector} from "react-redux";
+import {RootState} from "@redux/store/store";
 
 export const axios = axiosLib.create({
 	baseURL: `${process.env.NEXT_PUBLIC_API_SERVER_URL}`, // typeof location !== "undefined"
 	// headers: {
 	// 	'X-Auth-Token': token
-	// }
+	// },
 	// ? ( location?.origin.indexOf("yeoboya.com") > -1 ? location?.origin : process.env.API_SERVER_URL )
 	// : process.env.API_SERVER_URL,
 	// adapter: cacheAdapterEnhancer(axiosLib.defaults.adapter, { enabledByDefault: false }),

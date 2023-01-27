@@ -10,12 +10,18 @@ import toast from '../reducers/toast/index';
 import {Toast} from "@redux/types/toastType";
 import signUp, {SignUpReducerType} from "@redux/reducers/signUp";
 import main, {MainReducerType} from "@redux/reducers/main";
+import auth, {AuthReducerType} from "@redux/reducers/auth";
+import createSagaMiddleware from "@redux-saga/core";
+import {Router} from "next/router";
+import {QueryClient} from "@tanstack/query-core";
+import rootSagas from "@redux/saga";
 
 // ### 리듀서 State 타입 정의
 export interface ReducerStates {
     toast: Toast[];
     signUp: SignUpReducerType
     main: MainReducerType
+    auth: AuthReducerType
 }
 
 // ### 루트 리듀서 생성
@@ -34,6 +40,7 @@ const rootReducer = (state: ReducerStates, action: AnyAction): CombinedState<Red
                 toast,
                 signUp,
                 main,
+                auth
 
             });
             return combinedReducer(state, action);
@@ -41,10 +48,19 @@ const rootReducer = (state: ReducerStates, action: AnyAction): CombinedState<Red
     }
 };
 
+export const queryClient = new QueryClient()
+
 // ### store 생성 함수
 const makeStore = () => {
     // 미들웨어 추가 (필요 없으면 생략)
     const middleware = getDefaultMiddleware();
+    const sagaMiddleware = createSagaMiddleware({
+        context: {
+            router: Router,
+            queryClient: queryClient,
+        },
+    })
+
     if (process.env.NODE_ENV === 'development') {
         // middleware.push(logger);
     }
@@ -52,11 +68,11 @@ const makeStore = () => {
     // store 생성
     const store = configureStore({
         reducer: rootReducer as Reducer<ReducerStates, AnyAction>, // 리듀서
-        middleware, // 미들웨어
-        // middleware: [...getDefaultMiddleware(), logger]
+        // middleware, // 미들웨어
+        middleware: [...getDefaultMiddleware(), sagaMiddleware]
         // devTools: process.env.NODE_ENV === 'development' // 개발자도구
     });
-
+    sagaMiddleware.run(rootSagas);
     // store 반환
     return store;
 };
