@@ -19,7 +19,7 @@ const MainCard = (props: PropsType) => {
 	const [ref, inView] = useInView()
 
 	useEffect(() => {
-		if (inView) {
+		if (inView || !isView) {
 			setIsView(true)
 		}
 	}, [inView])

@@ -38,7 +38,7 @@ const DraftJsEditor = ({ htmlStr, setHtmlStr }:IEditor) => {
             reader.onloadend = async () => {
                 const formData = new FormData();
                 formData.append("file", file);
-                const res = await axios.post('/api/photo/upload', formData);
+                const res = await axios.post('/api/auth/photo/upload', formData);
 
                 resolve({ data: { link: res.data } });
             };

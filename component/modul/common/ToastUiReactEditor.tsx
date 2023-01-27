@@ -40,7 +40,7 @@ const ToastUiReactEditor = () => {
 		formData.append('file', blob);
 		formData.append('path', 'issue')
 
-		let res = await axios.post('/api/photo/upload', formData, {
+		let res = await axios.post('/api/auth/photo/upload', formData, {
 			headers: {
 				'Content-Type': 'multipart/form-data',
 				// 'Authorization': `Bearer ${getToken()}`,
