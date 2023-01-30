@@ -7,22 +7,11 @@ import Main from '@component/modul/main/Main'
 import PostIns from '@component/modul/postIns'
 import { useSelector } from 'react-redux'
 import { RootState } from '@redux/store/store'
-import Detail from "@component/modul/main/detail";
+import Detail from "@component/modul/detail";
 import {useRouter} from "next/router";
 
 const Index = () => {
-	let select = useSelector((state: RootState) => state.main.select)
-	let [state, setState] = useState<number>(1);
 	let router = useRouter();
-
-	useEffect(()=>{
-		if (router.query.select) {
-			select = Number(router.query.select);
-			setState(select);
-		} else {
-			setState(1);
-		}
-	}, [router])
 
 	return (
 		<div className={'overflow-hidden'}>
@@ -30,9 +19,7 @@ const Index = () => {
 			<div className="flex text-black dark:text-white">
 				<LeftSidebar></LeftSidebar>
 				<RightSidebar></RightSidebar>
-				{state === 1 && <Main></Main>}
-				{state === 2 && <PostIns></PostIns>}
-				{select === 1000 && <Detail></Detail>}
+				<Main></Main>
 			</div>
 			<Footer></Footer>
 		</div>

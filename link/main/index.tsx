@@ -3,11 +3,11 @@ import { useDispatch, useSelector } from 'react-redux'
 
 export type LinkType = 'push' | 'replace'
 
-export const goCsCenter = () => {
+export const goPostIns = () => {
 	const router = useRouter()
 	const goPage = ({ type }: { type: LinkType }) => {
 		router[type]({
-			pathname: '/cs/cscenter',
+			pathname: '/postins',
 		})
 	}
 	return goPage
