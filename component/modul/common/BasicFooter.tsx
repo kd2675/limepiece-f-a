@@ -1,10 +1,10 @@
 import React from 'react';
 
-const Footer = () => {
+const BasicFooter = () => {
     return (
         <>
             <footer>
-                <div className="fixed z-40 left-0 right-0 bottom-0 w-full">
+                <div className="fixed z-50 left-0 right-0 bottom-0 w-full">
                     <div className="w-full">
                         <div className="shadow rounded-lg p-4 sm:p-6 xl:p-8">
                             <div className="flex justify-center space-x-6">
@@ -54,9 +54,8 @@ const Footer = () => {
                     </div>
                 </div>
             </footer>
-            
         </>
     );
 };
 
-export default Footer;
+export default BasicFooter;

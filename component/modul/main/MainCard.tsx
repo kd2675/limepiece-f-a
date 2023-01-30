@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, EffectCoverflow } from 'swiper'
 import { useRouter } from 'next/router'
@@ -7,7 +7,8 @@ import MainCardSwiper from '@component/modul/main/MainCardSwiper'
 import { useInView } from 'react-intersection-observer'
 import { useMainCardQuery, useMainInfiniteQuery } from '../../../query/main'
 import { PostType } from '@api/main'
-import BasicLoading from "@component/modul/common/BasicLoading";
+import BasicLoading from '@component/modul/common/BasicLoading'
+import { goDetail } from '../../../link/main'
 
 type PropsType = PostType
 
@@ -15,17 +16,28 @@ const MainCard = (props: PropsType) => {
 	let router = useRouter()
 	let dispatch = useDispatch()
 
+	let goDetailPage = goDetail()
+
 	const [isView, setIsView] = useState<boolean>(false)
 	const [ref, inView] = useInView()
+	let ref1 = useRef(null);
 
 	useEffect(() => {
-		if (inView || !isView) {
-			setIsView(true)
+		if (inView) {
+			if (!isView) {
+				setIsView(true)
+			}
 		}
 	}, [inView])
 	return (
 		<>
-			<article className="flex bg-white dark:bg-black flex-col mb-4 p-6 rounded-xl break-inside break-inside-avoid bg-clip-border" ref={ref}>
+			<article
+				className="flex bg-white cursor-pointer dark:bg-black flex-col mb-4 p-6 rounded-xl break-inside break-inside-avoid bg-clip-border"
+				ref={ref}
+				onClick={() => {
+					goDetailPage({ type: 'push', id: 1 })
+				}}
+			>
 				<div className=" p-1 rounded pb-6 items-center justify-between">
 					<div className="flex">
 						<a className="inline-block mr-4" href="#">
@@ -43,7 +55,7 @@ const MainCard = (props: PropsType) => {
 				</div>
 				<h2 className="text-3xl font-extrabold">{props.postTitle}</h2>
 
-				{(inView || isView) ? <MainCardSwiper data={props.postPicture}></MainCardSwiper> : <BasicLoading></BasicLoading>}
+				{inView || isView ? <MainCardSwiper data={props.postPicture}></MainCardSwiper> : <BasicLoading></BasicLoading>}
 
 				<p>{props.postContent}</p>
 				<div className="py-4">

@@ -3,6 +3,16 @@ import { useDispatch, useSelector } from 'react-redux'
 
 export type LinkType = 'push' | 'replace'
 
+export const goMain = () => {
+	const router = useRouter()
+	const goPage = ({ type }: { type: LinkType }) => {
+		router[type]({
+			pathname: '/',
+		})
+	}
+	return goPage
+}
+
 export const goPostIns = () => {
 	const router = useRouter()
 	const goPage = ({ type }: { type: LinkType }) => {
@@ -13,31 +23,31 @@ export const goPostIns = () => {
 	return goPage
 }
 
-export const goOneOnOne = () => {
+export const goDetail = () => {
 	const router = useRouter()
-	const goPage = ({ type }: { type: LinkType }) => {
+	const goPage = ({ type, id }: { type: LinkType, id:number }) => {
 		router[type]({
-			pathname: '/cs/oneonone',
+			pathname: '/detail/'+id,
 		})
 	}
 	return goPage
 }
 
-export const goNotice = () => {
+export const goLogin = () => {
 	const router = useRouter()
 	const goPage = ({ type }: { type: LinkType }) => {
 		router[type]({
-			pathname: '/cs/notice',
+			pathname: '/login',
 		})
 	}
 	return goPage
 }
 
-export const goNotification = () => {
+export const goSignUp = () => {
 	const router = useRouter()
 	const goPage = ({ type }: { type: LinkType }) => {
 		router[type]({
-			pathname: '/cs/notification',
+			pathname: '/signup',
 		})
 	}
 	return goPage

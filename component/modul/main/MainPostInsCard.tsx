@@ -2,6 +2,7 @@ import React from 'react'
 import {useDispatch} from "react-redux";
 import {mainActions} from "@redux/reducers/main";
 import {useRouter} from "next/router";
+import {goPostIns} from "../../../link/main";
 
 type PropsType = {
 	title: string
@@ -14,6 +15,7 @@ type PropsType = {
 const MainPostInsCard = (props: PropsType) => {
 	const dispatch = useDispatch();
 	let router = useRouter();
+	let goPostInsPage = goPostIns();
 
 	return (
 		<>
@@ -29,8 +31,7 @@ const MainPostInsCard = (props: PropsType) => {
 					<button
 						className="bg-purple-900 text-white font-medium px-4 py-2 rounded-md flex gap-1 items-center"
 						onClick={() => {
-							// dispatch(mainActions.setSelect(2))
-							router.push({query:'select=2'})
+							goPostInsPage({type: 'push'})
 						}}
 					>
 						{props.btnText}{' '}

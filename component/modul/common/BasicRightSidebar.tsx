@@ -1,7 +1,7 @@
 import React from 'react';
 import BasicLRBar from "@component/modul/common/BasicLRBar";
 
-const RightSidebar = () => {
+const BasicRightSidebar = () => {
     return (
         <>
             <aside id="rightSidebar" className="fixed hidden bg-gray-50 dark:bg-black mt-10 z-30 h-full top-0 right-0 xl:flex lg:hidden flex-shrink-0 flex-col w-96 transition-width duration-75" aria-label="Sidebar">
@@ -189,4 +189,4 @@ const RightSidebar = () => {
     );
 };
 
-export default RightSidebar;
+export default BasicRightSidebar;

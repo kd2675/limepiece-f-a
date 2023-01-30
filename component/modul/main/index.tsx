@@ -1,27 +1,23 @@
 import React, {useEffect, useState} from 'react'
-import LeftSidebar from '@component/modul/main/LeftSidebar'
-import RightSidebar from '@component/modul/main/RightSidebar'
-import Header from '@component/modul/main/Header'
-import Footer from '@component/modul/main/Footer'
 import Main from '@component/modul/main/Main'
-import PostIns from '@component/modul/postIns'
-import { useSelector } from 'react-redux'
-import { RootState } from '@redux/store/store'
-import Detail from "@component/modul/detail";
 import {useRouter} from "next/router";
+import BasicHeader from "@component/modul/common/BasicHeader";
+import BasicFooter from "@component/modul/common/BasicFooter";
+import BasicLeftSidebar from "@component/modul/common/BasicLeftSidebar";
+import BasicRightSidebar from "@component/modul/common/BasicRightSidebar";
 
 const Index = () => {
 	let router = useRouter();
 
 	return (
 		<div className={'overflow-hidden'}>
-			<Header></Header>
+			<BasicHeader></BasicHeader>
 			<div className="flex text-black dark:text-white">
-				<LeftSidebar></LeftSidebar>
-				<RightSidebar></RightSidebar>
+				<BasicLeftSidebar></BasicLeftSidebar>
+				<BasicRightSidebar></BasicRightSidebar>
 				<Main></Main>
 			</div>
-			<Footer></Footer>
+			<BasicFooter></BasicFooter>
 		</div>
 	)
 }

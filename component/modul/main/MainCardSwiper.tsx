@@ -12,7 +12,12 @@ const MainCardSwiper = (props: PropsType) => {
 	return (
 		<>
 			<div className="pt-4 py-4 h-full">
-				<div className="flex justify-between gap-1 mb-1">
+				<div
+					className="flex justify-between gap-1 mb-1"
+					onClick={(e) => {
+						e.stopPropagation()
+					}}
+				>
 					<Swiper
 						modules={[Autoplay, EffectCoverflow]}
 						spaceBetween={-60}
@@ -35,7 +40,7 @@ const MainCardSwiper = (props: PropsType) => {
 						{props.data.map((v, i, a) => {
 							return (
 								<SwiperSlide key={v.postPictureId}>
-									<img className="h-full rounded" src={process.env.NEXT_PUBLIC_API_SERVER_URL + v.postPictureContent} />
+									<img className="h-full rounded" src={process.env.NEXT_PUBLIC_API_SERVER_URL+ 'api/image/show/' + v.postPictureContent} />
 								</SwiperSlide>
 							)
 						})}
