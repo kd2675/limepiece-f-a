@@ -1,13 +1,13 @@
 import axios from "@api/index";
 import {call, put, takeLeading} from "@redux-saga/core/effects";
-import {LoginParamType, LoginV1, TokenType} from "@api/login";
+import {LoginParamType, loginV1, TokenType} from "@api/login";
 import {PayloadAction} from "@reduxjs/toolkit";
 import {authActions} from "@redux/reducers/auth";
 import cookie from 'react-cookies'
 
 function* login(action: PayloadAction<LoginParamType>) {
     try {
-        const {data}:{data:TokenType} = yield call(LoginV1, action.payload);
+        const {data}:{data:TokenType} = yield call(loginV1, action.payload);
         console.log(data);
         yield put(authActions.loginSuccess());
         //

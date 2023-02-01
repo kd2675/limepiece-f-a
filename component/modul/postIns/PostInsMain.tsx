@@ -21,7 +21,7 @@ const PostInsMain = () => {
         reValidateMode: 'onSubmit',
     })
 
-    const postCategoryIdRegister = methods.register('postCategoryId')
+    const categoryPostIdRegister = methods.register('categoryPostId')
     const postTitleRegister = methods.register('postTitle')
     const postContentRegister = methods.register('postContent')
     const postPictureRegister = methods.register('postPicture')
@@ -83,7 +83,7 @@ const PostInsMain = () => {
                         </div>
 
                         <div className="space-y-4">
-                            <PostInsCateInput register={postCategoryIdRegister}></PostInsCateInput>
+                            <PostInsCateInput register={categoryPostIdRegister}></PostInsCateInput>
                             <PostInsTitleInput register={postTitleRegister}></PostInsTitleInput>
                             <PostInsContentInput register={postContentRegister}></PostInsContentInput>
 

@@ -1,7 +1,7 @@
 import axios from '@api/index'
 import { LoginRegisterSchemaType } from '@schema/login'
 
-export const LoginV1 = async (data: LoginParamType) => {
+export const loginV1 = async (data: LoginParamType) => {
 	return await axios.post<TokenType>('/api/auth/login', data)
 }
 

@@ -18,15 +18,15 @@ export type PostType = {
 	postTitle: string
 	postContent: string
 	postDate: string
-	postCategory: PostCategoryType
+	categoryPost: CategoryPostType
 	user: UserType
 	postPicture: PostPicture[]
 }
 
-export type PostCategoryType = {
-	postCategoryId: number
-	postCategoryContent: string
-	postCategoryLogin: string
+export type CategoryPostType = {
+	categoryPostId: number
+	categoryPostContent: string
+	categoryPostLogin: string
 }
 
 export type UserType = {

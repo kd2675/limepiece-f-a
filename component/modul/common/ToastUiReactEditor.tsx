@@ -5,6 +5,7 @@ import { useFormContext } from 'react-hook-form'
 import {checkFile, checkFiles} from "@utils/photoUtil";
 import {useDispatch} from "react-redux";
 import {toastActions} from "@redux/reducers/toast";
+import {imageUpload} from "@api/image";
 
 const ToastUiReactEditor = () => {
 	let dispatch = useDispatch();
@@ -40,12 +41,7 @@ const ToastUiReactEditor = () => {
 		formData.append('file', blob);
 		formData.append('path', 'issue')
 
-		let res = await axios.post('/api/auth/image/upload', formData, {
-			headers: {
-				'Content-Type': 'multipart/form-data',
-				// 'Authorization': `Bearer ${getToken()}`,
-			},
-		})
+		let res = await imageUpload(formData)
 		console.log(res.data);
 		let values = getValues('postPicture');
 		if (values) {
@@ -69,7 +65,9 @@ const ToastUiReactEditor = () => {
 				hooks={{
 					addImageBlobHook: async (blob, callback) => {
 						const uploadedImageURL = await uploadImage(blob)
-						await callback(uploadedImageURL, 'image')
+						if (uploadedImageURL) {
+							await callback(uploadedImageURL, 'image');
+						}
 					},
 				}}
 				onChange={onChange}

@@ -9,7 +9,7 @@ import { LoginRegisterSchema, LoginRegisterSchemaType } from '@schema/login'
 import BasicInput from '@component/modul/common/BasicInput'
 import { insSignUp } from '@api/signUp'
 import { toastActions } from '@redux/reducers/toast'
-import { LoginV1 } from '@api/login'
+import { loginV1 } from '@api/login'
 import LoginEmailInput from "@component/modul/login/LoginEmailInput";
 import LoginPwdInput from "@component/modul/login/LoginPwdInput";
 import {authActions} from "@redux/reducers/auth";
@@ -28,7 +28,7 @@ const Index = () => {
 	const pwdRegister = methods.register('userPwd')
 
 	const submitHandler: SubmitHandler<LoginRegisterSchemaType> = async (data) => {
-		// let res = await LoginV1(data)
+		// let res = await loginV1(data)
 		dispatch(authActions.login(data))
 		// console.log('res : ', res.data)
 	}
