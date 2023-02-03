@@ -116,4 +116,6 @@ a {
     }
 }
 
-
+.swiper-slide img {
+    object-fit: contain;
+}

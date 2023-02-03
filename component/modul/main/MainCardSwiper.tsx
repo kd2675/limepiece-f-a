@@ -18,9 +18,8 @@ const MainCardSwiper = (props: PropsType) => {
 					}}
 				>
 					{props.data.length > 0 && <Swiper
-						className={'flex h-28 md:h-48 lg:h-64 xl:h-96'}
+						className={'flex h-48 lg:h-64 xl:h-96'}
 						modules={[Autoplay, EffectCoverflow]}
-
 						spaceBetween={-60}
 						effect={'coverflow'}
 						centeredSlides={true}
@@ -41,7 +40,7 @@ const MainCardSwiper = (props: PropsType) => {
 						{props.data.map((v, i, a) => {
 							return (
 								<SwiperSlide key={v.postPictureId}>
-									<img className="h-full rounded" src={process.env.NEXT_PUBLIC_API_SERVER_URL+ 'api/image/show/' + v.postPictureContent} />
+									<img className="h-full w-full rounded" src={process.env.NEXT_PUBLIC_API_SERVER_URL+ 'api/image/show/' + v.postPictureContent} />
 								</SwiperSlide>
 							)
 						})}
