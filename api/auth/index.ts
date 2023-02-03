@@ -8,7 +8,7 @@ export const loginV1 = async (data: LoginParamType) => {
 }
 
 export const tokenRefreshV1 =  async () => {
-	return await axios.post<TokenType>('/api/auth/reissue', {}, {headers:{}})
+	return await axios.post<TokenType>('/api/auth/reIssue')
 }
 
 export type LoginParamType = LoginRegisterSchemaType

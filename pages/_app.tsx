@@ -1,33 +1,39 @@
 import type { AppProps } from 'next/app'
 import SSRProvider from 'react-bootstrap/SSRProvider'
-import wrapper2, {RootState} from '../redux/store/store'
-import {Provider, useDispatch, useSelector} from 'react-redux'
+import wrapper2, { RootState } from '../redux/store/store'
+import { Provider, useDispatch, useSelector } from 'react-redux'
 import ToastUtils from '@utils/toastUtil'
 
 import 'tailwindcss/tailwind.css'
-import '@toast-ui/editor/dist/toastui-editor.css';
+import '@toast-ui/editor/dist/toastui-editor.css'
 
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/pagination'
 
 import '../styles/globals.css'
 
 import { QueryClientProvider } from '@tanstack/react-query'
-import {useEffect, useState} from 'react'
+import { useEffect, useState } from 'react'
 import { QueryClient } from '@tanstack/query-core'
-import process from "process";
+import process from 'process'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-import {useRouter} from "next/router";
-import {setAuthorizationToken} from "@api/index";
-import {authActions} from "@redux/reducers/auth";
-
+import { useRouter } from 'next/router'
+import { setAuthorizationToken } from '@api/index'
+import { authActions } from '@redux/reducers/auth'
 
 function App({ Component, pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
 	const [queryClient] = useState(() => new QueryClient())
 
 	const router = useRouter()
+
+	useEffect(() => {
+		const isToken = store.getState().auth.isToken
+		if (!isToken) {
+			store.dispatch(authActions.tokenRefresh())
+		}
+	}, [router])
 
 	//스크롤 유지
 	// useEffect(() => {

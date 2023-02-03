@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, EffectCoverflow } from 'swiper'
-import { useMainCardQuery } from '../../../query/main'
 import { PostPicture } from '@api/main'
 
 type PropsType = {

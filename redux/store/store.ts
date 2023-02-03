@@ -12,7 +12,7 @@ import signUp, {SignUpReducerType} from "@redux/reducers/signUp";
 import main, {MainReducerType} from "@redux/reducers/main";
 import auth, {AuthReducerType} from "@redux/reducers/auth";
 import createSagaMiddleware from "@redux-saga/core";
-import {Router} from "next/router";
+import Router, { useRouter } from 'next/router'
 import {QueryClient} from "@tanstack/query-core";
 import rootSagas from "@redux/saga";
 

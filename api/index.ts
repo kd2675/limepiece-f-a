@@ -1,6 +1,6 @@
 import axiosLib from 'axios'
-import { useSelector } from 'react-redux'
-import { RootState } from '@redux/store/store'
+import { authActions } from '@redux/reducers/auth'
+import {tokenRefreshV1, TokenType} from '@api/auth'
 
 export const axios = axiosLib.create({
 	baseURL: `${process.env.NEXT_PUBLIC_API_SERVER_URL}`, // typeof location !== "undefined"
@@ -26,9 +26,22 @@ axios.interceptors.response.use(
 	(response) => {
 		return response
 	},
-	(error) => {
+	async (error) => {
 		if (error.response && error.response.status === 800) {
 			location.replace('/')
+		}
+		if (error.response && error.response.status === 401) {
+			console.log('401error');
+			try {
+				const originalRequest = error.config;
+				const { data }: { data: TokenType } = await tokenRefreshV1()
+				await setAuthorizationToken(data.accessToken)
+				originalRequest.headers['Authorization'] = `Bearer ${data.accessToken}`
+				authActions.setIsToken("y")
+				return await axios.request(originalRequest);
+			} catch (error) {
+				console.log("401error error : ", error);
+			}
 		}
 		// 로그처리나 필요한게 있다면? 추가??
 		return Promise.reject(error)
@@ -36,6 +49,7 @@ axios.interceptors.response.use(
 )
 
 export const setAuthorizationToken = async (token: string) => {
+	console.log('setAuthorizationToken')
 	if (token) {
 		axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
 	} else {

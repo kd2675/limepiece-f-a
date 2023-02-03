@@ -1,27 +1,32 @@
 import axios, { setAuthorizationToken } from '@api/index'
-import {call, put, take, takeLeading} from '@redux-saga/core/effects'
+import {call, getContext, put, take, takeLeading} from '@redux-saga/core/effects'
 import {LoginParamType, loginV1, tokenRefreshV1, TokenType} from '@api/auth'
 import { PayloadAction } from '@reduxjs/toolkit'
 import { authActions } from '@redux/reducers/auth'
-import cookie from 'react-cookies'
 import {toastActions} from "@redux/reducers/toast";
+import {NextRouter} from "next/router";
 
 function* loginSaga(action: PayloadAction<LoginParamType>) {
 	try {
 		const { data }: { data: TokenType } = yield call(loginV1, action.payload)
-		console.log("loginSaga", data)
 		yield put(authActions.loginSuccess({ accessToken: data.accessToken, refreshToken: data.refreshToken }))
+		console.log("loginSaga", data)
 	} catch (err) {
-		console.error(err)
 		yield put(authActions.loginFail())
+		console.error(err)
 	}
 }
 
 function* loginSuccessSaga(action: PayloadAction<TokenType>) {
+	const router: NextRouter = yield getContext('router')
+
 	try {
-        yield call(setAuthorizationToken, action.payload.accessToken)
-		console.log("loginSuccessSaga")
+		yield call(setAuthorizationToken, action.payload.accessToken)
 		yield put(toastActions.addToast({msg:'로그인 성공!.'}))
+		yield put(authActions.setIsToken('y'))
+
+		yield router.replace('/')
+		console.log("loginSuccessSaga")
 	} catch (err) {
 		console.error(err)
 	}
@@ -37,13 +42,18 @@ function* loginFailSaga() {
 }
 
 function* tokenRefreshSaga() {
-    try {
+	const router: NextRouter = yield getContext('router')
+
+	try {
 		const { data }: { data: TokenType } = yield call(tokenRefreshV1)
-		console.log("tokenRefreshSaga", data)
 		yield call(setAuthorizationToken, data.accessToken)
+		yield put(authActions.setIsToken("y"))
+
+		console.log("tokenRefreshSaga", data)
 	} catch (err) {
-		console.error(err)
 		yield put(authActions.loginFail())
+		yield router.replace('/')
+		console.error(err)
     }
 }
 
