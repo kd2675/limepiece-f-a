@@ -12,17 +12,19 @@ const MainCardSwiper = (props: PropsType) => {
 		<>
 			<div className="pt-4 py-4 h-full">
 				<div
-					className="flex justify-between gap-1 mb-1"
+					className=""
 					onClick={(e) => {
 						e.stopPropagation()
 					}}
 				>
-					<Swiper
+					{props.data.length > 0 && <Swiper
+						className={'flex h-28 md:h-48 lg:h-64 xl:h-96'}
 						modules={[Autoplay, EffectCoverflow]}
+
 						spaceBetween={-60}
 						effect={'coverflow'}
 						centeredSlides={true}
-						slidesPerView={2.5}
+						slidesPerView={1.2}
 						grabCursor={true}
 						coverflowEffect={{
 							rotate: 50,
@@ -43,19 +45,8 @@ const MainCardSwiper = (props: PropsType) => {
 								</SwiperSlide>
 							)
 						})}
-						<SwiperSlide>
-							<img className="h-full w-full rounded" src="https://images.pexels.com/photos/2457278/pexels-photo-2457278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-						</SwiperSlide>
-						<SwiperSlide>
-							<img className="h-full rounded" src="https://images.pexels.com/photos/2457278/pexels-photo-2457278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-						</SwiperSlide>
-						<SwiperSlide>
-							<img className="max-w-full h-100 rounded" src="https://images.pexels.com/photos/327331/pexels-photo-327331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-						</SwiperSlide>
-						<SwiperSlide>
-							<img className="h-full w-full rounded" src="https://images.pexels.com/photos/1343537/pexels-photo-1343537.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" />
-						</SwiperSlide>
-					</Swiper>
+					</Swiper>}
+
 				</div>
 			</div>
 		</>

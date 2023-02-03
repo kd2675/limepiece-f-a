@@ -32,6 +32,7 @@ axios.interceptors.response.use(
 		}
 		if (error.response && error.response.status === 401) {
 			console.log('401error');
+
 			try {
 				const originalRequest = error.config;
 				const { data }: { data: TokenType } = await tokenRefreshV1()
@@ -41,6 +42,7 @@ axios.interceptors.response.use(
 				return await axios.request(originalRequest);
 			} catch (error) {
 				console.log("401error error : ", error);
+				return Promise.reject(error)
 			}
 		}
 		// 로그처리나 필요한게 있다면? 추가??

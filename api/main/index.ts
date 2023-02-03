@@ -10,7 +10,7 @@ export const selPostPicture = async ({ postId }: { postId: number }) => {
 }
 
 export const insPost = async (data: insPostType) => {
-	return await axios.post('/api/post/ins', data)
+	return await axios.post('/api/post/insPost', data)
 }
 
 export type PostType = {
