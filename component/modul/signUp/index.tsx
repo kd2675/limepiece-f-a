@@ -10,7 +10,7 @@ import SignUpPwdCheckInput from '@component/modul/signUp/SignUpPwdCheckInput'
 import SignUpNameInput from '@component/modul/signUp/SignUpNameInput'
 import SignUpPhoneInput from '@component/modul/signUp/SignUpPhoneInput'
 import SignUpNickInput from '@component/modul/signUp/SignUpNickInput'
-import { insSignUp } from '@api/signUp'
+import { insSignUp } from '@api/auth'
 import {signUpActions} from "@redux/reducers/signUp";
 import {RootState} from "@redux/store/store";
 

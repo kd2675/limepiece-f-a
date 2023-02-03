@@ -1,7 +1,7 @@
 import type { AppProps } from 'next/app'
 import SSRProvider from 'react-bootstrap/SSRProvider'
-import wrapper2 from '../redux/store/store'
-import { Provider } from 'react-redux'
+import wrapper2, {RootState} from '../redux/store/store'
+import {Provider, useDispatch, useSelector} from 'react-redux'
 import ToastUtils from '@utils/toastUtil'
 
 import 'tailwindcss/tailwind.css'
@@ -19,11 +19,14 @@ import { QueryClient } from '@tanstack/query-core'
 import process from "process";
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import {useRouter} from "next/router";
+import {setAuthorizationToken} from "@api/index";
+import {authActions} from "@redux/reducers/auth";
 
 
 function App({ Component, pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
 	const [queryClient] = useState(() => new QueryClient())
+
 	const router = useRouter()
 
 	//스크롤 유지

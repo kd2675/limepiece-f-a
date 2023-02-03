@@ -1,11 +1,11 @@
 import axiosLib from 'axios'
-import {useSelector} from "react-redux";
-import {RootState} from "@redux/store/store";
+import { useSelector } from 'react-redux'
+import { RootState } from '@redux/store/store'
 
 export const axios = axiosLib.create({
 	baseURL: `${process.env.NEXT_PUBLIC_API_SERVER_URL}`, // typeof location !== "undefined"
 	// headers: {
-	// 	'Autholrization': token
+	// 	'Autholrization': useSelector((state: RootState) => state.auth.token)
 	// },
 	// ? ( location?.origin.indexOf("yeoboya.com") > -1 ? location?.origin : process.env.API_SERVER_URL )
 	// : process.env.API_SERVER_URL,
@@ -34,5 +34,13 @@ axios.interceptors.response.use(
 		return Promise.reject(error)
 	}
 )
+
+export const setAuthorizationToken = async (token: string) => {
+	if (token) {
+		axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
+	} else {
+		delete axios.defaults.headers.common['Authorization']
+	}
+}
 
 export default axios

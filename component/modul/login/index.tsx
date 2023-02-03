@@ -6,10 +6,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import { LoginRegisterSchema, LoginRegisterSchemaType } from '@schema/login'
-import BasicInput from '@component/modul/common/BasicInput'
-import { insSignUp } from '@api/signUp'
 import { toastActions } from '@redux/reducers/toast'
-import { loginV1 } from '@api/login'
 import LoginEmailInput from "@component/modul/login/LoginEmailInput";
 import LoginPwdInput from "@component/modul/login/LoginPwdInput";
 import {authActions} from "@redux/reducers/auth";

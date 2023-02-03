@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import {LoginParamType, TokenType} from "@api/login";
+import { LoginParamType, TokenType } from '@api/auth'
 
 export type AuthReducerType = {
 	token: string
@@ -13,19 +13,18 @@ const authReducer = createSlice({
 	name: 'Auth',
 	initialState: initState,
 	reducers: {
-		setToken: (state, action: PayloadAction<string>) => {
-			state.token = action.payload
-		},
 		login: (state, action: PayloadAction<LoginParamType>) => {
-
+			console.log('login')
 		},
-		loginSuccess: () => {
+		loginSuccess: (state, action: PayloadAction<TokenType>) => {
 			console.log('loginSuccess')
 		},
 		loginFail: () => {
 			console.log('loginFail')
 		},
+		tokenRefresh: () => {
 
+		},
 	},
 })
 
