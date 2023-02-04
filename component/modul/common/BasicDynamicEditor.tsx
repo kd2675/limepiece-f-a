@@ -1,7 +1,7 @@
-import React, {useEffect, useState} from 'react'
+import React, { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
-import {UseFormRegisterReturn} from "react-hook-form";
-import {PostInsRegisterSchemaType} from "@schema/postIns";
+import { UseFormRegisterReturn } from 'react-hook-form'
+import { PostInsRegisterSchemaType } from '@schema/postIns'
 const BasicEditor = dynamic(() => import('./ToastUiReactEditor'), { ssr: false })
 // const BasicEditor = dynamic(() => import('./DraftJsEditor'), { ssr: false })
 
