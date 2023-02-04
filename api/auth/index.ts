@@ -24,11 +24,11 @@ export const insSignUp = async (data:insSignUpType) => {
 }
 
 export const selSignUpEmailCheck = async (userEmail:string) => {
-	return await axios.get<number>(`/api/signUp/selEmailCheck?userEmail=${userEmail}`)
+	return await axios.get<number>(`/api/auth/selEmailCheck?userEmail=${userEmail}`)
 }
 
 export const selSignUpNickCheck = async (userNick:string) => {
-	return await axios.get<number>(`/api/signUp/selNickCheck?userNick=${userNick}`)
+	return await axios.get<number>(`/api/auth/selNickCheck?userNick=${userNick}`)
 }
 
 export type insSignUpType = SignUpRegisterSchemaType;
