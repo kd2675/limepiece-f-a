@@ -46,13 +46,15 @@ function* tokenRefreshSaga() {
 
 	try {
 		const { data }: { data: TokenType } = yield call(tokenRefreshV1)
-		yield call(setAuthorizationToken, data.accessToken)
+		if (data.accessToken == null) {
+			return;
+		}
+		yield call(setAuthorizationToken, data.accessToken);
 		yield put(authActions.setIsToken("y"))
 
 		console.log("tokenRefreshSaga", data)
 	} catch (err) {
-		yield put(authActions.loginFail())
-		yield router.replace('/')
+		yield put(authActions.setIsToken("n"))
 		console.error(err)
     }
 }

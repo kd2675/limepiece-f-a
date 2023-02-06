@@ -6,7 +6,6 @@ import BasicHeader from "@component/modul/common/BasicHeader";
 import BasicFooter from "@component/modul/common/BasicFooter";
 import BasicLeftSidebar from "@component/modul/common/BasicLeftSidebar";
 import BasicRightSidebar from "@component/modul/common/BasicRightSidebar";
-import {tokenRefreshV1, TokenType} from "@api/auth";
 
 const Index = () => {
 	let dispatch = useDispatch()

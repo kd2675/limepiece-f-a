@@ -17,7 +17,7 @@ export const goPostIns = () => {
 	const router = useRouter()
 	const goPage = ({ type }: { type: LinkType }) => {
 		router[type]({
-			pathname: '/postins',
+			pathname: '/ctf/postins',
 		})
 	}
 	return goPage

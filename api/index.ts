@@ -42,6 +42,7 @@ axios.interceptors.response.use(
 				return await axios.request(originalRequest);
 			} catch (error) {
 				console.log("401error error : ", error);
+				authActions.setIsToken("n")
 				return Promise.reject(error)
 			}
 		}
