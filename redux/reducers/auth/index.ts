@@ -2,15 +2,15 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { LoginParamType, TokenType } from '@api/auth'
 
 export type AuthReducerType = {
-	isToken: string
+	isToken: string | null
 }
 
 const initState: AuthReducerType = {
-	isToken: '',
+	isToken: null,
 }
 
 const authReducer = createSlice({
-	name: 'Auth',
+	name: 'auth',
 	initialState: initState,
 	reducers: {
 		setIsToken: (state, action: PayloadAction<string>) => {

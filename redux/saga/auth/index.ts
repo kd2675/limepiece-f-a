@@ -51,8 +51,7 @@ function* tokenRefreshSaga() {
 
 		console.log("tokenRefreshSaga", data)
 	} catch (err) {
-		yield put(authActions.loginFail())
-		yield router.replace('/')
+		yield put(authActions.setIsToken("n"))
 		console.error(err)
     }
 }

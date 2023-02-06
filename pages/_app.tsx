@@ -33,6 +33,11 @@ function App({ Component, pageProps }: AppProps) {
 		if (!isToken) {
 			store.dispatch(authActions.tokenRefresh())
 		}
+		if (router.pathname.startsWith('/ctf')) {
+			if (!isToken || isToken == 'n') {
+				router.replace('/');
+			}
+		}
 	}, [router])
 
 	//스크롤 유지
