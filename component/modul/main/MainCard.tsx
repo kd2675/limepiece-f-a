@@ -54,7 +54,7 @@ const MainCard = (props: PropsType) => {
 
 				{inView || isView ? <MainCardSwiper data={props.postPicture}></MainCardSwiper> : <BasicLoading></BasicLoading>}
 
-				<p>{props.postContent}</p>
+				<p>{props.postShort}</p>
 				<div className="py-4">
 					<a className="inline-flex items-center" href="#">
 						<span className="mr-2">

@@ -8,6 +8,8 @@ export const PostInsRegisterSchema = yup.object({
     postContent: yup.string()
         .required('내용을 입력하세요'),
     postPicture: yup.array(),
+    postShort: yup.string()
+        .required('요약을 입력하세요')
 })
 export type PostInsRegisterSchemaType = yup.InferType<typeof PostInsRegisterSchema>
 

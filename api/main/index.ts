@@ -17,6 +17,7 @@ export type PostType = {
 	postId: number
 	postTitle: string
 	postContent: string
+	postShort:string
 	postDate: string
 	categoryPost: CategoryPostType
 	user: UserType

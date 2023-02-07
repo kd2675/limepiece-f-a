@@ -13,7 +13,7 @@ const PostInsCateInput = (props: PropsType) => {
 	return (
 		<>
 			<BasicSelect id={'postInsCate'} type={'select'} autoComplete={'off'} register={props.register}>
-				<option value='' >-- 선택 --</option>
+				<option value='' >-- 게시판 카테고리 선택 --</option>
 				<option value={1}>1번</option>
 				<option value={2}>2번</option>
 				<option value={3}>3번</option>
