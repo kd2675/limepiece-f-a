@@ -55,6 +55,7 @@ const Main = () => {
 										))}
 									</div>
 								))}
+								<div className={'mb-20'}></div>
 								{/*인피니티 스크롤 옵저버*/}
 								<div ref={ref} style={{ position: 'absolute', bottom: '100px'}}></div>
 							</>

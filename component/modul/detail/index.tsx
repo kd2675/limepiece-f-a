@@ -1,12 +1,24 @@
-import React from 'react'
+import React, {useEffect} from 'react'
+import { useRouter } from 'next/router'
+import { useDispatch } from 'react-redux'
 
 const Index = () => {
+	const router = useRouter()
+	const dispatch = useDispatch()
+
+    useEffect(()=>{
+        console.log(router.query['id']);
+    }, [])
+
 	return (
 		<div>
 			<div className="w-full bg-white shadow-xl rounded-lg flex overflow-x-auto custom-scrollbar">
 				<div className="w-64 px-4">
 					<div className="h-16 flex items-center">
-						<a href="@component/modul/detail/index#" className="w-48 mx-auto bg-blue-600 hover:bg-blue-700 flex items-center justify-center text-gray-100 py-2 rounded space-x-2 transition duration-150">
+						<a
+							href="@component/modul/detail/index#"
+							className="w-48 mx-auto bg-blue-600 hover:bg-blue-700 flex items-center justify-center text-gray-100 py-2 rounded space-x-2 transition duration-150"
+						>
 							<svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 								<path strokeLinecap="round" stroke-linejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
 							</svg>
@@ -116,7 +128,11 @@ const Index = () => {
 				<div className="flex-1 px-2">
 					<div className="h-16 flex items-center justify-between">
 						<div className="flex items-center">
-							<a href="@component/modul/detail/index#" className="flex items-center text-gray-700 px-2 py-1 space-x-0.5 border border-gray-300 rounded-lg shadow hover:bg-gray-200 transition duration-100" title="Back">
+							<a
+								href="@component/modul/detail/index#"
+								className="flex items-center text-gray-700 px-2 py-1 space-x-0.5 border border-gray-300 rounded-lg shadow hover:bg-gray-200 transition duration-100"
+								title="Back"
+							>
 								<svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
 									<path
 										fill-rule="evenodd"

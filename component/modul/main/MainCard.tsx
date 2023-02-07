@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
 import MainCardSwiper from '@component/modul/main/MainCardSwiper'
@@ -17,7 +17,7 @@ const MainCard = (props: PropsType) => {
 
 	const [isView, setIsView] = useState<boolean>(false)
 	const [ref, inView] = useInView()
-	let ref1 = useRef(null);
+	let ref1 = useRef(null)
 
 	useEffect(() => {
 		if (inView) {
@@ -28,13 +28,7 @@ const MainCard = (props: PropsType) => {
 	}, [inView])
 	return (
 		<>
-			<article
-				className="flex bg-white cursor-pointer dark:bg-black flex-col mb-4 p-6 rounded-xl break-inside break-inside-avoid bg-clip-border"
-				ref={ref}
-				onClick={() => {
-					goDetailPage({ type: 'push', id: 1 })
-				}}
-			>
+			<article className="flex bg-white dark:bg-black flex-col mb-4 p-6 rounded-xl break-inside break-inside-avoid bg-clip-border" ref={ref}>
 				<div className=" p-1 rounded pb-6 items-center justify-between">
 					<div className="flex">
 						<a className="inline-block mr-4" href="#">
@@ -136,8 +130,13 @@ const MainCard = (props: PropsType) => {
 					</div>
 					{/*<!-- End comments row*/}
 					{/*<!-- More comments*/}
-					<div className="w-full">
-						<a href="#" className="py-3 px-4 w-full block bg-slate-100 text-center rounded-lg font-medium hover:bg-slate-200 transition ease-in-out delay-75">
+					<div
+						className="w-full"
+						onClick={() => {
+							goDetailPage({ type: 'push', id: 1 })
+						}}
+					>
+						<a className="py-3 px-4 w-full block bg-slate-100 text-center rounded-lg font-medium hover:bg-slate-200 transition ease-in-out delay-75">
 							Show more
 						</a>
 					</div>
