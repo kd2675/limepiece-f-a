@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux'
 import MainCardSwiper from '@component/modul/main/MainCardSwiper'
 import { useInView } from 'react-intersection-observer'
 import { PostType } from '@api/main'
-import BasicLoading from '@component/modul/common/BasicLoading'
+import BasicImageLoading from '@component/modul/common/BasicImageLoading'
 import { goDetail } from '../../../link/main'
 
 type PropsType = PostType
@@ -46,7 +46,7 @@ const MainCard = (props: PropsType) => {
 				</div>
 				<h2 className="text-3xl font-extrabold">{props.postTitle}</h2>
 
-				{inView || isView ? <MainCardSwiper data={props.postPicture}></MainCardSwiper> : <BasicLoading></BasicLoading>}
+				{inView || isView ? <MainCardSwiper data={props.postPicture}></MainCardSwiper> : <BasicImageLoading></BasicImageLoading>}
 
 				<p>{props.postShort}</p>
 				<div className="py-4">
