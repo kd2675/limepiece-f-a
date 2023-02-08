@@ -13,6 +13,10 @@ export const insPost = async (data: insPostType) => {
 	return await axios.post('/api/post/ctf/insPost', data)
 }
 
+export const insPostLike = async (data: {postId:number}) => {
+	return await axios.post('/api/post/ctf/insPostLike', data)
+}
+
 export type PostType = {
 	postId: number
 	postTitle: string
@@ -23,6 +27,7 @@ export type PostType = {
 	userEntity: UserType
 	postPictureEntityList: PostPictureType[]
 	postCommentEntityList: PostCommentType[]
+	postLikeEntityList: PostLikeType[]
 }
 
 export type CategoryPostType = {
@@ -50,6 +55,11 @@ export type PostCommentType = {
 	postCommentId: number
 	postCommentContent: string
 	postCommentDate: string
+	userEntity: UserType
+}
+
+export type PostLikeType = {
+	postLikeId: number
 	userEntity: UserType
 }
 
