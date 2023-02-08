@@ -17,9 +17,9 @@ const Index = () => {
 
 	return (
 		<>
-            <div className={'overflow-hidden'}>
+            <div className={'overflow-hidden h-full'}>
                 <BasicHeader></BasicHeader>
-                <div className="flex text-black dark:text-white">
+                <div className="flex text-black dark:text-white h-full">
                     <BasicLeftSidebar></BasicLeftSidebar>
                     <BasicRightSidebar></BasicRightSidebar>
                     <DetailMain></DetailMain>

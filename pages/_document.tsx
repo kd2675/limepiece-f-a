@@ -1,4 +1,6 @@
 import { Html, Head, Main, NextScript } from 'next/document'
+import BasicHeader from "@component/modul/common/BasicHeader";
+import React from "react";
 
 export default function Document() {
   return (
@@ -7,7 +9,8 @@ export default function Document() {
           <meta charSet="utf-8" />
       </Head>
       <body>
-        <Main />
+
+      <Main />
         <NextScript />
 
       </body>

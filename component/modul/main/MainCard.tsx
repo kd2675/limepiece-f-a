@@ -131,7 +131,7 @@ const MainCard = (props: PropsType) => {
 					{/*<!-- End comments row*/}
 					{/*<!-- More comments*/}
 					<div
-						className="w-full"
+						className="w-full cursor-pointer"
 						onClick={() => {
 							goDetailPage({ type: 'push', id: 1 })
 						}}

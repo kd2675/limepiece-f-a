@@ -9,12 +9,12 @@ const DetailToolbar = () => {
 
     return (
         <>
-            <div className="bg-white">
-                <div className="flex-1 px-2">
+            <div className="z-10 fixed w-full left-0 ml-96 pr-96 bg-gray-50 border">
+                <div className="flex-1 px-2 mr-96">
                     <div className="h-16 flex items-center justify-between">
                         <div className="flex items-center">
                             <a
-                                className="flex items-center text-gray-700 px-2 py-1 space-x-0.5 border border-gray-300 rounded-lg shadow hover:bg-gray-200 transition duration-100"
+                                className="flex items-center cursor-pointer text-gray-700 px-2 py-1 space-x-0.5 border border-gray-300 rounded-lg shadow hover:bg-gray-200 transition duration-100"
                                 title="Back"
                                 onClick={()=>{router.back()}}
                             >
