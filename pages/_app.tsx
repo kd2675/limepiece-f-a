@@ -8,6 +8,8 @@ import 'tailwindcss/tailwind.css'
 import '@toast-ui/editor/dist/toastui-editor.css'
 
 import 'swiper/css'
+import 'swiper/css/lazy'
+import 'swiper/css/scrollbar'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 

@@ -9,8 +9,8 @@ const DetailToolbar = () => {
 
     return (
         <>
-            <div className="z-10 fixed w-full left-0 ml-96 pr-96 bg-gray-50 border">
-                <div className="flex-1 px-2 mr-96">
+            <div className="z-10 fixed w-full left-0 lg:pl-96 xl:pr-96 bg-gray-50 border overflow-auto">
+                <div className="flex-1 px-2">
                     <div className="h-16 flex items-center justify-between">
                         <div className="flex items-center">
                             <a

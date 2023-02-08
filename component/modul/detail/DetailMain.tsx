@@ -8,6 +8,8 @@ const DetailMain = () => {
     const router = useRouter();
     const dispatch = useDispatch();
 
+
+
 	return (
 		<>
 			<div className="bg-gray-50 dark:bg-gray-500 h-full w-full relative xl:mx-96 lg:ml-96 lg:mr-0 mt-16">

@@ -17,11 +17,12 @@ export type PostType = {
 	postId: number
 	postTitle: string
 	postContent: string
-	postShort:string
+	postShort: string
 	postDate: string
 	categoryPost: CategoryPostType
-	user: UserType
-	postPicture: PostPicture[]
+	userEntity: UserType
+	postPictureEntityList: PostPictureType[]
+	postCommentEntityList: PostCommentType[]
 }
 
 export type CategoryPostType = {
@@ -40,9 +41,16 @@ export type UserType = {
 	userBlock: string
 }
 
-export type PostPicture = {
-	postPictureId:number
-	postPictureContent:string
+export type PostPictureType = {
+	postPictureId: number
+	postPictureContent: string
+}
+
+export type PostCommentType = {
+	postCommentId: number
+	postCommentContent: string
+	postCommentDate: string
+	userEntity: UserType
 }
 
 export type SelMainListType = {

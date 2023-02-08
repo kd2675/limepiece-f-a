@@ -6,6 +6,7 @@ export const useMainInfiniteQuery = (cateSlct: number) => {
 		['mainList', cateSlct],
 		async ({ pageParam = 0 }) => {
 			const res = await selMainList({ pageNo: pageParam, cateSlct: cateSlct, pagePerCnt: 10 })
+			console.log("postSelres : ", res);
 			return {
 				data: [...res.data],
 				pageNo: pageParam,

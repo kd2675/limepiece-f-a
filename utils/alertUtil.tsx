@@ -5,6 +5,8 @@ import { RootState } from '../redux/store/store'
 import { toastActions } from '@redux/reducers/toast/index'
 import AlertInfo from '@component/modul/alert/AlertInfo'
 import AlertDanger from '@component/modul/alert/AlertDanger'
+import AlertSuc from "@component/modul/alert/AlertSuc";
+import AlertWarn from "@component/modul/alert/AlertWarn";
 
 const AlertUtil = () => {
 	let dispatch = useDispatch()
@@ -35,8 +37,8 @@ const AlertUtil = () => {
 		<>
 			{toast.length > 0 && (toast[0]?.type == null || toast[0]?.type == 'info') && <AlertInfo msg={toast[0].msg} closeCallback={closeCallback}></AlertInfo>}
 			{toast.length > 0 && toast[0]?.type == 'danger' && <AlertDanger msg={toast[0].msg} closeCallback={closeCallback}></AlertDanger>}
-			{toast.length > 0 && toast[0]?.type == 'suc' && <AlertDanger msg={toast[0].msg} closeCallback={closeCallback}></AlertDanger>}
-			{toast.length > 0 && toast[0]?.type == 'warn' && <AlertDanger msg={toast[0].msg} closeCallback={closeCallback}></AlertDanger>}
+			{toast.length > 0 && toast[0]?.type == 'suc' && <AlertSuc msg={toast[0].msg} closeCallback={closeCallback}></AlertSuc>}
+			{toast.length > 0 && toast[0]?.type == 'warn' && <AlertWarn msg={toast[0].msg} closeCallback={closeCallback}></AlertWarn>}
 		</>
 	)
 }
