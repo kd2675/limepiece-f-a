@@ -13,9 +13,6 @@ const MainCardSwiper = (props: PropsType) => {
 			<div className="pt-4 py-4 h-full">
 				<div
 					className=""
-					onClick={(e) => {
-						e.stopPropagation()
-					}}
 				>
 					{props.data.length > 0 && <Swiper
 						className={'flex h-48 lg:h-64 xl:h-96'}

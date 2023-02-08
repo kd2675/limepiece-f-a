@@ -2,7 +2,7 @@ import type { AppProps } from 'next/app'
 import SSRProvider from 'react-bootstrap/SSRProvider'
 import wrapper2, { RootState } from '../redux/store/store'
 import { Provider, useDispatch, useSelector } from 'react-redux'
-import ToastUtils from '@utils/toastUtil'
+import AlertUtil from '@utils/alertUtil'
 
 import 'tailwindcss/tailwind.css'
 import '@toast-ui/editor/dist/toastui-editor.css'
@@ -85,7 +85,7 @@ function App({ Component, pageProps }: AppProps) {
 		<>
 			<QueryClientProvider client={queryClient}>
 				<Provider store={store}>
-					<ToastUtils />
+					<AlertUtil />
 					<SSRProvider>
 						<Component {...props.pageProps} />
 						{process.env.NODE_ENV === 'development' && <ReactQueryDevtools />}

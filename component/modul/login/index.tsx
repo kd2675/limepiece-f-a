@@ -33,7 +33,7 @@ const Index = () => {
 		let value = Object.values(data)[0]
 		console.log('submitData : ', data)
 
-		dispatch(toastActions.addToast({ msg: value.message }))
+		dispatch(toastActions.addToast({ msg: value.message , type:'danger'}))
 	}
 
 	return (

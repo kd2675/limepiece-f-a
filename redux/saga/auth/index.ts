@@ -34,7 +34,7 @@ function* loginSuccessSaga(action: PayloadAction<TokenType>) {
 
 function* loginFailSaga() {
 	try {
-		yield put(toastActions.addToast({msg:'로그인에 실패하였습니다.'}))
+		yield put(toastActions.addToast({msg:'로그인에 실패하였습니다.', type:'danger'}))
 		console.log("loginFailSaga")
 	} catch (err) {
 		console.error(err)

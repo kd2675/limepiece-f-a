@@ -36,20 +36,20 @@ const SignUp = () => {
 	const submitHandler: SubmitHandler<SignUpRegisterSchemaType> = async (data) => {
 		if (emailCheckYn === 'y' && nickCheckYn === 'y') {
 			await insSignUp(data);
-			dispatch(toastActions.addToast({msg: '가입이 완료되었습니다.'}));
+			dispatch(toastActions.addToast({msg: '가입이 완료되었습니다.', type:'suc'}));
 		} else if(emailCheckYn === 'y') {
-			dispatch(toastActions.addToast({msg:'닉네임 중복체크를 해주세요'}))
+			dispatch(toastActions.addToast({msg:'닉네임 중복체크를 해주세요', type:'danger'}))
 		} else if (nickCheckYn === 'y') {
-			dispatch(toastActions.addToast({msg: '이메일 중복체크를 해주세요'}));
+			dispatch(toastActions.addToast({msg: '이메일 중복체크를 해주세요', type:'danger'}));
 		} else {
-			dispatch(toastActions.addToast({msg: '이메일, 닉네임 중복체크를 해주세요'}));
+			dispatch(toastActions.addToast({msg: '이메일, 닉네임 중복체크를 해주세요', type:'danger'}));
 		}
 	}
 	const submitErrorHandler: SubmitErrorHandler<SignUpRegisterSchemaType> = (data) => {
 		let value = Object.values(data)[0]
 		console.log('submitData : ', data)
 
-		dispatch(toastActions.addToast({ msg: value.message }))
+		dispatch(toastActions.addToast({ msg: value.message, type:'danger' }))
 	}
 
 	useEffect(()=>{

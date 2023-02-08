@@ -50,7 +50,7 @@ const PostInsMain = () => {
 				router.push('/')
 			}, 3000)
 		} else {
-			dispatch(toastActions.addToast({ msg: '서버오류' }))
+			dispatch(toastActions.addToast({ msg: '서버오류' , type:'danger'}))
 		}
 
 		console.log('res : ', res.data)
@@ -59,7 +59,7 @@ const PostInsMain = () => {
 		let value = Object.values(data)[0]
 		console.log('submitData : ', data)
 
-		dispatch(toastActions.addToast({ msg: value.message }))
+		dispatch(toastActions.addToast({ msg: value.message , type:'danger'}))
 	}
 
 	return (
