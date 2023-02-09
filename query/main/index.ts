@@ -1,12 +1,12 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import {selMainList, selPostPicture} from "@api/main";
+import { selMainList, selPostPicture } from '@api/main'
 
 export const useMainInfiniteQuery = (cateSlct: number) => {
 	return useInfiniteQuery(
 		['mainList', cateSlct],
 		async ({ pageParam = 0 }) => {
 			const res = await selMainList({ pageNo: pageParam, cateSlct: cateSlct, pagePerCnt: 10 })
-			console.log("postSelres : ", res);
+			console.log('postSelect : ', res)
 			return {
 				data: [...res.data],
 				pageNo: pageParam,
@@ -20,7 +20,6 @@ export const useMainInfiniteQuery = (cateSlct: number) => {
 			enabled: !(cateSlct === undefined || cateSlct === null),
 			refetchOnWindowFocus: false,
 			// refetchOnMount: false,
-
 		}
 	)
 }
@@ -30,7 +29,7 @@ export const useMainCardQuery = (postId: number) => {
 		['mainCard', postId],
 		async () => {
 			const res = await selPostPicture({ postId: postId })
-			return res.data;
+			return res.data
 		},
 		{
 			refetchOnWindowFocus: false,

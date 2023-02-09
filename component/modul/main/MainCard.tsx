@@ -6,10 +6,9 @@ import { useInView } from 'react-intersection-observer'
 import { PostType } from '@api/main'
 import BasicImageLoading from '@component/modul/common/BasicImageLoading'
 import { goDetail } from '../../../link/main'
-import MainCardComment from '@component/modul/main/MainCardComment'
-import MainCardCommentInput from '@component/modul/main/MainCardCommentInput'
 import moment from 'moment'
-import MainCardLike from "@component/modul/main/MainCardLike";
+import MainCardLike from '@component/modul/main/MainCardLike'
+import BasicComment from '@component/modul/common/BasicComment'
 
 type PropsType = PostType
 
@@ -41,7 +40,13 @@ const MainCard = (props: PropsType) => {
 				<div className=" p-1 rounded pb-6 items-center justify-between">
 					<div className="flex">
 						<a className="inline-block mr-4" href="#">
-							<img className="rounded-full max-w-none w-12 h-12" src="https://randomuser.me/api/portraits/men/35.jpg" />
+							<div className="relative w-12 h-12  bg-gray-100 rounded-full dark:bg-gray-600 mb-4">
+								<div className="relative w-12 h-12 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
+									<svg className="absolute w-14 h-14 text-gray-400 -left-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+										<path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd"></path>
+									</svg>
+								</div>
+							</div>
 						</a>
 						<div className="flex flex-col">
 							<div>
@@ -76,11 +81,13 @@ const MainCard = (props: PropsType) => {
 				{/*Comments content*/}
 				<div className="pt-6">
 					{props.postCommentEntityList.map((v, i, a) => {
-						return (
-							<div key={v.postCommentId}>
-								<MainCardComment {...v}></MainCardComment>
-							</div>
-						)
+						if (i == 0) {
+							return (
+								<div key={v.postCommentId}>
+									<BasicComment {...v}></BasicComment>
+								</div>
+							)
+						}
 					})}
 				</div>
 				<div className="w-full cursor-pointer" onClick={showMoreOnClick}>

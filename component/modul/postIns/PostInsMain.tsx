@@ -95,6 +95,7 @@ const PostInsMain = () => {
 								onClick={() => {
 									methods.handleSubmit(submitHandler, submitErrorHandler)()
 								}}
+								disabled={methods.formState.isSubmitting}
 							>
 								Publish post
 							</button>

@@ -15,6 +15,7 @@ import createSagaMiddleware from "@redux-saga/core";
 import Router, { useRouter } from 'next/router'
 import {QueryClient} from "@tanstack/query-core";
 import rootSagas from "@redux/saga";
+import detail, {DetailReducerType} from "@redux/reducers/detail";
 
 // ### 리듀서 State 타입 정의
 export interface ReducerStates {
@@ -22,6 +23,7 @@ export interface ReducerStates {
     signUp: SignUpReducerType
     main: MainReducerType
     auth: AuthReducerType
+    detail: DetailReducerType
 }
 
 // ### 루트 리듀서 생성
@@ -40,7 +42,8 @@ const rootReducer = (state: ReducerStates, action: AnyAction): CombinedState<Red
                 toast,
                 signUp,
                 main,
-                auth
+                auth,
+                detail
 
             });
             return combinedReducer(state, action);

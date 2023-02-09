@@ -56,6 +56,12 @@ export type PostCommentType = {
 	postCommentContent: string
 	postCommentDate: string
 	userEntity: UserType
+	postCommentLikeEntityList: PostCommentLikeType[]
+}
+
+export type PostCommentLikeType = {
+	postCommentLikeId: number
+	userEntity: UserType
 }
 
 export type PostLikeType = {

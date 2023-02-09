@@ -11,10 +11,6 @@ const Index = () => {
 	const router = useRouter()
 	const dispatch = useDispatch()
 
-    useEffect(()=>{
-        console.log(router.query['id']);
-    }, [])
-
 	return (
 		<>
             <div className={'overflow-hidden h-full'}>

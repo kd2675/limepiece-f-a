@@ -85,6 +85,7 @@ const SignUp = () => {
 													onClick={() => {
 														methods.handleSubmit(submitHandler, submitErrorHandler)()
 													}}
+													disabled={methods.formState.isSubmitting}
 												>
 													SignUp!
 												</button>

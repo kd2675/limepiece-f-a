@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { PostLikeType, UserType } from '@api/main'
 import { mainActions } from '@redux/reducers/main'
+import { RootState } from '@redux/store/store'
+import useDidMountEffect from '../../../hook/useDidMountEffect'
+import { useQueryClient } from '@tanstack/react-query'
 
 type PropsType = {
 	postId: number
@@ -13,19 +16,31 @@ type PropsType = {
 const MainCardLike = (props: PropsType) => {
 	let router = useRouter()
 	let dispatch = useDispatch()
+	const queryClient = useQueryClient()
 
+	const insPostLikeState = useSelector((state: RootState) => state.main.insPostLikeState)
 	let [likeSig, setLikeSig] = useState('n')
 
 	useEffect(() => {
-		props.postLikeEntityList.map((v, i, a) => {
-			if (v.userEntity.userId === props.userEntity.userId) {
-				setLikeSig('y')
-			}
-		})
+		console.log(
+			props.postLikeEntityList.filter((v) => {
+				return v.userEntity.userId === props.userEntity.userId
+			}).length
+		)
+		if (
+			props.postLikeEntityList.filter((v) => {
+				return v.userEntity.userId === props.userEntity.userId
+			}).length == 0
+		) {
+			setLikeSig('n')
+		} else {
+			setLikeSig('y')
+		}
 	}, [])
 
 	const likeOnClick = () => {
 		dispatch(mainActions.insPostLike(props.postId))
+		setLikeSig((v) => (v == 'y' ? 'n' : 'y'))
 	}
 
 	return (

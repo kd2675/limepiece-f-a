@@ -23,7 +23,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { useRouter } from 'next/router'
 import { setAuthorizationToken } from '@api/index'
 import { authActions } from '@redux/reducers/auth'
-import useDidMountEffect from "../hook/useDidMountEffect";
+import useDidMountEffect from '../hook/useDidMountEffect'
 
 function App({ Component, pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
@@ -36,10 +36,9 @@ function App({ Component, pageProps }: AppProps) {
 		if (!isToken) {
 			store.dispatch(authActions.tokenRefresh())
 		}
-
 	}, [router])
 
-	useDidMountEffect(()=>{
+	useDidMountEffect(() => {
 		if (router.pathname.startsWith('/ctf')) {
 			console.log(isToken)
 			if (!isToken || isToken == 'n') {

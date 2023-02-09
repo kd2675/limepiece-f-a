@@ -1,4 +1,4 @@
-import {call, takeLeading} from '@redux-saga/core/effects'
+import {call, put, takeLeading} from '@redux-saga/core/effects'
 import { PayloadAction } from '@reduxjs/toolkit'
 import {mainActions} from "@redux/reducers/main";
 import {insPostLike} from "@api/main";
