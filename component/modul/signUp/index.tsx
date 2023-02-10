@@ -13,9 +13,11 @@ import SignUpNickInput from '@component/modul/signUp/SignUpNickInput'
 import { insSignUp } from '@api/auth'
 import {signUpActions} from "@redux/reducers/signUp";
 import {RootState} from "@redux/store/store";
+import {useRouter} from "next/router";
 
 const SignUp = () => {
 	const dispatch = useDispatch()
+	const router = useRouter();
 
 	let emailCheckYn = useSelector((state: RootState) => state.signUp.emailCheckYn);
 	let nickCheckYn = useSelector((state: RootState) => state.signUp.nickCheckYn);
@@ -61,9 +63,23 @@ const SignUp = () => {
 		<>
 			<div className="flex min-h-full items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
 				<div className="w-full max-w-md space-y-8">
-					<div className={'mx-auto max-w-7xl py-6 sm:px-6 lg:px-8'}>
-						<div className="mt-10 sm:mt-0">
-							<h2 className="mt-6 text-center text-3xl font-bold tracking-tight text-gray-900">SingUp</h2>
+					<div className={'mx-auto max-w-7xl sm:px-6 lg:px-8'}>
+						<div className="sm:mt-0">
+							<div className={'flex'}>
+								<div className="flex-1 justify-start p-2">
+									<button
+										type="button"
+										className="btn-close box-content w-4 h-4 ml-2 text-black border-none rounded-none opacity-50 focus:shadow-none focus:outline-none focus:opacity-100 hover:text-black hover:opacity-75 hover:no-underline"
+										data-mdb-dismiss="toast"
+										aria-label="Close"
+										onClick={() => {
+											router.back()
+										}}
+									></button>
+								</div>
+								<h1 className="justify-center text-center text-2xl font-bold text-gray-500 mb-4">SignUp</h1>
+								<div className={'flex-1 justify-end'}></div>
+							</div>
 							<div className="md:grid md:grid-cols-3 md:gap-6">
 								<div className="mt-5 md:col-span-3 md:mt-0">
 									<FormProvider {...methods}>

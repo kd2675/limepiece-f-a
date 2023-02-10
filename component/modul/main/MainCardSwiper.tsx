@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Scrollbar, EffectCoverflow, Lazy } from 'swiper'
 import { PostPictureType } from '@api/main'
+import Image from 'next/image'
 
 type PropsType = {
 	data: PostPictureType[]
@@ -36,14 +37,24 @@ const MainCardSwiper = (props: PropsType) => {
 							{props.data.map((v, i, a) => {
 								return (
 									<SwiperSlide key={v.postPictureId}>
-										<img
-											className="h-full w-full rounded swiper-lazy"
+										{/*<img*/}
+										{/*	className="h-full w-full rounded swiper-lazy"*/}
+										{/*	src={process.env.NEXT_PUBLIC_API_SERVER_URL + 'api/image/show/' + v.postPictureContent}*/}
+										{/*	loading={'lazy'}*/}
+										{/*	onLoad={() => {*/}
+										{/*		setIsLoading(false)*/}
+										{/*	}}*/}
+										{/*/>*/}
+										<Image
 											src={process.env.NEXT_PUBLIC_API_SERVER_URL + 'api/image/show/' + v.postPictureContent}
+											className="swiper-lazy"
+											alt={''}
+											fill={true}
 											loading={'lazy'}
-											onLoad={() => {
+											onLoadingComplete={() => {
 												setIsLoading(false)
 											}}
-										/>
+										></Image>
 										{isLoading && <div className="swiper-lazy-preloader swiper-lazy-preloader-white"></div>}
 									</SwiperSlide>
 								)

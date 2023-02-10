@@ -29,6 +29,17 @@ const nextConfig = {
   experimental: {
     scrollRestoration: true,
   },
+  images: {
+    // formats: ['image/avif', 'image/webp'],
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '8802',
+        pathname: '/api/image/show/**',
+      },
+    ],
+  },
 }
 
 module.exports = nextConfig

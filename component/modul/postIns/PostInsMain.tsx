@@ -9,7 +9,7 @@ import { insPost } from '@api/main'
 import { toastActions } from '@redux/reducers/toast'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
-import PostInsShortInput from "@component/modul/postIns/PostInsShortInput";
+import PostInsShortInput from '@component/modul/postIns/PostInsShortInput'
 
 const PostInsMain = () => {
 	let dispatch = useDispatch()
@@ -48,9 +48,9 @@ const PostInsMain = () => {
 			dispatch(toastActions.addToast({ msg: '게시글이 저장되었습니다.' }))
 			setTimeout(() => {
 				router.push('/')
-			}, 3000)
+			}, 2000)
 		} else {
-			dispatch(toastActions.addToast({ msg: '서버오류' , type:'danger'}))
+			dispatch(toastActions.addToast({ msg: '서버오류', type: 'danger' }))
 		}
 
 		console.log('res : ', res.data)
@@ -59,7 +59,7 @@ const PostInsMain = () => {
 		let value = Object.values(data)[0]
 		console.log('submitData : ', data)
 
-		dispatch(toastActions.addToast({ msg: value.message , type:'danger'}))
+		dispatch(toastActions.addToast({ msg: value.message, type: 'danger' }))
 	}
 
 	return (
@@ -68,7 +68,7 @@ const PostInsMain = () => {
 				<FormProvider {...methods}>
 					<div className="rounded-md px-6 py-10 max-w-2xl mx-auto">
 						<div className={'flex'}>
-							<div className="flex-1 justify-start">
+							<div className="flex-1 justify-start p-2">
 								<button
 									type="button"
 									className="btn-close box-content w-4 h-4 ml-2 text-black border-none rounded-none opacity-50 focus:shadow-none focus:outline-none focus:opacity-100 hover:text-black hover:opacity-75 hover:no-underline"

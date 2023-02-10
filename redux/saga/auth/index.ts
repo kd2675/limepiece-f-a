@@ -1,6 +1,6 @@
 import axios, { setAuthorizationToken } from '@api/index'
 import {call, getContext, put, take, takeLeading} from '@redux-saga/core/effects'
-import {LoginParamType, loginV1, tokenRefreshV1, TokenType} from '@api/auth'
+import {LoginParamType, loginV1, logoutV1, tokenRefreshV1, TokenType} from '@api/auth'
 import { PayloadAction } from '@reduxjs/toolkit'
 import { authActions } from '@redux/reducers/auth'
 import {toastActions} from "@redux/reducers/toast";
@@ -24,6 +24,7 @@ function* loginSuccessSaga(action: PayloadAction<TokenType>) {
 		yield call(setAuthorizationToken, action.payload.accessToken)
 		yield put(toastActions.addToast({msg:'로그인 성공!.'}))
 		yield put(authActions.setIsToken('y'))
+		window.localStorage.setItem('isLogin', 'y');
 
 		yield router.replace('/')
 		console.log("loginSuccessSaga")
@@ -37,6 +38,19 @@ function* loginFailSaga() {
 		yield put(toastActions.addToast({msg:'로그인에 실패하였습니다.', type:'danger'}))
 		console.log("loginFailSaga")
 	} catch (err) {
+		console.error(err)
+	}
+}
+
+function* logoutSaga() {
+	const router: NextRouter = yield getContext('router')
+	try {
+		yield call(logoutV1);
+		yield router.reload()
+		console.log('logoutSaga')
+
+	} catch (err) {
+		yield router.reload()
 		console.error(err)
 	}
 }
@@ -63,6 +77,8 @@ export function* authSaga() {
 	yield takeLeading(authActions.login, loginSaga)
 	yield takeLeading(authActions.loginSuccess, loginSuccessSaga)
 	yield takeLeading(authActions.loginFail, loginFailSaga)
+	yield takeLeading(authActions.logout, logoutSaga)
+
 	yield takeLeading(authActions.tokenRefresh, tokenRefreshSaga)
 }
 

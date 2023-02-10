@@ -40,6 +40,21 @@ const Index = () => {
 		<>
 			<div className="flex min-h-full items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
 				<div className="w-full max-w-xs">
+					<div className={'flex'}>
+						<div className="flex-1 justify-start p-2">
+							<button
+								type="button"
+								className="btn-close box-content w-4 h-4 ml-2 text-black border-none rounded-none opacity-50 focus:shadow-none focus:outline-none focus:opacity-100 hover:text-black hover:opacity-75 hover:no-underline"
+								data-mdb-dismiss="toast"
+								aria-label="Close"
+								onClick={() => {
+									router.back()
+								}}
+							></button>
+						</div>
+						<h1 className="justify-center text-center text-2xl font-bold text-gray-500 mb-4">Login</h1>
+						<div className={'flex-1 justify-end'}></div>
+					</div>
 					<FormProvider {...methods}>
 						<div className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
 							<LoginEmailInput register={emailRegister}></LoginEmailInput>

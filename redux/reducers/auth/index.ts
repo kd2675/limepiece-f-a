@@ -25,6 +25,9 @@ const authReducer = createSlice({
 		loginFail: () => {
 			console.log('loginFail')
 		},
+		logout: () => {
+			console.log('logout');
+		},
 		tokenRefresh: () => {
 
 		},

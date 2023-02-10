@@ -7,6 +7,10 @@ export const loginV1 = async (data: LoginParamType) => {
 	return await axios.post<TokenType>('/api/auth/login', data)
 }
 
+export const logoutV1 = async () => {
+	return await axios.post('/api/auth/logout')
+}
+
 export const tokenRefreshV1 =  async () => {
 	return await axios.post<TokenType>('/api/auth/reIssue')
 }

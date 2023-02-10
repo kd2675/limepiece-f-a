@@ -1,6 +1,8 @@
 import axiosLib from 'axios'
 import { authActions } from '@redux/reducers/auth'
 import {tokenRefreshV1, TokenType} from '@api/auth'
+import {toastActions} from "@redux/reducers/toast";
+import {useDispatch} from "react-redux";
 
 export const axios = axiosLib.create({
 	baseURL: `${process.env.NEXT_PUBLIC_API_SERVER_URL}`, // typeof location !== "undefined"
@@ -36,13 +38,11 @@ axios.interceptors.response.use(
 			try {
 				const originalRequest = error.config;
 				const { data }: { data: TokenType } = await tokenRefreshV1()
-				await setAuthorizationToken(data.accessToken)
+				await setAuthorizationToken(data.accessToken);
 				originalRequest.headers['Authorization'] = `Bearer ${data.accessToken}`
-				authActions.setIsToken("y")
 				return await axios.request(originalRequest);
 			} catch (error) {
 				console.log("401error error : ", error);
-				authActions.setIsToken("n")
 				return Promise.reject(error)
 			}
 		}
