@@ -24,7 +24,6 @@ function* loginSuccessSaga(action: PayloadAction<TokenType>) {
 		yield call(setAuthorizationToken, action.payload.accessToken)
 		yield put(toastActions.addToast({msg:'로그인 성공!.'}))
 		yield put(authActions.setIsToken('y'))
-		window.localStorage.setItem('isLogin', 'y');
 
 		yield router.replace('/')
 		console.log("loginSuccessSaga")
