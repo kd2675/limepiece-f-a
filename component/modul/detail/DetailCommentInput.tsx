@@ -8,8 +8,6 @@ import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
 import { DetailRegisterSchema, DetailRegisterSchemaType } from '@schema/detail'
 import BasicCommentInput from '@component/modul/common/BasicCommentInput'
-import {detailActions} from "@redux/reducers/detail";
-import {QueryClient} from "@tanstack/query-core";
 import {useQueryClient} from "@tanstack/react-query";
 import {insPostComment} from "@api/detail";
 

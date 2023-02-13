@@ -1,16 +1,16 @@
 import axios, { setAuthorizationToken } from '@api/index'
-import {call, getContext, put, take, takeLeading} from '@redux-saga/core/effects'
-import {LoginParamType, loginV1, logoutV1, tokenRefreshV1, TokenType} from '@api/auth'
+import { call, getContext, put, take, takeLeading } from '@redux-saga/core/effects'
+import { LoginParamType, loginV1, logoutV1, tokenRefreshV1, TokenType } from '@api/auth'
 import { PayloadAction } from '@reduxjs/toolkit'
 import { authActions } from '@redux/reducers/auth'
-import {toastActions} from "@redux/reducers/toast";
-import {NextRouter} from "next/router";
+import { toastActions } from '@redux/reducers/toast'
+import { NextRouter } from 'next/router'
 
 function* loginSaga(action: PayloadAction<LoginParamType>) {
 	try {
 		const { data }: { data: TokenType } = yield call(loginV1, action.payload)
 		yield put(authActions.loginSuccess({ accessToken: data.accessToken, refreshToken: data.refreshToken }))
-		console.log("loginSaga", data)
+		console.log('loginSaga', data)
 	} catch (err) {
 		yield put(authActions.loginFail())
 		console.error(err)
@@ -22,11 +22,11 @@ function* loginSuccessSaga(action: PayloadAction<TokenType>) {
 
 	try {
 		yield call(setAuthorizationToken, action.payload.accessToken)
-		yield put(toastActions.addToast({msg:'로그인 성공!.'}))
+		yield put(toastActions.addToast({ msg: '로그인 성공!.' }))
 		yield put(authActions.setIsToken('y'))
 
 		yield router.replace('/')
-		console.log("loginSuccessSaga")
+		console.log('loginSuccessSaga')
 	} catch (err) {
 		console.error(err)
 	}
@@ -34,8 +34,8 @@ function* loginSuccessSaga(action: PayloadAction<TokenType>) {
 
 function* loginFailSaga() {
 	try {
-		yield put(toastActions.addToast({msg:'로그인에 실패하였습니다.', type:'danger'}))
-		console.log("loginFailSaga")
+		yield put(toastActions.addToast({ msg: '로그인에 실패하였습니다.', type: 'danger' }))
+		console.log('loginFailSaga')
 	} catch (err) {
 		console.error(err)
 	}
@@ -44,10 +44,10 @@ function* loginFailSaga() {
 function* logoutSaga() {
 	const router: NextRouter = yield getContext('router')
 	try {
-		yield call(logoutV1);
+		yield call(logoutV1)
 		yield router.reload()
+		yield put(authActions.setIsToken('n'))
 		console.log('logoutSaga')
-
 	} catch (err) {
 		yield router.reload()
 		console.error(err)
@@ -60,16 +60,16 @@ function* tokenRefreshSaga() {
 	try {
 		const { data }: { data: TokenType } = yield call(tokenRefreshV1)
 		if (data.accessToken == null) {
-			return;
+			return
 		}
-		yield call(setAuthorizationToken, data.accessToken);
-		yield put(authActions.setIsToken("y"))
+		yield call(setAuthorizationToken, data.accessToken)
+		yield put(authActions.setIsToken('y'))
 
-		console.log("tokenRefreshSaga", data)
+		console.log('tokenRefreshSaga', data)
 	} catch (err) {
-		yield put(authActions.setIsToken("n"))
+		yield put(authActions.setIsToken('n'))
 		console.error(err)
-    }
+	}
 }
 
 export function* authSaga() {

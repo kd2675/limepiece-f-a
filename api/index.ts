@@ -32,14 +32,19 @@ axios.interceptors.response.use(
 		if (error.response && error.response.status === 800) {
 			location.replace('/')
 		}
+
+
 		if (error.response && error.response.status === 401) {
 			console.log('401error');
 
 			try {
 				const originalRequest = error.config;
 				const { data }: { data: TokenType } = await tokenRefreshV1()
+				if (data.accessToken == null) {
+					location.href = '/login'
+				}
 				await setAuthorizationToken(data.accessToken);
-				originalRequest.headers['Authorization'] = `Bearer ${data.accessToken}`
+				originalRequest.headers['Authorization'] = `Bearer ${data.accessToken}`;
 				return await axios.request(originalRequest);
 			} catch (error) {
 				console.log("401error error : ", error);

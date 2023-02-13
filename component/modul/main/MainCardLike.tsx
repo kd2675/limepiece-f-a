@@ -6,6 +6,7 @@ import { mainActions } from '@redux/reducers/main'
 import { RootState } from '@redux/store/store'
 import useDidMountEffect from '../../../hook/useDidMountEffect'
 import { useQueryClient } from '@tanstack/react-query'
+import { motion } from 'framer-motion'
 
 type PropsType = {
 	postId: number
@@ -45,9 +46,9 @@ const MainCardLike = (props: PropsType) => {
 
 	return (
 		<>
-			<div className="py-4">
+			<motion.div className="py-4" whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} transition={{ type: 'spring', stiffness: 400, damping: 17 }}>
 				<a className="inline-flex items-center cursor-pointer" onClick={likeOnClick}>
-					<span className="mr-2">
+					<span className="mr-1">
 						<svg className="fill-rose-600" style={{ width: '24px', height: '24px' }} viewBox="0 0 24 24">
 							{likeSig == 'y' ? (
 								<path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z"></path>
@@ -58,7 +59,7 @@ const MainCardLike = (props: PropsType) => {
 					</span>
 					<span className="text-lg font-bold">{props.postLikeEntityList.length}</span>
 				</a>
-			</div>
+			</motion.div>
 		</>
 	)
 }

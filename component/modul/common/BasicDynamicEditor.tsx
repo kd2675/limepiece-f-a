@@ -22,7 +22,7 @@ const BasicDynamicEditor = (props: PropsType) => {
 	// testtesttest
 	return (
 		<>
-			<BasicEditor></BasicEditor>
+			{BasicEditor ? <BasicEditor></BasicEditor> : null}
 			{/*<BasicEditor htmlStr={htmlStr} setHtmlStr={setHtmlStr}></BasicEditor>*/}
 			{/*<div>*/}
 			{/*	<h2>Editor를 통해 만들어진 html 코드입니다.</h2>*/}

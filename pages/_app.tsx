@@ -24,6 +24,7 @@ import { useRouter } from 'next/router'
 import { setAuthorizationToken } from '@api/index'
 import { authActions } from '@redux/reducers/auth'
 import useDidMountEffect from '../hook/useDidMountEffect'
+import { toastActions } from '@redux/reducers/toast'
 
 function App({ Component, pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
@@ -38,14 +39,15 @@ function App({ Component, pageProps }: AppProps) {
 		}
 	}, [router])
 
-	useDidMountEffect(() => {
+	useEffect(() => {
 		if (router.pathname.startsWith('/ctf')) {
 			console.log(isToken)
 			if (!isToken || isToken == 'n') {
-				router.replace('/')
+				router.replace('/login')
+				store.dispatch(toastActions.addToast({msg:'로그인이 필요합니다', type:'danger'}))
 			}
 		}
-	}, [router])
+	}, [router, isToken])
 
 	//스크롤 유지
 	// useEffect(() => {

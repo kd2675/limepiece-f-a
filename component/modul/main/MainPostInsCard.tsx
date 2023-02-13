@@ -1,8 +1,9 @@
 import React from 'react'
-import {useDispatch} from "react-redux";
-import {mainActions} from "@redux/reducers/main";
-import {useRouter} from "next/router";
-import {goPostIns} from "../../../link/main";
+import { useDispatch } from 'react-redux'
+import { mainActions } from '@redux/reducers/main'
+import { useRouter } from 'next/router'
+import { goPostIns } from '../../../link/main'
+import { motion } from 'framer-motion'
 
 type PropsType = {
 	title: string
@@ -13,9 +14,9 @@ type PropsType = {
 }
 
 const MainPostInsCard = (props: PropsType) => {
-	const dispatch = useDispatch();
-	let router = useRouter();
-	let goPostInsPage = goPostIns();
+	const dispatch = useDispatch()
+	let router = useRouter()
+	let goPostInsPage = goPostIns()
 
 	return (
 		<>
@@ -28,17 +29,16 @@ const MainPostInsCard = (props: PropsType) => {
 					</div>
 				</div>
 				<div>
-					<button
-						className="bg-purple-900 text-white font-medium px-4 py-2 rounded-md flex gap-1 items-center"
+					<motion.button
+						className="group relative h-12 w-48 overflow-hidden rounded-lg bg-white text-lg shadow"
+						whileHover={{ scale: 1.2 }}
 						onClick={() => {
-							goPostInsPage({type: 'push'})
+							goPostInsPage({ type: 'push' })
 						}}
 					>
-						{props.btnText}{' '}
-						<svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-							<path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-						</svg>
-					</button>
+						<div className="absolute group-active:w-full inset-0 w-3 bg-blue-400 transition-all duration-[250ms] ease-out group-hover:w-full"></div>
+						<span className="relative text-black group-hover:text-white">{props.btnText}</span>
+					</motion.button>
 				</div>
 			</div>
 		</>

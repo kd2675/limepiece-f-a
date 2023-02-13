@@ -6,6 +6,7 @@ import { usePostDetailQuery } from '../../../query/detail'
 import moment from 'moment'
 import DetailCommentInput from '@component/modul/detail/DetailCommentInput'
 import BasicComment from "@component/modul/common/BasicComment";
+import { motion } from "framer-motion";
 
 type PropsType = {}
 
@@ -15,10 +16,31 @@ const DetailMain = (props: PropsType) => {
 
 	const { data } = usePostDetailQuery(Number(router.query['postId']))
 
+	const slideVariants = {
+		hidden: (direction: "next" | "prev") => ({
+			x: direction === "next" ? 500 : -500,
+			opacity: 0,
+			scale: 0.9,
+			transition: { duration: 0.3 }
+		}),
+		visible: {
+			x: 0,
+			opacity: 1,
+			scale: 1,
+			transition: { duration: 0.3 }
+		},
+		exit: (direction: "next" | "prev") => ({
+			x: direction === "next" ? -500 : 500,
+			opacity: 0,
+			scale: 0.9,
+			transition: { duration: 0.3 }
+		})
+	};
+
 	return (
 		<>
 			{data && (
-				<div className="bg-gray-50 dark:bg-gray-500 h-full w-full relative xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
+				<motion.div className="bg-gray-50 dark:bg-gray-500 h-full w-full relative xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
 					<DetailToolbar></DetailToolbar>
 					<div className="mx-auto bg-white p-5 mt-16 rounded-lg">
 						<div className={'flex'}>
@@ -48,7 +70,7 @@ const DetailMain = (props: PropsType) => {
 							)
 						})}
 					</div>
-				</div>
+				</motion.div>
 			)}
 		</>
 	)

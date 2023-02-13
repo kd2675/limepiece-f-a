@@ -23,7 +23,7 @@ export type PostType = {
 	postContent: string
 	postShort: string
 	postDate: string
-	categoryPost: CategoryPostType
+	categoryPostEntity: CategoryPostType
 	userEntity: UserType
 	postPictureEntityList: PostPictureType[]
 	postCommentEntityList: PostCommentType[]

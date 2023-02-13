@@ -13,7 +13,6 @@ import main, {MainReducerType} from "@redux/reducers/main";
 import auth, {AuthReducerType} from "@redux/reducers/auth";
 import createSagaMiddleware from "@redux-saga/core";
 import Router, { useRouter } from 'next/router'
-import {QueryClient} from "@tanstack/query-core";
 import rootSagas from "@redux/saga";
 import detail, {DetailReducerType} from "@redux/reducers/detail";
 
@@ -51,7 +50,7 @@ const rootReducer = (state: ReducerStates, action: AnyAction): CombinedState<Red
     }
 };
 
-export const queryClient = new QueryClient()
+// export const queryClient = new QueryClient()
 
 // ### store 생성 함수
 const makeStore = () => {
@@ -60,7 +59,6 @@ const makeStore = () => {
     const sagaMiddleware = createSagaMiddleware({
         context: {
             router: Router,
-            queryClient: queryClient,
         },
     })
 

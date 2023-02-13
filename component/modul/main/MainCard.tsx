@@ -9,13 +9,14 @@ import { goDetail } from '../../../link/main'
 import moment from 'moment'
 import MainCardLike from '@component/modul/main/MainCardLike'
 import BasicComment from '@component/modul/common/BasicComment'
+import MainCardRipple from '@component/modul/main/MainCardRipple'
+import { motion } from 'framer-motion'
 
 type PropsType = PostType
 
 const MainCard = (props: PropsType) => {
 	let router = useRouter()
 	let dispatch = useDispatch()
-
 	let goDetailPage = goDetail()
 
 	const [isView, setIsView] = useState<boolean>(false)
@@ -34,9 +35,33 @@ const MainCard = (props: PropsType) => {
 		goDetailPage({ type: 'push', id: props.postId })
 	}
 
+	const emojiVariants = {
+		hidden: { opacity: 0, y: 50 },
+		visible: {
+			opacity: 1,
+			y: 0,
+			transition: {
+				y: {
+					type: 'spring',
+					damping: 10,
+					stiffness: 50,
+					duration: 0.1,
+				},
+			},
+		},
+	}
+
 	return (
 		<>
-			<article className="flex bg-white dark:bg-black flex-col mb-4 p-6 rounded-xl break-inside break-inside-avoid bg-clip-border" ref={ref}>
+			<motion.article
+				className="flex bg-white dark:bg-black flex-col mb-4 p-6 rounded-xl break-inside break-inside-avoid bg-clip-border"
+				ref={ref}
+				key={props.postId}
+				variants={emojiVariants}
+				initial="hidden"
+				whileInView="visible"
+				viewport={{ root: ref1, once: true, amount: 0.1 }}
+			>
 				<div className=" p-1 rounded pb-6 items-center justify-between">
 					<div className="flex">
 						<a className="inline-block mr-4" href="#">
@@ -50,11 +75,11 @@ const MainCard = (props: PropsType) => {
 						</a>
 						<div className="flex flex-col">
 							<div>
-								<a className="inline-block text-lg font-bold" href="#">
+								<a className="inline-block text-2xl font-bold" href="#">
 									{props.userEntity.userNick}
 								</a>
 							</div>
-							<div>{moment(props.postDate, 'YYYY-MM-DD HH:mm:ss').format('ddd YYYY MM DD HH:MM:ss')}</div>
+							<div>@{props.categoryPostEntity.categoryPostContent}</div>
 						</div>
 					</div>
 				</div>
@@ -62,9 +87,15 @@ const MainCard = (props: PropsType) => {
 
 				{inView || isView ? <MainCardSwiper data={props.postPictureEntityList}></MainCardSwiper> : <BasicImageLoading></BasicImageLoading>}
 
-				<p>{props.postShort}</p>
+				<a className={'text-lg mb-2'}>{props.postShort}</a>
 
-				<MainCardLike postId={props.postId} postLikeEntityList={props.postLikeEntityList} userEntity={props.userEntity}></MainCardLike>
+				<a className={'text-sm mb-2'}>{moment(props.postDate, 'YYYY-MM-DD HH:mm:ss').format('ddd YYYY MM DD HH:MM:ss')}</a>
+				<hr></hr>
+
+				<div className={'flex'}>
+					<MainCardLike postId={props.postId} postLikeEntityList={props.postLikeEntityList} userEntity={props.userEntity}></MainCardLike>
+					<MainCardRipple></MainCardRipple>
+				</div>
 
 				{/*<div className="py-4">*/}
 				{/*	<a className="inline-flex items-center" href="#">*/}
@@ -77,6 +108,7 @@ const MainCard = (props: PropsType) => {
 				{/*	</a>*/}
 				{/*</div>*/}
 				<hr></hr>
+
 				{/*<MainCardCommentInput></MainCardCommentInput>*/}
 				{/*Comments content*/}
 				<div className="pt-6">
@@ -93,7 +125,7 @@ const MainCard = (props: PropsType) => {
 				<div className="w-full cursor-pointer" onClick={showMoreOnClick}>
 					<a className="py-3 px-4 w-full block bg-slate-100 text-center rounded-lg font-medium hover:bg-slate-200 transition ease-in-out delay-75">Show more</a>
 				</div>
-			</article>
+			</motion.article>
 		</>
 	)
 }
