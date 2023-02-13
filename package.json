@@ -5,7 +5,7 @@
 	"scripts": {
 		"local": "env-cmd -f .env.local next build && env-cmd -f .env.local  node server.js",
 		"dev": "env-cmd -f .env.dev next build && env-cmd -f .env.dev node server.js",
-		"prod": "env-cmd -f .env.prod next build && next export && env-cmd -f .env.prod node server.js",
+		"prod": "env-cmd -f .env.prod next build && env-cmd -f .env.prod node server.js",
 		"build": "next build",
 		"export": "next build && next export"
 	},

@@ -22,4 +22,4 @@ RUN npm i -y
 
 COPY . .
 
-CMD [ "npm", "run", "prod"]
+CMD [ "npm", "run", "dev"]

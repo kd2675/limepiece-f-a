@@ -38,6 +38,12 @@ const nextConfig = {
         port: '8802',
         pathname: '/api/image/show/**',
       },
+      {
+        protocol: 'http',
+        hostname:  'limepiece.com',
+        port: '8802',
+        pathname: '/api/image/show/**',
+      },
     ],
   },
 }
