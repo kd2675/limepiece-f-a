@@ -89,7 +89,7 @@ const MainCard = (props: PropsType) => {
 
 				<a className={'text-lg mb-2'}>{props.postShort}</a>
 
-				<a className={'text-sm mb-2'}>{moment(props.postDate, 'YYYY-MM-DD HH:mm:ss').format('ddd YYYY MM DD HH:MM:ss')}</a>
+				<a className={'text-sm mb-2'}>{moment(props.postDate, 'YYYY-MM-DD HH:mm:ss').format('ddd YYYY MM DD HH:mm:ss')}</a>
 				<hr></hr>
 
 				<div className={'flex'}>
