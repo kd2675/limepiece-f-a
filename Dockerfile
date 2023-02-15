@@ -12,7 +12,7 @@
 #
 #CMD ["npm", "run", "prod"]
 
-FROM node
+FROM node:14-alpine
 
 WORKDIR /usr/src/app
 

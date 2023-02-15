@@ -20,7 +20,7 @@ const BasicHeader = () => {
 
 	return (
 		<>
-			<nav className="fixed z-50 bg-gray-50 dark:bg-black text-black dark:text-white border-b border-gray-200 dark:border-gray-600 rounded-b-lg w-full lg:ml-96 pr-96 h-16">
+			<nav className="fixed z-40 bg-gray-50 dark:bg-black text-black dark:text-white border-b border-gray-200 dark:border-gray-600 rounded-b-lg w-full lg:ml-96 pr-96 h-16">
 				<div className="px-3 py-3 lg:py-4 lg:px-5 lg:pl-3">
 					<div className="flex items-center justify-between">
 						<div className="flex items-center justify-start">

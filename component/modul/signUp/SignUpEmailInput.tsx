@@ -27,7 +27,7 @@ const SignUpEmailInput = (props: PropsType) => {
 			console.log(res);
 			if (res.data == 1) {
 				dispatch(signUpActions.setEmailCheckYn('y'))
-				dispatch(toastActions.addToast({ msg: '사용 가능한 이메일입니다.', type:'suc' }))
+				dispatch(toastActions.addToast({ msg: '사용 가능한 이메일입니다.', type:'info' }))
 			} else {
 				dispatch(toastActions.addToast({ msg: '중복된 이메일입니다.', type:'danger' }))
 			}

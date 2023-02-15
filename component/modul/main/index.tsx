@@ -5,6 +5,7 @@ import BasicHeader from "@component/modul/common/BasicHeader";
 import BasicFooter from "@component/modul/common/BasicFooter";
 import BasicLeftSidebar from "@component/modul/common/BasicLeftSidebar";
 import BasicRightSidebar from "@component/modul/common/BasicRightSidebar";
+import BasicYg from "@component/modul/common/BasicYG";
 
 const Index = () => {
 	let router = useRouter();

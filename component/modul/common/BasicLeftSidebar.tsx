@@ -29,12 +29,12 @@ const BasicLeftSidebar = () => {
 	}
 
 	const LeftSidebarMain = (
-		<div className="relative flex-1 flex flex-col min-h-0 pt-20 lg:pt-8">
+		<div className="relative flex-1 flex flex-col min-h-0">
 			<div className="flex-1 flex flex-col pb-4 overflow-y-auto">
 				<div className="flex-1 px-3 divide-y space-y-1">
 					<div className="space-y-2 pt-2">
 						<div className="flex pb-4">
-							<a className="flex-1 justify-start relative w-48 text-4xl font-bold ml-8">
+							<a className="flex-1 justify-start relative w-48 text-4xl font-bold">
 							</a>
 							<div className={'flex-1 justify-center'}>
 								<BasicSwitchBtn></BasicSwitchBtn>
@@ -166,7 +166,7 @@ const BasicLeftSidebar = () => {
 						<motion.aside
 							id="leftSidebar"
 							className={
-								'fixed z-30 bg-gray-50 dark:bg-black text-gray-900 dark:text-white  border-r border-gray-200 dark:border-gray-600 h-full top-0 left-0 flex lg:flex flex-shrink-0 flex-col w-96 transition-width duration-75'
+								'fixed z-30 bg-gray-50 mt-16 lg:mt-0 pt-4 dark:bg-black text-gray-900 dark:text-white border-r border-gray-200 dark:border-gray-600 h-full top-0 left-0 flex lg:flex flex-shrink-0 flex-col w-80 sm:w-96'
 							}
 							aria-label="Sidebar"
 							initial={{ left: '-100%' }}
@@ -183,7 +183,7 @@ const BasicLeftSidebar = () => {
 					<aside
 						id="leftSidebar"
 						className={
-							'hidden fixed z-30 bg-gray-50 dark:bg-black text-gray-900 dark:text-white  border-r border-gray-200 dark:border-gray-600 h-full top-0 left-0 flex lg:flex flex-shrink-0 flex-col w-96 transition-width duration-75'
+							'hidden fixed z-30 pt-4 bg-gray-50 dark:bg-black text-gray-900 dark:text-white  border-r border-gray-200 dark:border-gray-600 h-full top-0 left-0 flex lg:flex flex-shrink-0 flex-col w-96 transition-width duration-75'
 						}
 						aria-label="Sidebar"
 					>

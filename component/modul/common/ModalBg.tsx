@@ -13,7 +13,7 @@ const ModalBg = () => {
 			window.scrollTo(0, parseInt(scrollY || '0', 10) * -1)
 		}
 	}, [])
-	return <div></div>
+	return <></>
 }
 
 export default ModalBg

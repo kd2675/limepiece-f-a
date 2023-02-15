@@ -23,7 +23,7 @@ export type TokenType = {
 }
 
 
-export const insSignUp = async (data:insSignUpType) => {
+export const insSignUp = async (data:InsSignUpParamType) => {
 	return await axios.post('/api/auth/signUp/user', data)
 }
 
@@ -35,4 +35,4 @@ export const selSignUpNickCheck = async (userNick:string) => {
 	return await axios.get<number>(`/api/auth/selNickCheck?userNick=${userNick}`)
 }
 
-export type insSignUpType = SignUpRegisterSchemaType;
+export type InsSignUpParamType = SignUpRegisterSchemaType;

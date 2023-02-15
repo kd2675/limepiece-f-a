@@ -14,6 +14,7 @@ import { insSignUp } from '@api/auth'
 import {signUpActions} from "@redux/reducers/signUp";
 import {RootState} from "@redux/store/store";
 import {useRouter} from "next/router";
+import {authActions} from "@redux/reducers/auth";
 
 const SignUp = () => {
 	const dispatch = useDispatch()
@@ -37,8 +38,8 @@ const SignUp = () => {
 
 	const submitHandler: SubmitHandler<SignUpRegisterSchemaType> = async (data) => {
 		if (emailCheckYn === 'y' && nickCheckYn === 'y') {
-			await insSignUp(data);
-			dispatch(toastActions.addToast({msg: '가입이 완료되었습니다.', type:'suc'}));
+			// await insSignUp(data);
+			dispatch(authActions.signUp(data));
 		} else if(emailCheckYn === 'y') {
 			dispatch(toastActions.addToast({msg:'닉네임 중복체크를 해주세요', type:'danger'}))
 		} else if (nickCheckYn === 'y') {
