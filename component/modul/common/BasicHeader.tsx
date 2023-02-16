@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import { mainActions } from '@redux/reducers/main'
 import { goMain, goPostIns } from '../../../link/main'
+import Image from 'next/image'
 
 const BasicHeader = () => {
 	const dispatch = useDispatch()
@@ -22,7 +23,7 @@ const BasicHeader = () => {
 		<>
 			<nav className="fixed z-40 bg-gray-50 dark:bg-black text-black dark:text-white border-b border-gray-200 dark:border-gray-600 rounded-b-lg w-full lg:ml-96 pr-96 h-16">
 				<div className="px-3 py-3 lg:py-4 lg:px-5 lg:pl-3">
-					<div className="flex items-center justify-between">
+					<div className="justify-between">
 						<div className="flex items-center justify-start">
 							<button
 								id="toggleSidebarMobile"
@@ -47,8 +48,8 @@ const BasicHeader = () => {
 								</svg>
 							</button>
 							<a onClick={headerLogoOnClick} className="text-xl cursor-pointer font-bold flex items-center lg:ml-2.5">
-								<img src="https://demo.themesberg.com/windster/images/logo.svg" className="h-6 mr-2" alt="Windster Logo" />
-								<span className="self-center whitespace-nowrap">WithCommu</span>
+								<Image src={'/limepiece1.png'} alt={'메인이미지'} width={40} height={40}></Image>
+								<span className="whitespace-nowrap bg-gradient-to-r from-blue-400 via-green-500 to-indigo-400  text-transparent bg-clip-text">LimePiece 라피!</span>
 							</a>
 						</div>
 					</div>

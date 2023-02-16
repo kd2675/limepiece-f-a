@@ -36,7 +36,7 @@ const MainPostInsCard = (props: PropsType) => {
 							goPostInsPage({ type: 'push' })
 						}}
 					>
-						<div className="absolute group-active:w-full inset-0 w-3 bg-blue-400 transition-all duration-[250ms] ease-out group-hover:w-full"></div>
+						<div className="absolute group-active:w-full inset-0 w-3 bg-gradient-to-r from-green-500 via-blue-400 to-indigo-400 transition-all duration-[250ms] ease-out group-hover:w-full"></div>
 						<span className="relative text-black group-hover:text-white">{props.btnText}</span>
 					</motion.button>
 				</div>
