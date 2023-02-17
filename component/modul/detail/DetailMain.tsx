@@ -8,40 +8,18 @@ import DetailCommentInput from '@component/modul/detail/DetailCommentInput'
 import BasicComment from "@component/modul/common/BasicComment";
 import { motion } from "framer-motion";
 
-type PropsType = {}
 
-const DetailMain = (props: PropsType) => {
+const DetailMain = () => {
 	const router = useRouter()
 	const dispatch = useDispatch()
 
 	const { data } = usePostDetailQuery(Number(router.query['postId']))
 
-	const slideVariants = {
-		hidden: (direction: "next" | "prev") => ({
-			x: direction === "next" ? 500 : -500,
-			opacity: 0,
-			scale: 0.9,
-			transition: { duration: 0.3 }
-		}),
-		visible: {
-			x: 0,
-			opacity: 1,
-			scale: 1,
-			transition: { duration: 0.3 }
-		},
-		exit: (direction: "next" | "prev") => ({
-			x: direction === "next" ? -500 : 500,
-			opacity: 0,
-			scale: 0.9,
-			transition: { duration: 0.3 }
-		})
-	};
-
 	return (
 		<>
 			{data && (
-				<motion.div className="bg-gray-50 dark:bg-gray-500 h-full w-full relative xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
-					<DetailToolbar></DetailToolbar>
+				<motion.div  className="bg-gray-50 dark:bg-gray-500 h-full w-full relative xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
+					<DetailToolbar postId={data.postId}></DetailToolbar>
 					<div className="mx-auto bg-white p-5 mt-16 rounded-lg">
 						<div className={'flex'}>
 							<div className="relative w-12 h-12  bg-gray-100 rounded-full dark:bg-gray-600 mb-4">

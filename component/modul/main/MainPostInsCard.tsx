@@ -1,9 +1,7 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
-import { mainActions } from '@redux/reducers/main'
 import { useRouter } from 'next/router'
 import { goPostIns } from '../../../link/main'
-import { motion } from 'framer-motion'
 import Image from 'next/image'
 
 const MainPostInsCard = () => {
@@ -11,24 +9,28 @@ const MainPostInsCard = () => {
 	let router = useRouter()
 	let goPostInsPage = goPostIns()
 
+
+	const postInsBtnOnCline = () => {
+		goPostInsPage({ type: 'push' })
+	}
+
 	return (
 		<>
-			<div className="bg-gradient-to-r from-lime-500 via-lime-500 to-lime-400 dark:bg-black mb-4 shadow-xl shadow rounded-md w-full flex flex-col sm:flex-row gap-3 sm:items-center justify-between px-5 py-4 ">
+			<div className="bg-gradient-to-r from-lime-50 via-lime-50 to-lime-100 dark:bg-black mb-4 shadow-xl shadow rounded-md w-full flex flex-col sm:flex-row gap-3 sm:items-center justify-between px-5 py-4 ">
 				<div>
-					<span className="text-white text-lg font-bold">라임처럼 상큼한 당신의 일상 한 조각을 공유해보세요!</span>
+					<span className="text-black text-lg font-bold font-sans">라임처럼 상큼한 당신의 일상 한 조각을 공유해보세요!</span>
 				</div>
 				<div>
-					<motion.button
+					<button
 						className="group relative h-12 w-48 overflow-hidden rounded-lg bg-lime-200 text-lg shadow"
-						whileHover={{ scale: 0.9 }}
-						onClick={() => {
-							goPostInsPage({ type: 'push' })
-						}}
+						onClick={postInsBtnOnCline}
 					>
-						<div className="absolute bg-gradient-to-r from-lime-400 via-lime-400 to-lime-500 group-active:w-full inset-0 w-0 ease-out group-hover:w-full"></div>
-						<Image className={'absolute top-0'} src={'/limepiece2.png'} width={50} height={50} alt={'로고'}></Image>
-						<span className="relative text-black font-bold group-hover:text-white">New Piece!</span>
-					</motion.button>
+						<div className="absolute bg-gradient-to-r from-lime-700 via-lime-600 to-lime-500 group-active:w-full inset-0 w-0 ease-out group-hover:w-full"></div>
+						<div className={'flex justify-evenly items-center justify-center'}>
+							<span className="relative text-black group-hover:text-white font-bold">New Piece!</span>
+							<Image className='relative' src={'/limepiece2.png'} width={40} height={40} alt={'로고'}></Image>
+						</div>
+					</button>
 				</div>
 			</div>
 		</>

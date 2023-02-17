@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+import {DelPostType, InsPostType} from "@api/main";
 
 export type MainReducerType = {
 	select: number
@@ -25,6 +26,10 @@ const mainReducer = createSlice({
 			} else {
 				state.isLeftSidebar = 'n'
 			}
+		},
+		insPost: (state, action: PayloadAction<InsPostType>) => {
+		},
+		delPost: (state, action: PayloadAction<DelPostType>) => {
 		},
 		insPostLike: (state, action: PayloadAction<number>) => {
 		},

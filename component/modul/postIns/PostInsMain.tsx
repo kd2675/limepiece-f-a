@@ -10,6 +10,7 @@ import { toastActions } from '@redux/reducers/toast'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import PostInsShortInput from '@component/modul/postIns/PostInsShortInput'
+import {mainActions} from "@redux/reducers/main";
 
 const PostInsMain = () => {
 	let dispatch = useDispatch()
@@ -42,18 +43,9 @@ const PostInsMain = () => {
 			data.postPicture = Array.from(result.values())
 		}
 		console.log('insData : ', data)
-		let res = await insPost(data)
 
-		if (res.data == 1) {
-			dispatch(toastActions.addToast({ msg: '게시글이 저장되었습니다.' }))
-			setTimeout(() => {
-				router.push('/')
-			}, 2000)
-		} else {
-			dispatch(toastActions.addToast({ msg: '서버오류', type: 'danger' }))
-		}
-
-		console.log('res : ', res.data)
+		dispatch(mainActions.insPost(data));
+		// let res = await insPost(data)
 	}
 	const submitErrorHandler: SubmitErrorHandler<PostInsRegisterSchemaType> = (data) => {
 		let value = Object.values(data)[0]

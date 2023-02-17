@@ -22,6 +22,7 @@ const MainCardSwiper = (props: PropsType) => {
 						modules={[Scrollbar, Lazy]}
 						effect={'coverflow'}
 						centeredSlides={true}
+						slidesPerView={1.2}
 						grabCursor={true}
 					>
 						{props.data.map((v, i, a) => {

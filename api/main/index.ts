@@ -9,8 +9,12 @@ export const selPostPicture = async ({ postId }: { postId: number }) => {
 	return await axios.get(`/api/post/selPostPicture?postId=${postId}`)
 }
 
-export const insPost = async (data: insPostType) => {
+export const insPost = async (data: InsPostType) => {
 	return await axios.post('/api/post/ctf/insPost', data)
+}
+
+export const delPost = async (data: DelPostType) => {
+	return await axios.post('/api/post/ctf/delPost', data)
 }
 
 export const insPostLike = async (data: {postId:number}) => {
@@ -75,4 +79,8 @@ export type SelMainListType = {
 	pagePerCnt: number
 }
 
-export type insPostType = PostInsRegisterSchemaType
+export type InsPostType = PostInsRegisterSchemaType
+
+export type DelPostType = {
+	postId: number
+}
