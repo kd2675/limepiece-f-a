@@ -35,7 +35,7 @@ const Main = () => {
 
 	return (
 		<>
-			<div id="main-content" className="bg-gray-50 dark:bg-gray-500 h-full w-full relative overflow-y-auto xl:mx-96 lg:ml-96 lg:mr-0 mt-2">
+			<div id="main-content" className="bg-gray-100 dark:bg-gray-500 h-full w-full relative overflow-y-auto xl:mx-96 lg:ml-96 lg:mr-0 mt-2">
 				<div className="pt-12 px-4">
 					<div className="w-full box-border max-w-7xl mt-4 sm:columns-1">
 						<MainPostInsCard

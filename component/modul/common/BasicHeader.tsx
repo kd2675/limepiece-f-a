@@ -23,7 +23,7 @@ const BasicHeader = () => {
 
 	return (
 		<>
-			<nav className="fixed z-40 bg-lime-50 dark:bg-black text-black dark:text-white border-b border-gray-200 dark:border-gray-600 rounded-b-lg w-full lg:ml-96 pr-96 h-16">
+			<nav className="fixed z-40 bg-gray-50 dark:bg-black text-black dark:text-white border-b border-gray-200 dark:border-gray-600 rounded-b-lg w-full lg:ml-96 pr-96 h-16">
 				<div className="px-3 py-3 lg:py-4 lg:px-5 lg:pl-3">
 					<div className="justify-between">
 						<div className="flex items-center justify-start">
@@ -49,9 +49,9 @@ const BasicHeader = () => {
 									></path>
 								</svg>
 							</button>
-							<div onClick={headerLogoOnClick} className="text-xl cursor-pointer font-bold flex items-center lg:ml-2.5">
+							<div onClick={headerLogoOnClick} className="flex cursor-pointer items-center lg:ml-2.5">
 								<Image src={'/limepiece1.png'} alt={'메인이미지'} width={40} height={40}></Image>
-								<span className="whitespace-nowrap bg-gradient-to-r from-lime-500 via-lime-400 to-lime-400 text-transparent bg-clip-text">LIMEPiece</span>
+								<span className="text-3xl font-medium font-fantasy whitespace-nowrap bg-gradient-to-r from-lime-500 via-lime-400 to-lime-400 text-transparent bg-clip-text">LIMEPiece</span>
 							</div>
 						</div>
 					</div>

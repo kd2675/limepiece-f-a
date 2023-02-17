@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Scrollbar, EffectCoverflow, Lazy } from 'swiper'
+import { Scrollbar, Lazy } from 'swiper'
 import { PostPictureType } from '@api/main'
 import Image from 'next/image'
 
@@ -19,19 +19,10 @@ const MainCardSwiper = (props: PropsType) => {
 							hide: true,
 						}}
 						className={'flex h-48 lg:h-64 xl:h-96'}
-						modules={[Scrollbar, EffectCoverflow, Lazy]}
-						spaceBetween={-60}
+						modules={[Scrollbar, Lazy]}
 						effect={'coverflow'}
 						centeredSlides={true}
-						slidesPerView={1.2}
 						grabCursor={true}
-						coverflowEffect={{
-							rotate: 50,
-							stretch: 0,
-							depth: 100,
-							modifier: 1,
-							slideShadows: true,
-						}}
 					>
 						{props.data.map((v, i, a) => {
 							return (

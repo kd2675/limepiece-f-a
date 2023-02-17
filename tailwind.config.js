@@ -7,6 +7,9 @@ module.exports = {
   ],
   theme: {
     extend: {},
+    fontFamily: {
+      'fantasy': ['fantasy'],
+    }
   },
   plugins: [
     require('@tailwindcss/forms'),
