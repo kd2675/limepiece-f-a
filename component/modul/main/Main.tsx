@@ -9,6 +9,9 @@ import { useMainInfiniteQuery } from '../../../query/main'
 import MainPostInsCard from '@component/modul/main/MainPostInsCard'
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
+import MainCardB from "@component/modul/main/MainCardB";
+import MainCardC from "@component/modul/main/MainCardC";
+import MainCardA from "@component/modul/main/MainCardA";
 
 const Main = () => {
 	let router = useRouter()
@@ -36,13 +39,6 @@ const Main = () => {
 				<div className="pt-12 px-4">
 					<div className="w-full box-border max-w-7xl mt-4 sm:columns-1">
 						<MainPostInsCard
-							title={'글쓰기'}
-							content={'글을써보세요!'}
-							subTitle={'good'}
-							btnText={'글쓰기'}
-							onClick={() => {
-								router.push('/postIns')
-							}}
 						></MainPostInsCard>
 						{data && (
 							<>
@@ -50,7 +46,10 @@ const Main = () => {
 									<div key={index}>
 										{v.data.map((s, index, array) => (
 											<div key={index}>
-												<MainCard {...s}></MainCard>
+												{/*<MainCard {...s}></MainCard>*/}
+												<MainCardA {...s}></MainCardA>
+												{/*<MainCardB {...s}></MainCardB>*/}
+												{/*<MainCardC {...s}></MainCardC>*/}
 											</div>
 										))}
 									</div>

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useRouter } from 'next/router'
 import { RootState } from '@redux/store/store'
@@ -7,6 +7,7 @@ import BasicSwitchBtn from '@component/modul/common/BasicSwitchBtn'
 import { authActions } from '@redux/reducers/auth'
 import { AnimatePresence, motion } from 'framer-motion'
 import { goLogin, goSignUp } from '../../../link/main'
+import { mainActions } from '@redux/reducers/main'
 
 const BasicLeftSidebar = () => {
 	const dispatch = useDispatch()
@@ -28,17 +29,45 @@ const BasicLeftSidebar = () => {
 		goSignUpPage({ type: 'push' })
 	}
 
+	const closeOnClick = () => {
+		router.back()
+	}
+
+	const historyBackHandler = function () {
+		if (router.query?.leftSidebar == '1') {
+			dispatch(mainActions.isLeftSidebar())
+		}
+	}
+
+	useEffect(() => {
+		router.events.on('routeChangeStart', historyBackHandler)
+		return () => {
+			router.events.off('routeChangeStart', historyBackHandler)
+		}
+	}, [router.query])
+
 	const LeftSidebarMain = (
 		<div className="relative flex-1 flex flex-col min-h-0">
 			<div className="flex-1 flex flex-col pb-4 overflow-y-auto">
 				<div className="flex-1 px-3 divide-y space-y-1">
 					<div className="space-y-2 pt-2">
 						<div className="flex pb-4">
-							<a className="flex-1 justify-start relative w-48 text-4xl font-bold">
-							</a>
-							<div className={'flex-1 justify-center'}>
-								<BasicSwitchBtn></BasicSwitchBtn>
+							<div className="flex-1 justify-start">
+								<button
+									type="button"
+									onClick={closeOnClick}
+									className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white"
+								>
+									<svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+										<path
+											fill-rule="evenodd"
+											d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+											clip-rule="evenodd"
+										></path>
+									</svg>
+								</button>
 							</div>
+							<div className={'flex-1 justify-center'}></div>
 							<div className={'flex-1 justify-end'}></div>
 						</div>
 					</div>
@@ -166,7 +195,7 @@ const BasicLeftSidebar = () => {
 						<motion.aside
 							id="leftSidebar"
 							className={
-								'fixed z-30 bg-gray-50 mt-16 lg:mt-0 pt-4 dark:bg-black text-gray-900 dark:text-white border-r border-gray-200 dark:border-gray-600 h-full top-0 left-0 flex lg:flex flex-shrink-0 flex-col w-80 sm:w-96'
+								'fixed z-40 bg-gray-50 lg:mt-0 pt-4 dark:bg-black text-gray-900 dark:text-white border-r border-gray-200 dark:border-gray-600 h-full top-0 left-0 flex lg:flex flex-shrink-0 flex-col w-80 sm:w-96'
 							}
 							aria-label="Sidebar"
 							initial={{ left: '-100%' }}

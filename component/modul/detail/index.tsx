@@ -5,6 +5,7 @@ import DetailMain from "@component/modul/detail/DetailMain";
 import BasicHeader from "@component/modul/common/BasicHeader";
 import BasicLeftSidebar from "@component/modul/common/BasicLeftSidebar";
 import BasicRightSidebar from "@component/modul/common/BasicRightSidebar";
+import BasicFooterLogo from "@component/modul/common/BasicFooterLogo";
 import BasicFooter from "@component/modul/common/BasicFooter";
 
 const Index = () => {
@@ -20,6 +21,7 @@ const Index = () => {
                     <BasicRightSidebar></BasicRightSidebar>
                     <DetailMain></DetailMain>
                 </div>
+                <BasicFooterLogo></BasicFooterLogo>
                 <BasicFooter></BasicFooter>
             </div>
 		</>
