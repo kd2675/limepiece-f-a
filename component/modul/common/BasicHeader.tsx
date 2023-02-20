@@ -12,7 +12,7 @@ const BasicHeader = () => {
 	const goMainPage = goMain()
 
 	const leftSidebarToggleOnClick = () => {
-		dispatch(mainActions.isLeftSidebar())
+		dispatch(mainActions.isLeftSidebar('y'));
 		router.push({ query: { leftSidebar: '1' } })
 	}
 

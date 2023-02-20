@@ -1,8 +1,17 @@
 import { setAuthorizationToken } from '@api/index'
 import { call, getContext, put, takeLeading } from '@redux-saga/core/effects'
-import {insSignUp, InsSignUpParamType, LoginParamType, loginV1, logoutV1, tokenRefreshV1, TokenType} from '@api/auth'
+import {
+	insSignUp,
+	InsSignUpParamType,
+	LoginParamType,
+	loginV1,
+	logoutV1,
+	tokenRefreshV1,
+	TokenType,
+	userInfo
+} from '@api/auth'
 import { PayloadAction } from '@reduxjs/toolkit'
-import { authActions } from '@redux/reducers/auth'
+import {authActions, UserInfoType} from '@redux/reducers/auth'
 import { toastActions } from '@redux/reducers/toast'
 import { NextRouter } from 'next/router'
 
@@ -19,39 +28,49 @@ function* signUpSaga(action: PayloadAction<InsSignUpParamType>) {
 }
 
 function* loginSaga(action: PayloadAction<LoginParamType>) {
-	try {
-		const { data }: { data: TokenType } = yield call(loginV1, action.payload)
-		yield put(authActions.loginSuccess({ accessToken: data.accessToken, refreshToken: data.refreshToken }))
-		console.log('loginSaga', data)
-	} catch (err) {
-		yield put(authActions.loginFail())
-		console.error(err)
-	}
-}
-
-function* loginSuccessSaga(action: PayloadAction<TokenType>) {
 	const router: NextRouter = yield getContext('router')
 
 	try {
-		yield call(setAuthorizationToken, action.payload.accessToken)
+		const { data }: { data: TokenType } = yield call(loginV1, action.payload)
+		// yield put(authActions.loginSuccess({ accessToken: data.accessToken, refreshToken: data.refreshToken }))
+		console.log('loginSaga', data)
+		// yield call(tokenRefreshSaga)
+		// yield call(setAuthorizationToken, data.accessToken)
 		yield put(toastActions.addToast({ msg: '로그인 성공!.' }))
-		yield put(authActions.setIsToken('y'))
+		// yield put(authActions.setIsToken('y'))
 
 		yield router.replace('/')
-		console.log('loginSuccessSaga')
 	} catch (err) {
+		// yield put(authActions.loginFail())
+		yield put(toastActions.addToast({ msg: '로그인에 실패하였습니다.', type: 'danger' }))
+		console.log('loginFailSaga')
 		console.error(err)
 	}
 }
 
-function* loginFailSaga() {
-	try {
-		yield put(toastActions.addToast({ msg: '로그인에 실패하였습니다.', type: 'danger' }))
-		console.log('loginFailSaga')
-	} catch (err) {
-		console.error(err)
-	}
-}
+// function* loginSuccessSaga(action: PayloadAction<TokenType>) {
+// 	const router: NextRouter = yield getContext('router')
+//
+// 	try {
+// 		yield call(setAuthorizationToken, action.payload.accessToken)
+// 		yield put(toastActions.addToast({ msg: '로그인 성공!.' }))
+// 		yield put(authActions.setIsToken('y'))
+//
+// 		yield router.replace('/')
+// 		console.log('loginSuccessSaga')
+// 	} catch (err) {
+// 		console.error(err)
+// 	}
+// }
+
+// function* loginFailSaga() {
+// 	try {
+// 		yield put(toastActions.addToast({ msg: '로그인에 실패하였습니다.', type: 'danger' }))
+// 		console.log('loginFailSaga')
+// 	} catch (err) {
+// 		console.error(err)
+// 	}
+// }
 
 function* logoutSaga() {
 	const router: NextRouter = yield getContext('router')
@@ -59,7 +78,7 @@ function* logoutSaga() {
 		yield call(tokenRefreshSaga)
 
 		yield call(logoutV1)
-		yield router.reload()
+		yield router.replace('/')
 		yield put(authActions.setIsToken('n'))
 		console.log('logoutSaga')
 	} catch (err) {
@@ -76,6 +95,7 @@ function* tokenRefreshSaga() {
 		}
 		yield call(setAuthorizationToken, data.accessToken)
 		yield put(authActions.setIsToken('y'))
+		yield call(setUserInfoSage);
 
 		console.log('tokenRefreshSaga', data)
 	} catch (err) {
@@ -84,11 +104,21 @@ function* tokenRefreshSaga() {
 	}
 }
 
+function* setUserInfoSage() {
+	try {
+		const { data }: { data: UserInfoType } = yield call(userInfo)
+		yield put(authActions.setUserInfo(data));
+	} catch (err){
+		console.log('setUserInfoSage err')
+		console.log(err)
+	}
+}
+
 export function* authSaga() {
 	yield takeLeading(authActions.signUp, signUpSaga)
 	yield takeLeading(authActions.login, loginSaga)
-	yield takeLeading(authActions.loginSuccess, loginSuccessSaga)
-	yield takeLeading(authActions.loginFail, loginFailSaga)
+	// yield takeLeading(authActions.loginSuccess, loginSuccessSaga)
+	// yield takeLeading(authActions.loginFail, loginFailSaga)
 	yield takeLeading(authActions.logout, logoutSaga)
 
 	yield takeLeading(authActions.tokenRefresh, tokenRefreshSaga)

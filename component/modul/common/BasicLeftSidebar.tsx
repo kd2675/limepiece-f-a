@@ -30,12 +30,13 @@ const BasicLeftSidebar = () => {
 	}
 
 	const closeOnClick = () => {
+		dispatch(mainActions.isLeftSidebar('y'));
 		router.back()
 	}
 
 	const historyBackHandler = function () {
-		if (router.query?.leftSidebar == '1') {
-			dispatch(mainActions.isLeftSidebar())
+		if (router.query?.leftSidebar) {
+			dispatch(mainActions.isLeftSidebar('n'))
 		}
 	}
 

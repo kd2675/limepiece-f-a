@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from 'react-redux'
 import { PostLikeType, UserType } from '@api/main'
 import { mainActions } from '@redux/reducers/main'
 import { RootState } from '@redux/store/store'
-import useDidMountEffect from '../../../hook/useDidMountEffect'
 import { useQueryClient } from '@tanstack/react-query'
 import { motion } from 'framer-motion'
 
@@ -19,29 +18,32 @@ const MainCardLike = (props: PropsType) => {
 	let dispatch = useDispatch()
 	const queryClient = useQueryClient()
 
-	const insPostLikeState = useSelector((state: RootState) => state.main.insPostLikeState)
-	let [likeSig, setLikeSig] = useState('n')
+	const userId = useSelector((state: RootState) => state.auth.userInfo?.userId)
+	const [likeCnt, setLikeCnt] = useState<number>(props.postLikeEntityList.length)
+	let [likeSig, setLikeSig] = useState<'y' | 'n'>('n')
 
 	useEffect(() => {
-		console.log(
+		setLikeSig(
 			props.postLikeEntityList.filter((v) => {
 				return v.userEntity.userId === props.userEntity.userId
-			}).length
+			}).length > 0
+				? 'y'
+				: 'n'
 		)
-		if (
-			props.postLikeEntityList.filter((v) => {
-				return v.userEntity.userId === props.userEntity.userId
-			}).length == 0
-		) {
-			setLikeSig('n')
-		} else {
-			setLikeSig('y')
-		}
-	}, [])
+	}, [userId])
 
-	const likeOnClick = () => {
-		dispatch(mainActions.insPostLike(props.postId))
-		setLikeSig((v) => (v == 'y' ? 'n' : 'y'))
+	const likeOnClick = async () => {
+		await new Promise(() => {
+			dispatch(mainActions.insPostLike(props.postId))
+			if (likeSig == 'y') {
+				setLikeCnt((v) => v - 1)
+				setLikeSig('n')
+			} else {
+				setLikeCnt((v) => v + 1)
+				setLikeSig('y')
+			}
+		})
+		queryClient.invalidateQueries({ queryKey: ['mainList'] })
 	}
 
 	return (
@@ -57,7 +59,7 @@ const MainCardLike = (props: PropsType) => {
 							)}
 						</svg>
 					</span>
-					<span className="text-lg font-bold">{props.postLikeEntityList.length}</span>
+					<span className="text-lg font-bold">{likeCnt}</span>
 				</a>
 			</motion.div>
 		</>

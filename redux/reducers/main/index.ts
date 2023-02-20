@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import {DelPostType, InsPostType} from "@api/main";
+import { DelPostType, InsPostType } from '@api/main'
 
 export type MainReducerType = {
 	select: number
@@ -10,7 +10,7 @@ export type MainReducerType = {
 const initState: MainReducerType = {
 	select: 1,
 	isLeftSidebar: 'n',
-	insPostLikeState: 'd'
+	insPostLikeState: 'd',
 }
 
 const mainReducer = createSlice({
@@ -20,20 +20,23 @@ const mainReducer = createSlice({
 		setSelect: (state, action: PayloadAction<number>) => {
 			state.select = action.payload
 		},
-		isLeftSidebar: (state) => {
-			if (state.isLeftSidebar === 'n') {
+		isLeftSidebar: (state, action: PayloadAction<'y' | 'n' | 'r'>) => {
+			if (action.payload == 'y') {
 				state.isLeftSidebar = 'y'
-			} else {
+			} else if (action.payload == 'n') {
 				state.isLeftSidebar = 'n'
+			} else if (action.payload == 'r') {
+				if (state.isLeftSidebar === 'n') {
+					state.isLeftSidebar = 'y'
+				} else {
+					state.isLeftSidebar = 'n'
+				}
 			}
 		},
-		insPost: (state, action: PayloadAction<InsPostType>) => {
-		},
-		delPost: (state, action: PayloadAction<DelPostType>) => {
-		},
-		insPostLike: (state, action: PayloadAction<number>) => {
-		},
-		setInsPostLikeState:(state, action: PayloadAction<'y' | 'd' | 'n'>) => {
+		insPost: (state, action: PayloadAction<InsPostType>) => {},
+		delPost: (state, action: PayloadAction<DelPostType>) => {},
+		insPostLike: (state, action: PayloadAction<number>) => {},
+		setInsPostLikeState: (state, action: PayloadAction<'y' | 'd' | 'n'>) => {
 			state.insPostLikeState = action.payload
 		},
 	},

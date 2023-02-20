@@ -36,6 +36,7 @@ function App({ Component, pageProps }: AppProps) {
 	useEffect(() => {
 		if (!isToken) {
 			store.dispatch(authActions.tokenRefresh())
+			console.log("app tokenRefresh")
 		}
 	}, [router])
 

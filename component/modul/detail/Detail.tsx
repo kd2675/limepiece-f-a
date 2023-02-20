@@ -4,12 +4,12 @@ import { useDispatch } from 'react-redux'
 import DetailToolbar from '@component/modul/detail/DetailToolbar'
 import { usePostDetailQuery } from '../../../query/detail'
 import moment from 'moment'
-import DetailCommentInput from '@component/modul/detail/DetailCommentInput'
-import BasicComment from "@component/modul/common/BasicComment";
-import { motion } from "framer-motion";
+import DetailInput from '@component/modul/detail/DetailInput'
+import BasicComment from '@component/modul/common/BasicComment'
+import { motion } from 'framer-motion'
+import DetailComment from '@component/modul/detail/DetailComment'
 
-
-const DetailMain = () => {
+const Detail = () => {
 	const router = useRouter()
 	const dispatch = useDispatch()
 
@@ -18,8 +18,8 @@ const DetailMain = () => {
 	return (
 		<>
 			{data && (
-				<motion.div  className="bg-gray-50 dark:bg-gray-500 h-full w-full relative xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
-					<DetailToolbar postId={data.postId}></DetailToolbar>
+				<motion.div className="bg-gray-50 dark:bg-gray-500 h-full w-full relative xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
+					<DetailToolbar postId={data.postId} userId={data.userEntity.userId}></DetailToolbar>
 					<div className="mx-auto bg-white p-5 mt-16 rounded-lg">
 						<div className={'flex'}>
 							<div className="relative w-12 h-12  bg-gray-100 rounded-full dark:bg-gray-600 mb-4">
@@ -39,11 +39,11 @@ const DetailMain = () => {
 						<hr></hr>
 
 						<div className="mt-4" dangerouslySetInnerHTML={{ __html: data.postContent }}></div>
-						<DetailCommentInput postId={data.postId}></DetailCommentInput>
+						<DetailInput postId={data.postId}></DetailInput>
 						{data.postCommentEntityList.map((v) => {
 							return (
 								<div key={v.postCommentId}>
-									<BasicComment {...v}></BasicComment>
+									<DetailComment {...v}></DetailComment>
 								</div>
 							)
 						})}
@@ -54,4 +54,4 @@ const DetailMain = () => {
 	)
 }
 
-export default DetailMain
+export default Detail

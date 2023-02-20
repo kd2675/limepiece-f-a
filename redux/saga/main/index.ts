@@ -25,9 +25,12 @@ function* insPostSaga(action: PayloadAction<InsPostType>) {
 }
 
 function* delPostSaga(action: PayloadAction<DelPostType>) {
+	const router: NextRouter = yield getContext('router')
+
 	try {
 		const { data }: { data: number } = yield call(delPost, action.payload)
 		if (data == 1) {
+			router.back()
 			yield put(toastActions.addToast({msg: '게시글이  삭제되었습니다.', type: 'suc'}))
 		} else {
 			yield put(toastActions.addToast({ msg: '서버오류', type: 'danger' }))

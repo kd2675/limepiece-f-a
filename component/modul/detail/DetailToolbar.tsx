@@ -1,10 +1,11 @@
 import React from 'react';
 import {useRouter} from "next/router";
-import {useDispatch} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import DetailToolbarDel from "@component/modul/detail/DetailToolbarDel";
 
 type PropsType = {
     postId: number
+    userId: number
 }
 const DetailToolbar = (props: PropsType) => {
 
@@ -45,7 +46,7 @@ const DetailToolbar = (props: PropsType) => {
                                             ></path>
                                         </svg>
                                     </button>
-                                    <DetailToolbarDel postId={props.postId}></DetailToolbarDel>
+                                    <DetailToolbarDel postId={props.postId} userId={props.userId}></DetailToolbarDel>
                                 </div>
                                 <span className="bg-gray-300 h-6 w-[.5px] mx-3"></span>
                                 <div className="flex items-center space-x-2">

@@ -1,12 +1,25 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import {InsSignUpParamType, LoginParamType, TokenType} from '@api/auth'
 
+export type UserInfoType = {
+	userId: number
+	userEmail: string
+	userName: string
+	userPhone: string
+	userNick: string
+	userIp: string
+	userBlock: string
+	userAuthRole: []
+}
+
 export type AuthReducerType = {
 	isToken: string | null
+	userInfo: UserInfoType | null
 }
 
 const initState: AuthReducerType = {
 	isToken: null,
+	userInfo: null
 }
 
 const authReducer = createSlice({
@@ -15,6 +28,9 @@ const authReducer = createSlice({
 	reducers: {
 		setIsToken: (state, action: PayloadAction<string>) => {
 			state.isToken = action.payload
+		},
+		setUserInfo: (state, action: PayloadAction<UserInfoType>) => {
+			state.userInfo = action.payload
 		},
 		signUp: (state, action: PayloadAction<InsSignUpParamType>) => {
 			console.log('signUp')

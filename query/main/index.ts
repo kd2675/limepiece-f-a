@@ -19,7 +19,7 @@ export const useMainInfiniteQuery = (cateSlct: number) => {
 			},
 			enabled: !(cateSlct === undefined || cateSlct === null),
 			refetchOnWindowFocus: false,
-			// refetchOnMount: false,
+			refetchOnMount: true,
 		}
 	)
 }

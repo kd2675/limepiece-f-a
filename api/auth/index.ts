@@ -1,6 +1,7 @@
 import axios from '@api/index'
 import { LoginRegisterSchemaType } from '@schema/login'
 import {SignUpRegisterSchemaType} from "@schema/signUp";
+import {UserInfoType} from "@redux/reducers/auth";
 
 
 export const loginV1 = async (data: LoginParamType) => {
@@ -15,13 +16,9 @@ export const tokenRefreshV1 =  async () => {
 	return await axios.post<TokenType>('/api/auth/reIssue')
 }
 
-export type LoginParamType = LoginRegisterSchemaType
-
-export type TokenType = {
-	accessToken: string
-	refreshToken: string
+export const userInfo = async ()=>{
+	return await axios.get<UserInfoType>('/api/auth/ctf/userInfo')
 }
-
 
 export const insSignUp = async (data:InsSignUpParamType) => {
 	return await axios.post('/api/auth/signUp/user', data)
@@ -33,6 +30,14 @@ export const selSignUpEmailCheck = async (userEmail:string) => {
 
 export const selSignUpNickCheck = async (userNick:string) => {
 	return await axios.get<number>(`/api/auth/selNickCheck?userNick=${userNick}`)
+}
+
+
+export type LoginParamType = LoginRegisterSchemaType
+
+export type TokenType = {
+	accessToken: string
+	refreshToken: string
 }
 
 export type InsSignUpParamType = SignUpRegisterSchemaType;

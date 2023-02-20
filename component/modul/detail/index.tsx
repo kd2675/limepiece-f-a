@@ -1,7 +1,7 @@
 import React, {useEffect} from 'react'
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
-import DetailMain from "@component/modul/detail/DetailMain";
+import Detail from "@component/modul/detail/Detail";
 import BasicHeader from "@component/modul/common/BasicHeader";
 import BasicLeftSidebar from "@component/modul/common/BasicLeftSidebar";
 import BasicRightSidebar from "@component/modul/common/BasicRightSidebar";
@@ -19,7 +19,7 @@ const Index = () => {
                 <div className="flex text-black dark:text-white h-full">
                     <BasicLeftSidebar></BasicLeftSidebar>
                     <BasicRightSidebar></BasicRightSidebar>
-                    <DetailMain></DetailMain>
+                    <Detail></Detail>
                 </div>
                 <BasicFooterLogo></BasicFooterLogo>
                 <BasicFooter></BasicFooter>

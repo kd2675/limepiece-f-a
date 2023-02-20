@@ -8,17 +8,17 @@ import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
 import { DetailRegisterSchema, DetailRegisterSchemaType } from '@schema/detail'
 import BasicCommentInput from '@component/modul/common/BasicCommentInput'
-import {useQueryClient} from "@tanstack/react-query";
-import {insPostComment} from "@api/detail";
+import { useQueryClient } from '@tanstack/react-query'
+import { insPostComment } from '@api/detail'
 
 type PropsType = {
 	postId: number
 }
 
-const DetailCommentInput = (props: PropsType) => {
+const DetailInput = (props: PropsType) => {
 	const router = useRouter()
 	const dispatch = useDispatch()
-	const queryClient = useQueryClient();
+	const queryClient = useQueryClient()
 
 	const methods = useForm<DetailRegisterSchemaType>({
 		resolver: yupResolver(DetailRegisterSchema),
@@ -29,8 +29,8 @@ const DetailCommentInput = (props: PropsType) => {
 	const postIdRegister = methods.register('postId')
 	const postCommentContentRegister = methods.register('postCommentContent')
 	const submitHandler: SubmitHandler<DetailRegisterSchemaType> = async (data) => {
-		await insPostComment(data);
-		await queryClient.invalidateQueries({queryKey: ['postDetail']})
+		await insPostComment(data)
+		await queryClient.invalidateQueries({ queryKey: ['postDetail'] })
 		console.log('res : ', data)
 	}
 	const submitErrorHandler: SubmitErrorHandler<DetailRegisterSchemaType> = (data) => {
@@ -54,4 +54,4 @@ const DetailCommentInput = (props: PropsType) => {
 	)
 }
 
-export default DetailCommentInput
+export default DetailInput
