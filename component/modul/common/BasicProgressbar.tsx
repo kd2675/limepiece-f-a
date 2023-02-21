@@ -1,31 +1,26 @@
-import React from 'react';
+import React from 'react'
 
-const BasicProgressbar = () => {
-    return (
-        <>
-            <div className="flex min-h-screen w-full items-center justify-center bg-[#131730] px-4">
-                <div className="flex w-[500px] max-w-3xl flex-col rounded bg-[#1b2042] py-12 px-6 text-slate-200">
-                    <h2 className="mb-2 font-serif text-2xl">Build your page</h2>
-                    <p className="mb-12">
-                        Complete actions to unlock new features along the way.<br/>
-                        On average, completed pages get 30% more traffic.
-                    </p>
-                    <div className="mb-2 flex gap-2">
-                        <span className="mb-2 h-[15px] flex-1 rounded-xl bg-blue-600"></span>
-                        <span className="mb-2 h-[15px] flex-1 rounded-xl bg-blue-500"></span>
-                        <span className="mb-2 h-[15px] flex-1 rounded-xl bg-blue-400"></span>
-                        <span className="mb-2 h-[15px] flex-1 rounded-xl bg-blue-300"></span>
-                        <span className="mb-2 h-[15px] flex-1 rounded-xl bg-blue-200"></span>
-                        <span className="mb-2 h-[15px] flex-1 rounded-xl bg-green-200"></span>
-                        <span className="mb-2 h-[15px] flex-1 rounded-xl bg-gray-900"></span>
-                        <span className="mb-2 h-[15px] flex-1 rounded-xl bg-gray-900"></span>
-                        <span className="mb-2 h-[15px] flex-1 rounded-xl bg-gray-900"></span>
-                    </div>
-                    <small>3 remaining to complete</small>
-                </div>
-            </div>
-        </>
-    );
-};
+type PropsType = {
+	rating: number
+}
 
-export default BasicProgressbar;
+const BasicProgressbar = (props: PropsType) => {
+	return (
+		<>
+			<div className="flex w-full px-4 py-2 bg-white rounded-xl border-2 border-lime-300">
+				<div className="flex w-full px-4 gap-2 justify-center">
+					{props.rating >= 0 ? <span className="w-4 h-4 border border-lime-300 rounded-xl bg-lime-200"></span> : <span className="w-4 h-4 border border-lime-300 rounded-xl bg-white"></span>}
+					{props.rating >= 1 ? <span className="w-4 h-4 border border-lime-300 rounded-xl bg-lime-200"></span> : <span className="w-4 h-4 border border-lime-300 rounded-xl bg-white"></span>}
+					{props.rating >= 2 ? <span className="w-4 h-4 border border-lime-300 rounded-xl bg-lime-200"></span> : <span className="w-4 h-4 border border-lime-300 rounded-xl bg-white"></span>}
+					{props.rating >= 3 ? <span className="w-4 h-4 border border-lime-300 rounded-xl bg-lime-300"></span> : <span className="w-4 h-4 border border-lime-300 rounded-xl bg-white"></span>}
+					{props.rating >= 4 ? <span className="w-4 h-4 border border-lime-300 rounded-xl bg-lime-300"></span> : <span className="w-4 h-4 border border-lime-300 rounded-xl bg-white"></span>}
+					{props.rating >= 5 ? <span className="w-4 h-4 border border-lime-300 rounded-xl bg-lime-400"></span> : <span className="w-4 h-4 border border-lime-300 rounded-xl bg-white"></span>}
+					{props.rating >= 6 ? <span className="w-4 h-4 border border-lime-300 rounded-xl bg-lime-400"></span> : <span className="w-4 h-4 border border-lime-300 rounded-xl bg-white"></span>}
+					{props.rating >= 7 ? <span className="w-4 h-4 border border-lime-300 rounded-xl bg-lime-500"></span> : <span className="w-4 h-4 border border-lime-300 rounded-xl bg-white"></span>}
+				</div>
+			</div>
+		</>
+	)
+}
+
+export default BasicProgressbar

@@ -8,10 +8,13 @@ import { useDispatch } from 'react-redux'
 import { goDetail } from '../../../link/main'
 import { motion } from 'framer-motion'
 import moment from 'moment/moment'
-import BasicComment from "@component/modul/common/BasicComment";
-import BasicProfileLogo from "@component/modul/common/BasicProfileLogo";
-import MainCardLike from "@component/modul/main/MainCardLike";
-import MainCardComment from "@component/modul/main/MainCardComment";
+import BasicComment from '@component/modul/common/BasicComment'
+import BasicProfileLogo from '@component/modul/common/BasicProfileLogo'
+import MainCardLike from '@component/modul/main/MainCardLike'
+import MainCardComment from '@component/modul/main/MainCardComment'
+import { cardVariants } from '../../../motion/BasicVariants'
+import BasicLRBar from '@component/modul/common/BasicLRBar'
+import BasicProgressbar from '@component/modul/common/BasicProgressbar'
 
 type PropsType = PostType
 
@@ -36,43 +39,29 @@ const MainCardA = (props: PropsType) => {
 	const showMoreOnClick = () => {
 		goDetailPage({ type: 'push', id: props.postId })
 	}
-
-	const emojiVariants = {
-		hidden: { opacity: 0, y: 50 },
-		visible: {
-			opacity: 1,
-			y: 0,
-			transition: {
-				y: {
-					type: 'spring',
-					damping: 10,
-					stiffness: 50,
-					duration: 0.1,
-				},
-			},
-		},
-	}
 	return (
 		<>
 			<motion.article
-				className="flex items-center justify-center mb-4"
+				className="flex-col items-center justify-center mb-4"
 				ref={ref}
 				key={props.postId}
-				variants={emojiVariants}
+				variants={cardVariants}
 				initial="hidden"
 				whileInView="visible"
 				viewport={{ root: ref1, once: true, amount: 0.1 }}
 			>
+				<motion.div variants={cardVariants}>
+					<BasicProgressbar rating={5}></BasicProgressbar>
+				</motion.div>
+
 				<div className="rounded-xl border p-5 shadow-md w-full bg-white">
-					<div className="flex w-full items-center justify-between border-b pb-3">
-						<div className="flex items-center space-x-3">
+					<div className="w-full items-center justify-between border-b pb-3">
+						<div className="flex items-center">
 							<BasicProfileLogo></BasicProfileLogo>
 							<div className="text-lg font-bold text-slate-700">{props.userEntity.userNick}</div>
+							<button className="rounded-2xl border bg-neutral-100 px-3 py-1 ml-12 text-xs font-semibold">@{props.categoryPostEntity.categoryPostContent}</button>
 						</div>
-						<div className="flex items-center space-x-8">
-							<button className="rounded-2xl border bg-neutral-100 px-3 py-1 ml-8 text-xs font-semibold">@{props.categoryPostEntity.categoryPostContent}</button>
-							<div className="text-xs text-neutral-500">{moment(props.postDate, 'YYYY-MM-DD HH:mm:ss').format('ddd YYYY MM DD HH:mm:ss')}</div>
-						</div>
+						<div className="mt-2 right-0 text-xs text-neutral-500">{moment(props.postDate, 'YYYY-MM-DD HH:mm:ss').format('YYYY MM DD HH:mm:ss')}</div>
 					</div>
 
 					{inView || isView ? <MainCardSwiper data={props.postPictureEntityList}></MainCardSwiper> : <BasicImageLoading></BasicImageLoading>}
@@ -95,18 +84,18 @@ const MainCardA = (props: PropsType) => {
 							</div>
 						</div>
 					</div>
-                    <div className="pt-6">
-                        {props.postCommentEntityList.map((v, i, a) => {
-                            if (i == 0) {
-                                return (
-                                    <div key={v.postCommentId}>
-                                        <MainCardComment {...v}></MainCardComment>
-                                    </div>
-                                )
-                            }
-                        })}
-                    </div>
-
+					<hr></hr>
+					<div className="pt-6">
+						{props.postCommentEntityList.map((v, i, a) => {
+							if (i == 0) {
+								return (
+									<div key={v.postCommentId}>
+										<MainCardComment {...v}></MainCardComment>
+									</div>
+								)
+							}
+						})}
+					</div>
 					<div className="w-full cursor-pointer pt-4" onClick={showMoreOnClick}>
 						<a className="py-3 px-4 w-full block bg-slate-100 text-center rounded-lg font-medium hover:bg-slate-200 transition ease-in-out delay-75">Show more</a>
 					</div>

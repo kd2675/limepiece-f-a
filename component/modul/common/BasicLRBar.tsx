@@ -1,6 +1,6 @@
 import React from 'react';
 
-const BasicLrBar = () => {
+const BasicLRBar = () => {
     return (
         <>
             <div className="lg:px-4 w-full mt-2">
@@ -28,4 +28,4 @@ const BasicLrBar = () => {
     );
 };
 
-export default BasicLrBar;
+export default BasicLRBar;

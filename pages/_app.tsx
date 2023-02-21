@@ -26,33 +26,7 @@ import { authActions } from '@redux/reducers/auth'
 import useDidMountEffect from '../hook/useDidMountEffect'
 import { alertActions } from '@redux/reducers/alert'
 import { motion, AnimatePresence } from 'framer-motion'
-
-export const basicAnimate = {
-	initial: {
-		opacity: 0,
-		transition: {
-			type: 'spring',
-			stiffness: 260,
-			damping: 20,
-		},
-	},
-	animate: {
-		opacity: 1,
-		transition: {
-			type: 'spring',
-			stiffness: 260,
-			damping: 20,
-		},
-	},
-	exit: {
-		opacity: 0,
-		transition: {
-			type: 'spring',
-			stiffness: 260,
-			damping: 20,
-		},
-	},
-}
+import {basicAnimate} from "../motion/BasicAnim";
 
 function App({ Component, pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
