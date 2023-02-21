@@ -12,9 +12,10 @@ import BasicComment from '@component/modul/common/BasicComment'
 import BasicProfileLogo from '@component/modul/common/BasicProfileLogo'
 import MainCardLike from '@component/modul/main/MainCardLike'
 import MainCardComment from '@component/modul/main/MainCardComment'
-import { cardVariants } from '../../../motion/BasicVariants'
+import { cardVariants, progressbarVariants } from '../../../motion/BasicVariants'
 import BasicLRBar from '@component/modul/common/BasicLRBar'
 import BasicProgressbar from '@component/modul/common/BasicProgressbar'
+import BasicLoginModal from '@component/modul/common/BasicLoginModal'
 
 type PropsType = PostType
 
@@ -50,9 +51,7 @@ const MainCardA = (props: PropsType) => {
 				whileInView="visible"
 				viewport={{ root: ref1, once: true, amount: 0.1 }}
 			>
-				<motion.div variants={cardVariants}>
-					<BasicProgressbar rating={5}></BasicProgressbar>
-				</motion.div>
+				<BasicProgressbar rating={6}></BasicProgressbar>
 
 				<div className="rounded-xl border p-5 shadow-md w-full bg-white">
 					<div className="w-full items-center justify-between border-b pb-3">

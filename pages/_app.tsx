@@ -26,7 +26,7 @@ import { authActions } from '@redux/reducers/auth'
 import useDidMountEffect from '../hook/useDidMountEffect'
 import { alertActions } from '@redux/reducers/alert'
 import { motion, AnimatePresence } from 'framer-motion'
-import {basicAnimate} from "../motion/BasicAnim";
+import {basicAnim} from "../motion/BasicAnim";
 
 function App({ Component, pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
@@ -94,7 +94,7 @@ function App({ Component, pageProps }: AppProps) {
 						<AlertUtil />
 					<AnimatePresence mode={'wait'}>
 						<SSRProvider>
-							<motion.div key={router.pathname} initial={basicAnimate.initial} animate={basicAnimate.animate} exit={basicAnimate.exit}>
+							<motion.div key={router.pathname} initial={basicAnim.initial} animate={basicAnim.animate} exit={basicAnim.exit}>
 								<Component {...props.pageProps} />
 							</motion.div>
 							{process.env.NODE_ENV === 'development' && <ReactQueryDevtools />}

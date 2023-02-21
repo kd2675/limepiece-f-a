@@ -8,6 +8,7 @@ import { authActions } from '@redux/reducers/auth'
 import { AnimatePresence, motion } from 'framer-motion'
 import { goLogin, goSignUp } from '../../../link/main'
 import { mainActions } from '@redux/reducers/main'
+import {basicLeftSidebarAnim} from "../../../motion/BasicAnim";
 
 const BasicLeftSidebar = () => {
 	const dispatch = useDispatch()
@@ -202,9 +203,7 @@ const BasicLeftSidebar = () => {
 								'fixed z-40 bg-gray-50 lg:mt-0 pt-4 dark:bg-black text-gray-900 dark:text-white border-r border-gray-200 dark:border-gray-600 h-full top-0 left-0 flex lg:flex flex-shrink-0 flex-col w-80 sm:w-96'
 							}
 							aria-label="Sidebar"
-							initial={{ left: '-100%' }}
-							animate={{ left: '0%' }}
-							exit={{ left: '-100%' }}
+							{...basicLeftSidebarAnim}
 						>
 							{LeftSidebarMain}
 						</motion.aside>
