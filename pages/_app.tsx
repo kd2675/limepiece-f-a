@@ -24,7 +24,35 @@ import { useRouter } from 'next/router'
 import { setAuthorizationToken } from '@api/index'
 import { authActions } from '@redux/reducers/auth'
 import useDidMountEffect from '../hook/useDidMountEffect'
-import { toastActions } from '@redux/reducers/toast'
+import { alertActions } from '@redux/reducers/alert'
+import { motion, AnimatePresence } from 'framer-motion'
+
+export const basicAnimate = {
+	initial: {
+		opacity: 0,
+		transition: {
+			type: 'spring',
+			stiffness: 260,
+			damping: 20,
+		},
+	},
+	animate: {
+		opacity: 1,
+		transition: {
+			type: 'spring',
+			stiffness: 260,
+			damping: 20,
+		},
+	},
+	exit: {
+		opacity: 0,
+		transition: {
+			type: 'spring',
+			stiffness: 260,
+			damping: 20,
+		},
+	},
+}
 
 function App({ Component, pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
@@ -36,7 +64,7 @@ function App({ Component, pageProps }: AppProps) {
 	useEffect(() => {
 		if (!isToken) {
 			store.dispatch(authActions.tokenRefresh())
-			console.log("app tokenRefresh")
+			console.log('app tokenRefresh')
 		}
 	}, [router])
 
@@ -45,7 +73,7 @@ function App({ Component, pageProps }: AppProps) {
 			console.log(isToken)
 			if (!isToken || isToken == 'n') {
 				router.replace('/login')
-				store.dispatch(toastActions.addToast({msg:'로그인이 필요합니다', type:'danger'}))
+				store.dispatch(alertActions.addAlert({ msg: '로그인이 필요합니다', type: 'danger' }))
 			}
 		}
 	}, [router, isToken])
@@ -89,11 +117,15 @@ function App({ Component, pageProps }: AppProps) {
 		<>
 			<QueryClientProvider client={queryClient}>
 				<Provider store={store}>
-					<AlertUtil />
-					<SSRProvider>
-						<Component {...props.pageProps} />
-						{process.env.NODE_ENV === 'development' && <ReactQueryDevtools />}
-					</SSRProvider>
+						<AlertUtil />
+					<AnimatePresence mode={'wait'}>
+						<SSRProvider>
+							<motion.div key={router.pathname} initial={basicAnimate.initial} animate={basicAnimate.animate} exit={basicAnimate.exit}>
+								<Component {...props.pageProps} />
+							</motion.div>
+							{process.env.NODE_ENV === 'development' && <ReactQueryDevtools />}
+						</SSRProvider>
+					</AnimatePresence>
 				</Provider>
 			</QueryClientProvider>
 		</>

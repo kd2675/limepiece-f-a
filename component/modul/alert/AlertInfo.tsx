@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react'
 
 type PropsType = {
+	uuid?: string
 	msg: ReactNode | string
 	closeCallback: () => void
 }

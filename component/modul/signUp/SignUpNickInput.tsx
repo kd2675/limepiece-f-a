@@ -6,7 +6,7 @@ import { SignUpRegisterSchemaType } from '@schema/signUp'
 import { selSignUpEmailCheck, selSignUpNickCheck } from '@api/auth'
 import { signUpActions } from '@redux/reducers/signUp'
 import { useDispatch, useSelector } from 'react-redux'
-import { toastActions } from '@redux/reducers/toast'
+import { alertActions } from '@redux/reducers/alert'
 import { RootState } from '@redux/store/store'
 
 type PropsType = {
@@ -25,12 +25,12 @@ const SignUpNickInput = (props: PropsType) => {
 			let { data } = await selSignUpNickCheck(getValues('userNick'))
 			if (data == 1) {
 				dispatch(signUpActions.setNickCheckYn('y'))
-				dispatch(toastActions.addToast({ msg: '사용 가능한 닉네임입니다.', type:'info'}))
+				dispatch(alertActions.addAlert({ msg: '사용 가능한 닉네임입니다.', type:'info'}))
 			} else {
-				dispatch(toastActions.addToast({ msg: '중복된 닉네임입니다.', type:'danger' }))
+				dispatch(alertActions.addAlert({ msg: '중복된 닉네임입니다.', type:'danger' }))
 			}
 		} else {
-			dispatch(toastActions.addToast({ msg: '닉네임을 입력해주세요', type:'danger' }))
+			dispatch(alertActions.addAlert({ msg: '닉네임을 입력해주세요', type:'danger' }))
 		}
 	}
 	const onChange = () => {

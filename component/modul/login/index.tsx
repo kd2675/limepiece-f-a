@@ -6,7 +6,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import { LoginRegisterSchema, LoginRegisterSchemaType } from '@schema/login'
-import { toastActions } from '@redux/reducers/toast'
+import { alertActions } from '@redux/reducers/alert'
 import LoginEmailInput from "@component/modul/login/LoginEmailInput";
 import LoginPwdInput from "@component/modul/login/LoginPwdInput";
 import {authActions} from "@redux/reducers/auth";
@@ -33,7 +33,7 @@ const Index = () => {
 		let value = Object.values(data)[0]
 		console.log('submitData : ', data)
 
-		dispatch(toastActions.addToast({ msg: value.message , type:'danger'}))
+		dispatch(alertActions.addAlert({ msg: value.message , type:'danger'}))
 	}
 
 	return (

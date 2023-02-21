@@ -6,7 +6,7 @@ import PostInsContentInput from '@component/modul/postIns/PostInsContentInput'
 import { PostInsRegisterSchema, PostInsRegisterSchemaType } from '@schema/postIns'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { insPost } from '@api/main'
-import { toastActions } from '@redux/reducers/toast'
+import { alertActions } from '@redux/reducers/alert'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import PostInsShortInput from '@component/modul/postIns/PostInsShortInput'
@@ -51,7 +51,7 @@ const PostInsMain = () => {
 		let value = Object.values(data)[0]
 		console.log('submitData : ', data)
 
-		dispatch(toastActions.addToast({ msg: value.message, type: 'danger' }))
+		dispatch(alertActions.addAlert({ msg: value.message, type: 'danger' }))
 	}
 
 	return (

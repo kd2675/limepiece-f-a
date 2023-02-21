@@ -7,7 +7,7 @@ import { UseFormReturn } from 'react-hook-form/dist/types'
 import { SignUpRegisterSchemaType } from '@schema/signUp'
 import { useDispatch, useSelector } from 'react-redux'
 import { signUpActions } from '@redux/reducers/signUp'
-import { toastActions } from '@redux/reducers/toast'
+import { alertActions } from '@redux/reducers/alert'
 import { RootState } from '@redux/store/store'
 
 type PropsType = {
@@ -27,12 +27,12 @@ const SignUpEmailInput = (props: PropsType) => {
 			console.log(res);
 			if (res.data == 1) {
 				dispatch(signUpActions.setEmailCheckYn('y'))
-				dispatch(toastActions.addToast({ msg: '사용 가능한 이메일입니다.', type:'info' }))
+				dispatch(alertActions.addAlert({ msg: '사용 가능한 이메일입니다.', type:'info' }))
 			} else {
-				dispatch(toastActions.addToast({ msg: '중복된 이메일입니다.', type:'danger' }))
+				dispatch(alertActions.addAlert({ msg: '중복된 이메일입니다.', type:'danger' }))
 			}
 		} else {
-			dispatch(toastActions.addToast({ msg: '이메일을 입력해주세요', type:'danger' }))
+			dispatch(alertActions.addAlert({ msg: '이메일을 입력해주세요', type:'danger' }))
 		}
 	}
 

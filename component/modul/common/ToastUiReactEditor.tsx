@@ -4,7 +4,7 @@ import axios from '@api/index'
 import { useFormContext } from 'react-hook-form'
 import {checkFile, checkFiles} from "@utils/photoUtil";
 import {useDispatch} from "react-redux";
-import {toastActions} from "@redux/reducers/toast";
+import {alertActions} from "@redux/reducers/alert";
 import {imageUpload} from "@api/image";
 
 const ToastUiReactEditor = () => {
@@ -34,7 +34,7 @@ const ToastUiReactEditor = () => {
 		let formData = new FormData()
 		let check = checkFile({file: blob, allowFileType: ['image/jpeg', 'image/jpg', 'image/png']});
 		if (check.isError) {
-			dispatch(toastActions.addToast({msg:check.msg}))
+			dispatch(alertActions.addAlert({msg:check.msg}))
 			return;
 		}
 

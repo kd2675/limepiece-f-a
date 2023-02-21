@@ -1,46 +1,50 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { Toast } from '../redux/types/toastType'
+import { Alert } from '../redux/types/alertType'
 import { SetStateAction, useEffect, useRef } from 'react'
 import { RootState } from '../redux/store/store'
-import { toastActions } from '@redux/reducers/toast/index'
+import { alertActions } from '@redux/reducers/alert/index'
 import AlertInfo from '@component/modul/alert/AlertInfo'
 import AlertDanger from '@component/modul/alert/AlertDanger'
 import AlertSuc from '@component/modul/alert/AlertSuc'
 import AlertWarn from '@component/modul/alert/AlertWarn'
 import BasicAlert from '@component/modul/common/BasicAlert'
+import { motion, AnimatePresence } from 'framer-motion'
+import { basicAnimate } from '../pages/_app'
 
 const AlertUtil = () => {
 	let dispatch = useDispatch()
-	const toast: Toast[] = useSelector((state: RootState) => state.toast)
-	useSelector((state) => state)
+	const alert: Alert[] = useSelector((state: RootState) => state.alert)
 	const fire = useRef<SetStateAction<any>>()
 
 	const timeOut = () => {
 		fire.current = setTimeout(() => {
-			dispatch(toastActions.deleteToast())
+			dispatch(alertActions.deleteAlert())
 		}, 1500)
 	}
 
 	useEffect(() => {
-		if (toast.length > 0) {
+		if (alert.length > 0) {
 			timeOut()
 		}
 		return () => {
 			clearTimeout(fire.current)
 		}
-	}, [toast])
+	}, [alert])
 
 	const closeCallback = () => {
-		dispatch(toastActions.deleteToast())
+		dispatch(alertActions.deleteAlert())
 	}
-
 	return (
 		<>
-			{toast.length > 0 && toast[0]?.type == null && <BasicAlert msg={toast[0].msg} closeCallback={closeCallback}></BasicAlert>}
-			{toast.length > 0 && toast[0]?.type == 'info' && <AlertInfo msg={toast[0].msg} closeCallback={closeCallback}></AlertInfo>}
-			{toast.length > 0 && toast[0]?.type == 'danger' && <AlertDanger msg={toast[0].msg} closeCallback={closeCallback}></AlertDanger>}
-			{toast.length > 0 && toast[0]?.type == 'suc' && <AlertSuc msg={toast[0].msg} closeCallback={closeCallback}></AlertSuc>}
-			{toast.length > 0 && toast[0]?.type == 'warn' && <AlertWarn msg={toast[0].msg} closeCallback={closeCallback}></AlertWarn>}
+			<AnimatePresence>
+				<motion.div key={alert[0]?.uuid} initial={basicAnimate.initial} animate={basicAnimate.animate} exit={basicAnimate.exit}>
+					{alert.length > 0 && alert[0]?.type == null && <BasicAlert uuid={alert[0].uuid} msg={alert[0].msg} closeCallback={closeCallback}></BasicAlert>}
+					{alert.length > 0 && alert[0]?.type == 'info' && <AlertInfo uuid={alert[0].uuid} msg={alert[0].msg} closeCallback={closeCallback}></AlertInfo>}
+					{alert.length > 0 && alert[0]?.type == 'danger' && <AlertDanger uuid={alert[0].uuid} msg={alert[0].msg} closeCallback={closeCallback}></AlertDanger>}
+					{alert.length > 0 && alert[0]?.type == 'suc' && <AlertSuc uuid={alert[0].uuid} msg={alert[0].msg} closeCallback={closeCallback}></AlertSuc>}
+					{alert.length > 0 && alert[0]?.type == 'warn' && <AlertWarn uuid={alert[0].uuid} msg={alert[0].msg} closeCallback={closeCallback}></AlertWarn>}
+				</motion.div>
+			</AnimatePresence>
 		</>
 	)
 }

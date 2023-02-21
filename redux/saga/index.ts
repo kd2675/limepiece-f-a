@@ -1,6 +1,6 @@
 import {all, put} from "@redux-saga/core/effects";
-import {toastActions} from "@redux/reducers/toast";
-import {Toast} from "@redux/types/toastType";
+import {alertActions} from "@redux/reducers/alert";
+import {Alert} from "@redux/types/alertType";
 import auth from "@redux/saga/auth";
 import main from "@redux/saga/main";
 import detail from "@redux/saga/detail";
@@ -9,9 +9,9 @@ export default function* rootSagas() {
     yield all([...auth, ...main, ...detail])
 }
 
-export function* addToast({msg}:{msg:Toast}) {
+export function* addAlert({msg}:{msg:Alert}) {
     try {
-        yield put(toastActions.addToast(msg))
+        yield put(alertActions.addAlert(msg))
         console.log("loginSuccessSaga")
     } catch (err) {
         console.error(err)

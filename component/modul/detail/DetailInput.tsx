@@ -3,7 +3,7 @@ import { SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form'
 import { PostInsRegisterSchema, PostInsRegisterSchemaType } from '@schema/postIns'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { insPost } from '@api/main'
-import { toastActions } from '@redux/reducers/toast'
+import { alertActions } from '@redux/reducers/alert'
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
 import { DetailRegisterSchema, DetailRegisterSchemaType } from '@schema/detail'
@@ -37,7 +37,7 @@ const DetailInput = (props: PropsType) => {
 		let value = Object.values(data)[0]
 		console.log('submitData : ', data)
 
-		dispatch(toastActions.addToast({ msg: value.message, type: 'danger' }))
+		dispatch(alertActions.addAlert({ msg: value.message, type: 'danger' }))
 	}
 
 	return (

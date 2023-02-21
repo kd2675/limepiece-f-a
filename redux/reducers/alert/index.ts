@@ -4,7 +4,7 @@
 import { createSlice, PayloadAction, createAsyncThunk, AnyAction } from '@reduxjs/toolkit';
 
 import {v4} from "uuid";
-import {Toast} from "@redux/types/toastType";
+import {Alert} from "@redux/types/alertType";
 
 // initialState 타입 정의
 // export interface CounterState {
@@ -13,7 +13,7 @@ import {Toast} from "@redux/types/toastType";
 // }
 
 // initialState 생성
-const initialState: Toast[] = [];
+const initialState: Alert[] = [];
 
 // Thunk 예시
 // export const fetchAsync = createAsyncThunk('counter/fetchAsync', async (text: string) => {
@@ -24,23 +24,23 @@ const initialState: Toast[] = [];
 // });
 
 // slice 생성
-const toastReducer = createSlice({
-    name: 'toast',
+const alertReducer = createSlice({
+    name: 'alert',
     initialState,
     reducers: {
         // action의 타입은 PayloadAction<제네릭> 으로 지정해준다.
-        addToast: (state: Toast[], action: PayloadAction<Toast>) => {
+        addAlert: (state: Alert[], action: PayloadAction<Alert>) => {
             action.payload.uuid = v4();
             // state.push(action.payload);
             return [
                 {...action.payload},...state
             ];
         },
-        deleteToast: (state: Toast[]) => {
+        deleteAlert: (state: Alert[]) => {
             return [...state.slice(0, state.length - 1)];
             // return state.slice(0, state.length - 1);
         },
-        deleteAllToast: (state: Toast[]) => {
+        deleteAllAlert: (state: Alert[]) => {
             return state = [];
         }
     },
@@ -59,10 +59,10 @@ const toastReducer = createSlice({
     // }
 });
 
-const { actions, reducer: toast } = toastReducer
+const { actions, reducer: alert } = alertReducer
 
-export const toastActions = actions
-export default toast
+export const alertActions = actions
+export default alert
 
 // *** 참고: extraReducers 를 buidler.addCase 로 작성해도 된다.
 // const couterSlice = createSlice({

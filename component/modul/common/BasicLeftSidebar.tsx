@@ -41,6 +41,9 @@ const BasicLeftSidebar = () => {
 	}
 
 	useEffect(() => {
+		if (router.query?.leftSidebar) {
+			dispatch(mainActions.isLeftSidebar('y'))
+		}
 		router.events.on('routeChangeStart', historyBackHandler)
 		return () => {
 			router.events.off('routeChangeStart', historyBackHandler)

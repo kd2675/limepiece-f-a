@@ -2,7 +2,7 @@ import React, {useEffect} from 'react'
 import { FormProvider, SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form'
 import { SignUpRegisterSchema, SignUpRegisterSchemaType } from '@schema/signUp'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { toastActions } from '@redux/reducers/toast/index'
+import { alertActions } from '@redux/reducers/alert/index'
 import {useDispatch, useSelector} from 'react-redux'
 import SignUpEmailInput from '@component/modul/signUp/SignUpEmailInput'
 import SignUpPwdInput from '@component/modul/signUp/SignUpPwdInput'
@@ -41,18 +41,18 @@ const SignUp = () => {
 			// await insSignUp(data);
 			dispatch(authActions.signUp(data));
 		} else if(emailCheckYn === 'y') {
-			dispatch(toastActions.addToast({msg:'닉네임 중복체크를 해주세요', type:'danger'}))
+			dispatch(alertActions.addAlert({msg:'닉네임 중복체크를 해주세요', type:'danger'}))
 		} else if (nickCheckYn === 'y') {
-			dispatch(toastActions.addToast({msg: '이메일 중복체크를 해주세요', type:'danger'}));
+			dispatch(alertActions.addAlert({msg: '이메일 중복체크를 해주세요', type:'danger'}));
 		} else {
-			dispatch(toastActions.addToast({msg: '이메일, 닉네임 중복체크를 해주세요', type:'danger'}));
+			dispatch(alertActions.addAlert({msg: '이메일, 닉네임 중복체크를 해주세요', type:'danger'}));
 		}
 	}
 	const submitErrorHandler: SubmitErrorHandler<SignUpRegisterSchemaType> = (data) => {
 		let value = Object.values(data)[0]
 		console.log('submitData : ', data)
 
-		dispatch(toastActions.addToast({ msg: value.message, type:'danger' }))
+		dispatch(alertActions.addAlert({ msg: value.message, type:'danger' }))
 	}
 
 	useEffect(()=>{

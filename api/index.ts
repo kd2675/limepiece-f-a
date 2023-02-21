@@ -1,7 +1,7 @@
 import axiosLib from 'axios'
 import { authActions } from '@redux/reducers/auth'
 import {tokenRefreshV1, TokenType} from '@api/auth'
-import {toastActions} from "@redux/reducers/toast";
+import {alertActions} from "@redux/reducers/alert";
 import {useDispatch} from "react-redux";
 
 export const axios = axiosLib.create({
