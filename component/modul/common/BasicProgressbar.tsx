@@ -14,7 +14,7 @@ const BasicProgressbar = (props: PropsType) => {
 				<div className="flex px-4 gap-2 justify-center">
 					{list.map((v, i) => {
 						return props.rating > i ? (
-							<motion.span variants={infinityHideShowVariants} custom={i} className={'w-4 h-4 border border-lime-200 rounded-xl bg-lime-' + v}></motion.span>
+							<motion.span variants={infinityHideShowVariants} custom={i} className={'w-4 h-4 border border-lime-200 rounded-xl' + (' bg-lime-' + v)}></motion.span>
 						) : (
 							<span className="w-4 h-4 border border-lime-200 rounded-xl bg-white"></span>
 						)
