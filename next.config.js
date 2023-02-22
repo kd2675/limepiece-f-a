@@ -34,14 +34,8 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'http',
-        hostname: 'localhost',
-        port: '8802',
-        pathname: '/api/image/show/**',
-      },
-      {
-        protocol: 'http',
         hostname:  'limepiece.com',
-        port: '8802',
+        port: '8812',
         pathname: '/api/image/show/**',
       },
     ],

@@ -35,6 +35,7 @@ function setServerListen(server) {
         - Local: ${serverUrl}
         - Network: ${HTTP}://${getIPAdress()}:${PORT}
         - ApiNetwork : ${process.env.NEXT_PUBLIC_API_SERVER_URL}
+        - FileNetwork : ${process.env.NEXT_PUBLIC_File_SERVER_URL}
         - isLocal : ${isLocal}
         - isDev : ${isDev}
         - isProduction : ${isProd}

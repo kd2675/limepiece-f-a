@@ -25,7 +25,7 @@ const MainCardLike = (props: PropsType) => {
 	useEffect(() => {
 		setLikeSig(
 			props.postLikeEntityList.filter((v) => {
-				return v.userEntity.userId === props.userEntity.userId
+				return v.userEntity.userId === userId
 			}).length > 0
 				? 'y'
 				: 'n'

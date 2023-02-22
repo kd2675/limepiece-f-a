@@ -53,12 +53,18 @@ const MainCardA = (props: PropsType) => {
 			>
 				<BasicProgressbar rating={6}></BasicProgressbar>
 
-				<div className="rounded-xl border p-5 shadow-md w-full bg-white">
+				<div className="rounded-b-xl border p-5 shadow-md w-full bg-white">
 					<div className="w-full items-center justify-between border-b pb-3">
 						<div className="flex items-center">
-							<BasicProfileLogo></BasicProfileLogo>
-							<div className="text-lg font-bold text-slate-700">{props.userEntity.userNick}</div>
-							<button className="rounded-2xl border bg-neutral-100 px-3 py-1 ml-12 text-xs font-semibold">@{props.categoryPostEntity.categoryPostContent}</button>
+							<div className={'flex-initial'}>
+								<BasicProfileLogo></BasicProfileLogo>
+							</div>
+							<div className={'flex-auto'}>
+								<div className="text-lg font-bold text-slate-700">{props.userEntity.userNick}</div>
+							</div>
+							<div className={'flex-auto flex justify-end'}>
+								<button className="rounded-2xl border bg-neutral-100 px-3 py-1 ml-12 text-xs font-semibold">@{props.categoryPostEntity.categoryPostContent}</button>
+							</div>
 						</div>
 						<div className="mt-2 right-0 text-xs text-neutral-500">{moment(props.postDate, 'YYYY-MM-DD HH:mm:ss').format('YYYY MM DD HH:mm:ss')}</div>
 					</div>

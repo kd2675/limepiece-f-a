@@ -43,7 +43,7 @@ export const infinityHideShowVariants: {} = {
 			delay: i * 0.1,
 			duration: 1,
 			repeat: Infinity,
-			repeatDelay: 1,
+			repeatDelay: 0.5,
 			repeatType: 'reverse',
 		},
 	}),
