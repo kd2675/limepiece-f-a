@@ -15,6 +15,17 @@ export const axios = axiosLib.create({
 	withCredentials: true,
 })
 
+export const axiosFile = axiosLib.create({
+	baseURL: `${process.env.NEXT_PUBLIC_File_SERVER_URL}`, // typeof location !== "undefined"
+	// headers: {
+	// 	'Autholrization': useSelector((state: RootState) => state.auth.token)
+	// },
+	// ? ( location?.origin.indexOf("yeoboya.com") > -1 ? location?.origin : process.env.API_SERVER_URL )
+	// : process.env.API_SERVER_URL,
+	// adapter: cacheAdapterEnhancer(axiosLib.defaults.adapter, { enabledByDefault: false }),
+	// withCredentials: true,
+})
+
 axios.interceptors.request.use(
 	(config) => {
 		return config
