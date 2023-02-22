@@ -40,13 +40,13 @@ const Detail = () => {
 
 						<div className="mt-4" dangerouslySetInnerHTML={{ __html: data.postContent }}></div>
 						<DetailInput postId={data.postId}></DetailInput>
-						{data.postCommentEntityList.map((v) => {
-							return (
-								<div key={v.postCommentId}>
-									<DetailComment {...v}></DetailComment>
-								</div>
-							)
-						})}
+						{/*{data.postCommentEntityList.map((v) => {*/}
+						{/*	return (*/}
+						{/*		<div key={v.postCommentId}>*/}
+						{/*			<DetailComment {...v}></DetailComment>*/}
+						{/*		</div>*/}
+						{/*	)*/}
+						{/*})}*/}
 					</div>
 				</motion.div>
 			)}

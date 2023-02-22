@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import { selMainList, selPostPicture } from '@api/main'
+import {selIsInsPostLike, selMainList, selPostLikeCnt, selPostPicture} from '@api/main'
 
 export const useMainInfiniteQuery = (cateSlct: number) => {
 	return useInfiniteQuery(
@@ -32,6 +32,33 @@ export const useMainCardQuery = (postId: number) => {
 			return res.data
 		},
 		{
+			refetchOnWindowFocus: false,
+		}
+	)
+}
+
+export const useSelMainLikeCnt = (postId: number) => {
+	return useQuery(
+		['selMainLikeCnt', postId],
+		async () => {
+			const res = await selPostLikeCnt(postId)
+			return res.data
+		},
+		{
+			refetchOnWindowFocus: false,
+		}
+	)
+}
+
+export const useSelIsInsPostLike = (postId: number, userId: number|undefined) => {
+	return useQuery(
+		['selIsInsPostLike', postId],
+		async () => {
+			const res = await selIsInsPostLike(postId)
+			return res.data
+		},
+		{
+			enabled: !(userId === undefined || userId === null),
 			refetchOnWindowFocus: false,
 		}
 	)

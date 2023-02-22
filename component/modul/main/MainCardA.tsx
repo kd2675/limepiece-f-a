@@ -10,12 +10,13 @@ import { motion } from 'framer-motion'
 import moment from 'moment/moment'
 import BasicComment from '@component/modul/common/BasicComment'
 import BasicProfileLogo from '@component/modul/common/BasicProfileLogo'
-import MainCardLike from '@component/modul/main/MainCardLike'
+import MainCardLikeCnt from '@component/modul/main/MainCardLikeCnt'
 import MainCardComment from '@component/modul/main/MainCardComment'
 import { cardVariants, progressbarVariants } from '../../../motion/BasicVariants'
 import BasicLRBar from '@component/modul/common/BasicLRBar'
 import BasicProgressbar from '@component/modul/common/BasicProgressbar'
 import BasicLoginModal from '@component/modul/common/BasicLoginModal'
+import MainCardCommentCnt from '@component/modul/main/MainCardCommentCnt'
 
 type PropsType = PostType
 
@@ -79,28 +80,23 @@ const MainCardA = (props: PropsType) => {
 					<div>
 						<div className="flex items-center justify-between text-slate-500">
 							<div className="flex space-x-4 md:space-x-8">
-								<div className="flex cursor-pointer items-center transition hover:text-slate-600">
-									<svg xmlns="http://www.w3.org/2000/svg" className="mr-1.5 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-										<path strokeLinecap="round" strokeLinejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
-									</svg>
-									<span>{props.postCommentEntityList.length}</span>
-								</div>
-								<MainCardLike postId={props.postId} postLikeEntityList={props.postLikeEntityList} userEntity={props.userEntity}></MainCardLike>
+								{/*<MainCardCommentCnt postId={props.postId}></MainCardCommentCnt>*/}
+								<MainCardLikeCnt postId={props.postId}></MainCardLikeCnt>
 							</div>
 						</div>
 					</div>
 					<hr></hr>
-					<div className="pt-6">
-						{props.postCommentEntityList.map((v, i, a) => {
-							if (i == 0) {
-								return (
-									<div key={v.postCommentId}>
-										<MainCardComment {...v}></MainCardComment>
-									</div>
-								)
-							}
-						})}
-					</div>
+					{/*<div className="pt-6">*/}
+					{/*	{props.postCommentEntityList.map((v, i, a) => {*/}
+					{/*		if (i == 0) {*/}
+					{/*			return (*/}
+					{/*				<div key={v.postCommentId}>*/}
+					{/*					<MainCardComment {...v}></MainCardComment>*/}
+					{/*				</div>*/}
+					{/*			)*/}
+					{/*		}*/}
+					{/*	})}*/}
+					{/*</div>*/}
 					<div className="w-full cursor-pointer pt-4" onClick={showMoreOnClick}>
 						<a className="py-3 px-4 w-full block bg-slate-100 text-center rounded-lg font-medium hover:bg-slate-200 transition ease-in-out delay-75">Show more</a>
 					</div>

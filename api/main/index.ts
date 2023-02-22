@@ -2,7 +2,7 @@ import axios from '@api/index'
 import { PostInsRegisterSchemaType } from '@schema/postIns'
 
 export const selMainList = async ({ pageNo, cateSlct, pagePerCnt }: SelMainListType) => {
-	return await axios.get(`/api/post/selPostList?pageNo=${pageNo}&cateSlct=${cateSlct}&pagePerCnt=${pagePerCnt}`)
+	return await axios.get<PostType[]>(`/api/post/selPostList?pageNo=${pageNo}&cateSlct=${cateSlct}&pagePerCnt=${pagePerCnt}`)
 }
 
 export const selPostPicture = async ({ postId }: { postId: number }) => {
@@ -15,6 +15,14 @@ export const insPost = async (data: InsPostType) => {
 
 export const delPost = async (data: DelPostType) => {
 	return await axios.post('/api/post/ctf/delPost', data)
+}
+
+export const selPostLikeCnt = async (postId:number) => {
+	return await axios.get<number>(`/api/post/selPostLikeCnt?postId=${postId}`)
+}
+
+export const selIsInsPostLike = async (postId:number) => {
+	return await axios.get<string>(`/api/post/selIsInsPostLike?postId=${postId}`)
 }
 
 export const insPostLike = async (data: {postId:number}) => {
@@ -30,8 +38,8 @@ export type PostType = {
 	categoryPostEntity: CategoryPostType
 	userEntity: UserType
 	postPictureEntityList: PostPictureType[]
-	postCommentEntityList: PostCommentType[]
-	postLikeEntityList: PostLikeType[]
+	postCommentEntityListCnt: number
+	postLikeEntityListCnt: number
 }
 
 export type CategoryPostType = {
