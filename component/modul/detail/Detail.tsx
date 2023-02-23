@@ -7,7 +7,7 @@ import moment from 'moment'
 import DetailInput from '@component/modul/detail/DetailInput'
 import BasicComment from '@component/modul/common/BasicComment'
 import { motion } from 'framer-motion'
-import DetailComment from '@component/modul/detail/DetailComment'
+import DetailComment from "@component/modul/detail/DetailComment";
 
 const Detail = () => {
 	const router = useRouter()
@@ -32,7 +32,7 @@ const Detail = () => {
 							<div className={'ml-4'}>
 								<span className="font-extrabold text-xl">{data.userEntity.userNick}</span>
 								<br />
-								<span className={'text-sm'}>{moment(data.postDate, 'YYYY-MM-DD HH:mm:ss').format(`YYYY/MM/DD|HH:mm:ss`).toString()}</span>
+								<span className={'text-sm'}>{moment(data.createDate, 'YYYY-MM-DD HH:mm:ss').format(`YYYY/MM/DD|HH:mm:ss`).toString()}</span>
 							</div>
 						</div>
 
@@ -40,13 +40,9 @@ const Detail = () => {
 
 						<div className="mt-4" dangerouslySetInnerHTML={{ __html: data.postContent }}></div>
 						<DetailInput postId={data.postId}></DetailInput>
-						{/*{data.postCommentEntityList.map((v) => {*/}
-						{/*	return (*/}
-						{/*		<div key={v.postCommentId}>*/}
-						{/*			<DetailComment {...v}></DetailComment>*/}
-						{/*		</div>*/}
-						{/*	)*/}
-						{/*})}*/}
+						<div className="pt-6">
+							<DetailComment postId={data.postId}></DetailComment>
+						</div>
 					</div>
 				</motion.div>
 			)}

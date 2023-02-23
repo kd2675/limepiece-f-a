@@ -10,6 +10,7 @@ import { DetailRegisterSchema, DetailRegisterSchemaType } from '@schema/detail'
 import BasicCommentInput from '@component/modul/common/BasicCommentInput'
 import { useQueryClient } from '@tanstack/react-query'
 import { insPostComment } from '@api/detail'
+import {useInsComment} from "@query/detail/mutate";
 
 type PropsType = {
 	postId: number
@@ -20,6 +21,8 @@ const DetailInput = (props: PropsType) => {
 	const dispatch = useDispatch()
 	const queryClient = useQueryClient()
 
+	const insComment = useInsComment();
+
 	const methods = useForm<DetailRegisterSchemaType>({
 		resolver: yupResolver(DetailRegisterSchema),
 		mode: 'onSubmit',
@@ -29,9 +32,7 @@ const DetailInput = (props: PropsType) => {
 	const postIdRegister = methods.register('postId')
 	const postCommentContentRegister = methods.register('postCommentContent')
 	const submitHandler: SubmitHandler<DetailRegisterSchemaType> = async (data) => {
-		await insPostComment(data)
-		await queryClient.invalidateQueries({ queryKey: ['postDetail'] })
-		console.log('res : ', data)
+		insComment.mutate(data);
 	}
 	const submitErrorHandler: SubmitErrorHandler<DetailRegisterSchemaType> = (data) => {
 		let value = Object.values(data)[0]
@@ -45,8 +46,7 @@ const DetailInput = (props: PropsType) => {
 			<BasicCommentInput
 				postId={props.postId}
 				methods={methods}
-				register1={postIdRegister}
-				register2={postCommentContentRegister}
+				register={postCommentContentRegister}
 				submitHandler={submitHandler}
 				submitErrorHandler={submitErrorHandler}
 			></BasicCommentInput>

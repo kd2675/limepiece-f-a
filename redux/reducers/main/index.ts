@@ -4,13 +4,11 @@ import { DelPostType, InsPostType } from '@api/main'
 export type MainReducerType = {
 	select: number
 	isLeftSidebar: 'y' | 'n'
-	insPostLikeState: 'y' | 'd' | 'n'
 }
 
 const initState: MainReducerType = {
 	select: 1,
 	isLeftSidebar: 'n',
-	insPostLikeState: 'd',
 }
 
 const mainReducer = createSlice({
@@ -33,12 +31,10 @@ const mainReducer = createSlice({
 				}
 			}
 		},
-		insPost: (state, action: PayloadAction<InsPostType>) => {},
-		delPost: (state, action: PayloadAction<DelPostType>) => {},
-		insPostLike: (state, action: PayloadAction<number>) => {},
-		setInsPostLikeState: (state, action: PayloadAction<'y' | 'd' | 'n'>) => {
-			state.insPostLikeState = action.payload
-		},
+		// insPost: (state, action: PayloadAction<InsPostType>) => {},
+		// delPost: (state, action: PayloadAction<DelPostType>) => {},
+		// insPostLike: (state, action: PayloadAction<number>) => {},
+
 	},
 })
 

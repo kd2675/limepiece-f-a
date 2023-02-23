@@ -1,11 +1,12 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import {selIsInsPostLike, selMainList, selPostLikeCnt, selPostPicture} from '@api/main'
+import {selIsInsPostLike, selMainList, selPostCommentCnt, selPostLikeCnt, selPostPicture} from '@api/main'
+
 
 export const useMainInfiniteQuery = (cateSlct: number) => {
 	return useInfiniteQuery(
 		['mainList', cateSlct],
 		async ({ pageParam = 0 }) => {
-			const res = await selMainList({ pageNo: pageParam, cateSlct: cateSlct, pagePerCnt: 10 })
+			const res = await selMainList({ cateSlct: cateSlct, pageNo: pageParam, pagePerCnt: 10 })
 			console.log('postSelect : ', res)
 			return {
 				data: [...res.data],
@@ -37,7 +38,7 @@ export const useMainCardQuery = (postId: number) => {
 	)
 }
 
-export const useSelMainLikeCnt = (postId: number) => {
+export const useMainLikeCnt = (postId: number) => {
 	return useQuery(
 		['selMainLikeCnt', postId],
 		async () => {
@@ -50,7 +51,20 @@ export const useSelMainLikeCnt = (postId: number) => {
 	)
 }
 
-export const useSelIsInsPostLike = (postId: number, userId: number|undefined) => {
+export const usePostCommentCnt = (postId: number) => {
+	return useQuery(
+		['selPostCommentCnt', postId],
+		async () => {
+			const res = await selPostCommentCnt(postId)
+			return res.data
+		},
+		{
+			refetchOnWindowFocus: false,
+		}
+	)
+}
+
+export const useIsInsPostLike = (postId: number, userId: number | undefined) => {
 	return useQuery(
 		['selIsInsPostLike', postId],
 		async () => {
@@ -60,6 +74,7 @@ export const useSelIsInsPostLike = (postId: number, userId: number|undefined) =>
 		{
 			enabled: !(userId === undefined || userId === null),
 			refetchOnWindowFocus: false,
+			refetchOnMount: true,
 		}
 	)
 }

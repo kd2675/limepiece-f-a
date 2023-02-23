@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {SubmitErrorHandler, SubmitHandler, UseFormRegisterReturn} from "react-hook-form";
 import {PostInsRegisterSchemaType} from "@schema/postIns";
 import {PostCommentType} from "@api/main";
@@ -8,18 +8,19 @@ import {UseFormReturn} from "react-hook-form/dist/types";
 type PropsType = {
     postId: number
     methods: UseFormReturn<DetailRegisterSchemaType>
-    register1: UseFormRegisterReturn<keyof DetailRegisterSchemaType>
-    register2: UseFormRegisterReturn<keyof DetailRegisterSchemaType>
+    register: UseFormRegisterReturn<keyof DetailRegisterSchemaType>
     submitHandler: SubmitHandler<DetailRegisterSchemaType>
     submitErrorHandler: SubmitErrorHandler<DetailRegisterSchemaType>
 }
 
 const BasicCommentInput = (props:PropsType) => {
+    useEffect(()=>{
+        props.methods.setValue('postId', props.postId);
+    }, [])
     return (
         <>
             <div className="relative pt-6 mb-6">
-                <input hidden={true} value={props.postId} readOnly={true} {...props.register1}></input>
-                <input className="pt-2 pb-2 pl-3 w-full h-11 bg-slate-100 rounded-lg placeholder:text-slate-600 font-medium pr-20" type="text" placeholder="Write a comment" {...props.register2} />
+                <input className="pt-2 pb-2 pl-3 w-full h-11 bg-slate-100 rounded-lg placeholder:text-slate-600 font-medium pr-20" type="text" placeholder="Write a comment" {...props.register} />
                 <button
                     className="flex absolute right-3 top-2/4 items-center"
                     onClick={() => {

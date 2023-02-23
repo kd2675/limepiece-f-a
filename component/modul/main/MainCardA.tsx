@@ -11,7 +11,7 @@ import moment from 'moment/moment'
 import BasicComment from '@component/modul/common/BasicComment'
 import BasicProfileLogo from '@component/modul/common/BasicProfileLogo'
 import MainCardLikeCnt from '@component/modul/main/MainCardLikeCnt'
-import MainCardComment from '@component/modul/main/MainCardComment'
+import DetailComment from '@component/modul/detail/DetailComment'
 import { cardVariants, progressbarVariants } from '../../../motion/BasicVariants'
 import BasicLRBar from '@component/modul/common/BasicLRBar'
 import BasicProgressbar from '@component/modul/common/BasicProgressbar'
@@ -67,7 +67,7 @@ const MainCardA = (props: PropsType) => {
 								<button className="rounded-2xl border bg-neutral-100 px-3 py-1 ml-12 text-xs font-semibold">@{props.categoryPostEntity.categoryPostContent}</button>
 							</div>
 						</div>
-						<div className="mt-2 right-0 text-xs text-neutral-500">{moment(props.postDate, 'YYYY-MM-DD HH:mm:ss').format('YYYY MM DD HH:mm:ss')}</div>
+						<div className="mt-2 right-0 text-xs text-neutral-500">{moment(props.createDate, 'YYYY-MM-DD HH:mm:ss').format('YYYY MM DD HH:mm:ss')}</div>
 					</div>
 
 					{inView || isView ? <MainCardSwiper data={props.postPictureEntityList}></MainCardSwiper> : <BasicImageLoading></BasicImageLoading>}
@@ -80,23 +80,12 @@ const MainCardA = (props: PropsType) => {
 					<div>
 						<div className="flex items-center justify-between text-slate-500">
 							<div className="flex space-x-4 md:space-x-8">
-								{/*<MainCardCommentCnt postId={props.postId}></MainCardCommentCnt>*/}
+								<MainCardCommentCnt postId={props.postId}></MainCardCommentCnt>
 								<MainCardLikeCnt postId={props.postId}></MainCardLikeCnt>
 							</div>
 						</div>
 					</div>
 					<hr></hr>
-					{/*<div className="pt-6">*/}
-					{/*	{props.postCommentEntityList.map((v, i, a) => {*/}
-					{/*		if (i == 0) {*/}
-					{/*			return (*/}
-					{/*				<div key={v.postCommentId}>*/}
-					{/*					<MainCardComment {...v}></MainCardComment>*/}
-					{/*				</div>*/}
-					{/*			)*/}
-					{/*		}*/}
-					{/*	})}*/}
-					{/*</div>*/}
 					<div className="w-full cursor-pointer pt-4" onClick={showMoreOnClick}>
 						<a className="py-3 px-4 w-full block bg-slate-100 text-center rounded-lg font-medium hover:bg-slate-200 transition ease-in-out delay-75">Show more</a>
 					</div>

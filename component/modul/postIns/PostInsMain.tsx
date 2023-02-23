@@ -11,10 +11,12 @@ import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import PostInsShortInput from '@component/modul/postIns/PostInsShortInput'
 import {mainActions} from "@redux/reducers/main";
+import {useInsPost} from "@query/main/mutate";
 
 const PostInsMain = () => {
 	let dispatch = useDispatch()
 	let router = useRouter()
+	const insPost = useInsPost();
 
 	const methods = useForm<PostInsRegisterSchemaType>({
 		resolver: yupResolver(PostInsRegisterSchema),
@@ -44,7 +46,7 @@ const PostInsMain = () => {
 		}
 		console.log('insData : ', data)
 
-		dispatch(mainActions.insPost(data));
+		insPost.mutate(data);
 		// let res = await insPost(data)
 	}
 	const submitErrorHandler: SubmitErrorHandler<PostInsRegisterSchemaType> = (data) => {

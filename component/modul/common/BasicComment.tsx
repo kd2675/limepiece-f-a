@@ -1,11 +1,11 @@
 import React from 'react'
-import { PostCommentType } from '@api/main'
 import moment from 'moment/moment'
+import {PostCommentType} from "@api/detail";
 
 type PropsType = PostCommentType
 
 const BasicComment = (props: PropsType) => {
-	const m = moment().diff(moment(props.postCommentDate, 'YYYY MM DD HH:mm:ss'), 'minutes')
+	const m = moment().diff(moment(props.createDate, 'YYYY MM DD HH:mm:ss'), 'minutes')
 
 	return (
 		<>
@@ -24,7 +24,7 @@ const BasicComment = (props: PropsType) => {
 						<a className="inline-block text-base font-bold mr-2" href="#">
 							{props.userEntity.userNick}
 						</a>
-						{/*{moment(props.postCommentDate, 'YYYY-MM-DD HH:mm:ss').format("ddd YYYY MM DD HH:MM:ss")}*/}
+						{/*{moment(props.createDate, 'YYYY-MM-DD HH:mm:ss').format("ddd YYYY MM DD HH:MM:ss")}*/}
 						{m < 60 ? m + ' minute' : 'long'} ago
 						{/*<span className="text-slate-500">25 minutes ago</span>*/}
 					</div>

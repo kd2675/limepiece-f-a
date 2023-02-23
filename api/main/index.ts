@@ -1,8 +1,8 @@
 import axios from '@api/index'
 import { PostInsRegisterSchemaType } from '@schema/postIns'
 
-export const selMainList = async ({ pageNo, cateSlct, pagePerCnt }: SelMainListType) => {
-	return await axios.get<PostType[]>(`/api/post/selPostList?pageNo=${pageNo}&cateSlct=${cateSlct}&pagePerCnt=${pagePerCnt}`)
+export const selMainList = async ({ cateSlct, pageNo, pagePerCnt }: SelMainListType) => {
+	return await axios.get<PostType[]>(`/api/post/selPostList/${cateSlct}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`);
 }
 
 export const selPostPicture = async ({ postId }: { postId: number }) => {
@@ -21,8 +21,12 @@ export const selPostLikeCnt = async (postId:number) => {
 	return await axios.get<number>(`/api/post/selPostLikeCnt?postId=${postId}`)
 }
 
+export const selPostCommentCnt = async (postId:number) => {
+	return await axios.get<number>(`/api/post/selPostCommentCnt?postId=${postId}`)
+}
+
 export const selIsInsPostLike = async (postId:number) => {
-	return await axios.get<string>(`/api/post/selIsInsPostLike?postId=${postId}`)
+	return await axios.get<string>(`/api/post/ctf/selIsInsPostLike?postId=${postId}`)
 }
 
 export const insPostLike = async (data: {postId:number}) => {
@@ -34,7 +38,8 @@ export type PostType = {
 	postTitle: string
 	postContent: string
 	postShort: string
-	postDate: string
+	createDate: string
+	updateDate: string
 	categoryPostEntity: CategoryPostType
 	userEntity: UserType
 	postPictureEntityList: PostPictureType[]
@@ -63,27 +68,15 @@ export type PostPictureType = {
 	postPictureContent: string
 }
 
-export type PostCommentType = {
-	postCommentId: number
-	postCommentContent: string
-	postCommentDate: string
-	userEntity: UserType
-	postCommentLikeEntityList: PostCommentLikeType[]
-}
-
-export type PostCommentLikeType = {
-	postCommentLikeId: number
-	userEntity: UserType
-}
-
-export type PostLikeType = {
-	postLikeId: number
-	userEntity: UserType
-}
-
 export type SelMainListType = {
-	pageNo: number
 	cateSlct: number
+	pageNo: number
+	pagePerCnt: number
+}
+
+export type SelCommentListType = {
+	postId: number
+	pageNo: number
 	pagePerCnt: number
 }
 

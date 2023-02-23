@@ -15,9 +15,9 @@ const BasicProgressbar = (props: PropsType) => {
 					<motion.span variants={infinityHideShowVariants} className={'text-sm text-lime-500 font-fantasy'}>LimeScore : </motion.span>
 					{list.map((v, i) => {
 						return props.rating > i ? (
-							<motion.span variants={infinityHideShowVariants} custom={i} className={'w-4 h-4 border border-lime-200 rounded-xl bg-lime-400'}></motion.span>
+							<motion.span key={i} variants={infinityHideShowVariants} custom={i} className={'w-4 h-4 border border-lime-200 rounded-xl bg-lime-400'}></motion.span>
 						) : (
-							<span className="w-4 h-4 border border-lime-200 rounded-xl bg-white"></span>
+							<span key={i} className="w-4 h-4 border border-lime-200 rounded-xl bg-white"></span>
 						)
 					})}
 				</div>

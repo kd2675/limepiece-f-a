@@ -1,18 +1,48 @@
 import React, { useEffect, useState } from 'react'
-import { useRouter } from 'next/router'
-import { useQueryClient } from '@tanstack/react-query'
-import { RootState } from '@redux/store/store'
-import { useDispatch, useSelector } from 'react-redux'
-import { mainActions } from '@redux/reducers/main'
-import { PostCommentType } from '@api/main'
 import BasicComment from '@component/modul/common/BasicComment'
+import { PostCommentType } from '@api/detail'
+import { useMainInfiniteQuery } from '@query/main'
+import { usePostCommentInfinityQuery } from '@query/detail'
+import { useInView } from 'react-intersection-observer'
+import MainCardA from '@component/modul/main/MainCardA'
 
-type PropsType = PostCommentType
+type PropsType = {
+	postId: number
+}
 
 const DetailComment = (props: PropsType) => {
+	const [ref, inView] = useInView()
+
+	const { data, fetchNextPage, hasNextPage } = usePostCommentInfinityQuery(props.postId)
+
+	useEffect(() => {
+		if (inView && hasNextPage) {
+			fetchNextPage()
+				.then(() => {})
+				.catch(() => {
+					console.log('error')
+				})
+		}
+	}, [inView])
+
 	return (
 		<>
-			<BasicComment {...props}></BasicComment>
+			{data && (
+				<>
+					{data?.pages.map((v, index, array) => (
+						<div key={index}>
+							{v.data.map((s, index, array) => (
+								<div key={index}>
+									<BasicComment {...s}></BasicComment>
+								</div>
+							))}
+						</div>
+					))}
+					<div className={'mb-20'}></div>
+					{/*인피니티 스크롤 옵저버*/}
+					<div ref={ref} style={{ position: 'absolute', bottom: '100px' }}></div>
+				</>
+			)}
 		</>
 	)
 }

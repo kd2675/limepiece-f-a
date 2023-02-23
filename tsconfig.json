@@ -24,6 +24,10 @@
       "@utils/*": [ "utils/*" ],
       "@hooks/*": [ "hooks/*" ],
       "@api/*": [ "api/*" ],
+      "@query/*": ["query/*"],
+      "@motion/*": ["motion/*"],
+      "@link/*": ["link/*"],
+
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],

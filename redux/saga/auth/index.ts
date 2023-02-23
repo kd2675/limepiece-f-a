@@ -40,6 +40,7 @@ function* loginSaga(action: PayloadAction<LoginParamType>) {
 		// yield put(authActions.setIsToken('y'))
 
 		yield router.replace('/')
+		yield router.reload()
 	} catch (err) {
 		// yield put(authActions.loginFail())
 		yield put(alertActions.addAlert({ msg: '로그인에 실패하였습니다.', type: 'danger' }))
@@ -79,6 +80,7 @@ function* logoutSaga() {
 
 		yield call(logoutV1)
 		yield router.replace('/')
+		yield router.reload()
 		yield put(authActions.setIsToken('n'))
 		console.log('logoutSaga')
 	} catch (err) {

@@ -12,7 +12,7 @@ import signUp, {SignUpReducerType} from "@redux/reducers/signUp";
 import main, {MainReducerType} from "@redux/reducers/main";
 import auth, {AuthReducerType} from "@redux/reducers/auth";
 import createSagaMiddleware from "@redux-saga/core";
-import Router, { useRouter } from 'next/router'
+import Router from 'next/router'
 import rootSagas from "@redux/saga";
 import detail, {DetailReducerType} from "@redux/reducers/detail";
 
