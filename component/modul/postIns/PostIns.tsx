@@ -13,7 +13,7 @@ import PostInsShortInput from '@component/modul/postIns/PostInsShortInput'
 import {mainActions} from "@redux/reducers/main";
 import {useInsPost} from "@query/main/mutate";
 
-const PostInsMain = () => {
+const PostIns = () => {
 	let dispatch = useDispatch()
 	let router = useRouter()
 	const insPost = useInsPost();
@@ -101,4 +101,4 @@ const PostInsMain = () => {
 	)
 }
 
-export default PostInsMain
+export default PostIns

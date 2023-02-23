@@ -1,7 +1,5 @@
 import React, {useEffect} from 'react';
 import {SubmitErrorHandler, SubmitHandler, UseFormRegisterReturn} from "react-hook-form";
-import {PostInsRegisterSchemaType} from "@schema/postIns";
-import {PostCommentType} from "@api/main";
 import {DetailRegisterSchemaType} from "@schema/detail";
 import {UseFormReturn} from "react-hook-form/dist/types";
 

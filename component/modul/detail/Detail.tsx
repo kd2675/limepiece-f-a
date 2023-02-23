@@ -1,12 +1,10 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
 import DetailToolbar from '@component/modul/detail/DetailToolbar'
 import { usePostDetailQuery } from '../../../query/detail'
 import moment from 'moment'
 import DetailInput from '@component/modul/detail/DetailInput'
-import BasicComment from '@component/modul/common/BasicComment'
-import { motion } from 'framer-motion'
 import DetailComment from "@component/modul/detail/DetailComment";
 
 const Detail = () => {
@@ -18,7 +16,7 @@ const Detail = () => {
 	return (
 		<>
 			{data && (
-				<motion.div className="bg-gray-50 dark:bg-gray-500 h-full w-full relative xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
+				<div className="bg-gray-50 dark:bg-gray-500 h-full w-full relative xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
 					<DetailToolbar postId={data.postId} userId={data.userEntity.userId}></DetailToolbar>
 					<div className="mx-auto bg-white p-5 mt-16 rounded-lg">
 						<div className={'flex'}>
@@ -44,7 +42,7 @@ const Detail = () => {
 							<DetailComment postId={data.postId}></DetailComment>
 						</div>
 					</div>
-				</motion.div>
+				</div>
 			)}
 		</>
 	)

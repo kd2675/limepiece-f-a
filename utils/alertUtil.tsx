@@ -39,7 +39,7 @@ const AlertUtil = () => {
 		<>
 			<AnimatePresence>
 				<motion.div
-					className="fixed z-50 max-w-lg px-2"
+					className={"fixed z-50 max-w-md px-2"}
 					style={{ margin: '0 auto', left: '0', right: '0', top: '40%' }}
 					key={alert[0]?.uuid}
 					initial={basicAnim.initial}

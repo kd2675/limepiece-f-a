@@ -21,12 +21,8 @@ import { QueryClient } from '@tanstack/query-core'
 import process from 'process'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { useRouter } from 'next/router'
-import { setAuthorizationToken } from '@api/index'
 import { authActions } from '@redux/reducers/auth'
-import useDidMountEffect from '../hook/useDidMountEffect'
 import { alertActions } from '@redux/reducers/alert'
-import { motion, AnimatePresence } from 'framer-motion'
-import {basicAnim} from "../motion/BasicAnim";
 
 function App({ Component, pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
@@ -91,15 +87,11 @@ function App({ Component, pageProps }: AppProps) {
 		<>
 			<QueryClientProvider client={queryClient}>
 				<Provider store={store}>
-						<AlertUtil />
-					<AnimatePresence mode={'wait'}>
-						<SSRProvider>
-							<motion.div key={router.pathname} initial={basicAnim.initial} animate={basicAnim.animate} exit={basicAnim.exit}>
-								<Component {...props.pageProps} />
-							</motion.div>
-							{process.env.NODE_ENV === 'development' && <ReactQueryDevtools />}
-						</SSRProvider>
-					</AnimatePresence>
+					<AlertUtil />
+					<SSRProvider>
+						<Component {...props.pageProps} key={router.pathname} />
+						{process.env.NODE_ENV === 'development' && <ReactQueryDevtools />}
+					</SSRProvider>
 				</Provider>
 			</QueryClientProvider>
 		</>
