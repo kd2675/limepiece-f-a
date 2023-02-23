@@ -22,7 +22,7 @@ const MainPostInsCard = () => {
 			>
 				<div className="bg-gradient-to-r from-lime-50 via-lime-50 to-lime-100 dark:bg-black shadow-xl shadow rounded-md w-full flex flex-col sm:flex-row gap-3 sm:items-center justify-between px-5 py-4 ">
 					<div>
-						<span className="text-black text-lg font-bold font-sans">라임처럼 상큼한 당신의 일상 한 조각을 공유해보세요!</span>
+						<span className="text-black text-lg font-bold font-sans">당신의 일상 한 조각을 공유해보세요!</span>
 					</div>
 					<div>
 						<button className="group relative h-12 w-48 overflow-hidden rounded-lg bg-lime-200 text-lg shadow" onClick={postInsBtnOnCline}>
