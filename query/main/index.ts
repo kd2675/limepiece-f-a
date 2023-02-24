@@ -20,7 +20,9 @@ export const useMainInfiniteQuery = (cateSlct: number) => {
 			},
 			enabled: !(cateSlct === undefined || cateSlct === null),
 			refetchOnWindowFocus: false,
-			refetchOnMount: true,
+			refetchOnMount: false,
+			refetchOnReconnect: false,
+			refetchInterval: false,
 		}
 	)
 }
@@ -47,6 +49,9 @@ export const useMainLikeCnt = (postId: number) => {
 		},
 		{
 			refetchOnWindowFocus: false,
+			refetchOnMount: false,
+			refetchOnReconnect: false,
+			refetchInterval: 50000,
 		}
 	)
 }
@@ -60,6 +65,9 @@ export const usePostCommentCnt = (postId: number) => {
 		},
 		{
 			refetchOnWindowFocus: false,
+			refetchOnMount: false,
+			refetchOnReconnect: false,
+			refetchInterval: 50000,
 		}
 	)
 }

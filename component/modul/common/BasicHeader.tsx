@@ -12,8 +12,8 @@ const BasicHeader = () => {
 	const goMainPage = goMain()
 
 	const leftSidebarToggleOnClick = () => {
-		dispatch(mainActions.isLeftSidebar('y'));
-		router.push({ query: { leftSidebar: '1' } })
+		dispatch(mainActions.isLeftSidebar('y'))
+		router.push({ pathname: router.pathname, query: { ...router.query, leftSidebar: '1' } })
 	}
 
 	const headerLogoOnClick = () => {

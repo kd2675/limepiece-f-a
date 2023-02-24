@@ -9,6 +9,7 @@ import BasicRightSidebar from '@component/modul/common/BasicRightSidebar'
 import BasicFooter from '@component/modul/common/BasicFooter'
 import { motion } from 'framer-motion'
 import { basicAnim } from '@motion/BasicAnim'
+import BasicLayout from '@component/modul/common/BasicLayout'
 
 const Index = () => {
 	let dispatch = useDispatch()
@@ -16,16 +17,18 @@ const Index = () => {
 
 	return (
 		<>
-			<motion.div className={'overflow-hidden'}>
-				<BasicHeader></BasicHeader>
-				<BasicLeftSidebar></BasicLeftSidebar>
-				<BasicRightSidebar></BasicRightSidebar>
-				<motion.div className="flex text-black dark:text-white" initial={basicAnim.initial} animate={basicAnim.animate}>
-					<PostIns></PostIns>
-				</motion.div>
-				<BasicFooterLogo></BasicFooterLogo>
-				<BasicFooter></BasicFooter>
-			</motion.div>
+			{/*<div className={'overflow-hidden'}>*/}
+			{/*	<BasicHeader></BasicHeader>*/}
+			{/*	<BasicLeftSidebar></BasicLeftSidebar>*/}
+			{/*	<BasicRightSidebar></BasicRightSidebar>*/}
+			{/*	<motion.div className="flex text-black dark:text-white" initial={basicAnim.initial} animate={basicAnim.animate}>*/}
+			<BasicLayout>
+				<PostIns></PostIns>
+			</BasicLayout>
+			{/*	</motion.div>*/}
+			{/*	<BasicFooterLogo></BasicFooterLogo>*/}
+			{/*	<BasicFooter></BasicFooter>*/}
+			{/*</div>*/}
 		</>
 	)
 }
