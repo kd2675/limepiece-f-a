@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { delPost, DelPostType, insPost, insPostLike, InsPostType, updPost, UpdPostType } from '@api/main'
 import { alertActions } from '@redux/reducers/alert'
+import { AxiosError } from 'axios'
 
 export const useInsPost = () => {
 	let router = useRouter()
@@ -101,7 +102,11 @@ export const useInsPostLike = () => {
 						break
 				}
 			},
-			onError: (error) => {
+			onError: (e: any) => {
+				if (e.response?.status == 401) {
+					dispatch(alertActions.addAlert({ msg: '로그인이 필요합니다', type: 'danger' }))
+					return
+				}
 				dispatch(alertActions.addAlert({ msg: '서버 응답 실패' }))
 			},
 		}

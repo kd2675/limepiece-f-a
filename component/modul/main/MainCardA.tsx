@@ -48,7 +48,7 @@ const MainCardA = (props: PropsType) => {
 				whileInView="visible"
 				viewport={{ root: ref1, once: true, amount: 0.1 }}
 			>
-				<BasicProgressbar rating={6}></BasicProgressbar>
+				<BasicProgressbar rating={7}></BasicProgressbar>
 
 				<div className="rounded-b-xl border p-5 shadow-md w-full bg-white">
 					<div className="w-full items-center justify-between border-b pb-3">

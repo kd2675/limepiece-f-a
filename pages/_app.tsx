@@ -23,6 +23,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { useRouter } from 'next/router'
 import { authActions } from '@redux/reducers/auth'
 import { alertActions } from '@redux/reducers/alert'
+import useDidMountEffect from "../hook/useDidMountEffect";
 
 function App({ Component, pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
@@ -38,8 +39,8 @@ function App({ Component, pageProps }: AppProps) {
 		}
 	}, [router])
 
-	useEffect(() => {
-		if (router.pathname.startsWith('/ctf')) {
+	useDidMountEffect(() => {
+		if (router.pathname.startsWith('/ctf')||router.pathname.includes('/ctf')) {
 			console.log(isToken)
 			if (!isToken || isToken == 'n') {
 				router.replace('/login')

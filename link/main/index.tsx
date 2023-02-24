@@ -1,5 +1,7 @@
 import { useRouter } from 'next/router'
 import { useDispatch, useSelector } from 'react-redux'
+import {RootState} from "@redux/store/store";
+import {alertActions} from "@redux/reducers/alert";
 
 export type LinkType = 'push' | 'replace'
 
@@ -15,10 +17,16 @@ export const goMain = () => {
 
 export const goPostIns = () => {
 	const router = useRouter()
+	const isToken = useSelector((state:RootState)=>state.auth.isToken);
+	const dispatch = useDispatch();
 	const goPage = ({ type }: { type: LinkType }) => {
-		router[type]({
-			pathname: '/ctf/postins',
-		})
+		if (isToken) {
+			router[type]({
+				pathname: '/ctf/postins',
+			});
+		} else {
+			dispatch(alertActions.addAlert({msg:'로그인이 필요합니다', type:'danger'}))
+		}
 	}
 	return goPage
 }

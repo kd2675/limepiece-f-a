@@ -52,7 +52,8 @@ axios.interceptors.response.use(
 				const originalRequest = error.config;
 				const { data }: { data: TokenType } = await tokenRefreshV1()
 				if (data.accessToken == null) {
-					location.href = '/login'
+					// location.href = '/login'
+					return Promise.reject(error)
 				}
 				await setAuthorizationToken(data.accessToken);
 				originalRequest.headers['Authorization'] = `Bearer ${data.accessToken}`;
