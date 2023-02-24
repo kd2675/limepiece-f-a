@@ -21,7 +21,7 @@ const MainCardLikeCnt = (props: PropsType) => {
 	const selMainLikeCnt = useMainLikeCnt(props.postId)
 	const selIsInsPostLike = useIsInsPostLike(props.postId, userId)
 
-	const insPostLike = useInsPostLike(props.postId);
+	const insPostLike = useInsPostLike();
 
 	const likeOnClick = async () => {
 		await insPostLike.mutate(props.postId);

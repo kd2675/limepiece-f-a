@@ -20,7 +20,7 @@ const DetailToolbarDel = (props: PropsType) => {
 	const delPost = useDelPost();
 
 	const delBtnOnClick = async () => {
-		delPost.mutate({postId: props.postId})
+		await delPost.mutate({postId: props.postId})
 	}
 
 	return (

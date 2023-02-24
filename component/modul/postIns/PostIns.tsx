@@ -46,7 +46,7 @@ const PostIns = () => {
 		}
 		console.log('insData : ', data)
 
-		insPost.mutate(data);
+		await insPost.mutate(data);
 		// let res = await insPost(data)
 	}
 	const submitErrorHandler: SubmitErrorHandler<PostInsRegisterSchemaType> = (data) => {

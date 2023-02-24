@@ -11,12 +11,20 @@ const ToastUiReactEditor = () => {
 	let dispatch = useDispatch();
 	const editorRef = useRef<Editor>(null)
 	const [editorRefContent, setEditorRefContent] = useState<string>()
-	const { control, setValue, formState, getValues } = useFormContext()
+	const { control, setValue, formState, getValues, watch } = useFormContext()
 
 	const toolbarItems = [
 		['heading', 'bold', 'italic', 'strike'],
 		['image'], // <-- 이미지 추가 툴바
 	]
+
+	useEffect(()=>{
+		if (editorRef.current) {
+			let instance = editorRef.current.getInstance()
+			let html = instance.setHTML(getValues('postContent'), true);
+			setEditorRefContent(getValues('postContent'));
+		}
+	}, [watch('postId')])
 
     const onChange = () => {
         if (editorRef.current) {

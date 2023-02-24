@@ -22,6 +22,15 @@ export const goPostIns = () => {
 	}
 	return goPage
 }
+export const goPostUpd = () => {
+	const router = useRouter()
+	const goPage = ({ type, id }: { type: LinkType, id:number }) => {
+		router[type]({
+			pathname: '/ctf/postupd/'+id,
+		})
+	}
+	return goPage
+}
 
 export const goDetail = () => {
 	const router = useRouter()

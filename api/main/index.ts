@@ -1,6 +1,7 @@
 import axios from '@api/index'
 import { PostInsRegisterSchemaType } from '@schema/postIns'
 import {InsPostCommentParamType} from "@api/detail";
+import {PostUpdRegisterSchemaType} from "@schema/postUpd";
 
 export const selMainList = async ({ cateSlct, pageNo, pagePerCnt }: SelMainListType) => {
 	return await axios.get<PostType[]>(`/api/post/selPostList/${cateSlct}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`);
@@ -85,14 +86,7 @@ export type SelCommentListType = {
 
 export type InsPostType = PostInsRegisterSchemaType
 
-export type UpdPostType = {
-	postId: number
-	postTitle: string
-	postContent: string
-	postShort: string
-	categoryPostEntity: CategoryPostType
-	postPictureEntityList: PostPictureType[]
-}
+export type UpdPostType = PostUpdRegisterSchemaType
 
 export type DelPostType = {
 	postId: number
