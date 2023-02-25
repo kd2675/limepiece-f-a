@@ -68,9 +68,9 @@ const MainCardA = (props: PropsType) => {
 
 					{inView || isView ? <MainCardSwiper data={props.postPictureEntityList}></MainCardSwiper> : <BasicImageLoading></BasicImageLoading>}
 
-					<div className="mt-4 mb-6">
+					<div className="w-full mt-4 mb-6 break-words">
 						<div className="mb-3 text-xl font-bold">{props.postTitle}</div>
-						<div className="text-sm text-neutral-600">{props.postShort}</div>
+						<span className="text-sm">{props.postShort}</span>
 					</div>
 
 					<div>
