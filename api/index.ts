@@ -1,6 +1,6 @@
 import axiosLib from 'axios'
 import { authActions } from '@redux/reducers/auth'
-import {tokenRefreshV1, TokenType} from '@api/auth'
+import { logoutV1, tokenRefreshV1, TokenType } from "@api/auth";
 import {alertActions} from "@redux/reducers/alert";
 import {useDispatch} from "react-redux";
 
@@ -53,7 +53,7 @@ axios.interceptors.response.use(
 				const { data }: { data: TokenType } = await tokenRefreshV1()
 				if (data.accessToken == null) {
 					// location.href = '/login'
-					await tokenRefreshV1()
+					await logoutV1()
 					return Promise.reject(error)
 				}
 				await setAuthorizationToken(data.accessToken);
