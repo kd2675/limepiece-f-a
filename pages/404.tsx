@@ -4,7 +4,7 @@ import { useRouter } from 'next/router'
 const index = () => {
 	const router = useRouter()
 	const goBack = () => {
-		router.back()
+		router.replace("/");
 	}
 
 	return (

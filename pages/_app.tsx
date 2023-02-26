@@ -33,11 +33,14 @@ function App({ Component, pageProps }: AppProps) {
 	const isToken = store.getState().auth.isToken
 
 	useEffect(() => {
-		if (!isToken) {
-			store.dispatch(authActions.tokenRefresh())
-			console.log('app tokenRefresh')
+		if (router.pathname == "/404") {
+			return;
 		}
-	}, [router])
+		if (!isToken) {
+			store.dispatch(authActions.tokenRefresh());
+			console.log('app tokenRefresh');
+		}
+	}, [router.pathname])
 
 	useDidMountEffect(() => {
 		if (router.pathname.startsWith('/ctf')||router.pathname.includes('/ctf')) {

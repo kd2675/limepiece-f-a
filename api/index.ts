@@ -44,6 +44,9 @@ axios.interceptors.response.use(
 			location.replace('/')
 		}
 
+		if (error.response && error.response.status === 404) {
+			location.href = '/404'
+		}
 
 		if (error.response && error.response.status === 401) {
 			console.log('401error');
@@ -53,7 +56,6 @@ axios.interceptors.response.use(
 				const { data }: { data: TokenType } = await tokenRefreshV1()
 				if (data.accessToken == null) {
 					// location.href = '/login'
-					await logoutV1()
 					return Promise.reject(error)
 				}
 				await setAuthorizationToken(data.accessToken);

@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import {InsSignUpParamType, LoginParamType, TokenType} from '@api/auth'
+import { InsSignUpParamType, LoginParamType, TokenType } from '@api/auth'
 
 export type UserInfoType = {
 	userId: number
@@ -19,7 +19,7 @@ export type AuthReducerType = {
 
 const initState: AuthReducerType = {
 	isToken: null,
-	userInfo: null
+	userInfo: null,
 }
 
 const authReducer = createSlice({
@@ -45,11 +45,9 @@ const authReducer = createSlice({
 			console.log('loginFail')
 		},
 		logout: () => {
-			console.log('logout');
+			console.log('logout')
 		},
-		tokenRefresh: () => {
-
-		},
+		tokenRefresh: () => {},
 	},
 })
 
