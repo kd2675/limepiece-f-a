@@ -2,8 +2,9 @@ import React from 'react'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import { mainActions } from '@redux/reducers/main'
-import { goMain, goPostIns } from '../../../link/main'
+import { goMain, goPostIns } from '@link/main'
 import Image from 'next/image'
+import {useSelSiteVisitCntQuery} from "@query/site";
 
 const BasicHeader = () => {
 	const dispatch = useDispatch()
@@ -22,10 +23,10 @@ const BasicHeader = () => {
 
 	return (
 		<>
-			<nav className="fixed z-40 bg-gray-50 dark:bg-black text-black dark:text-white border-b border-gray-200 dark:border-gray-600 rounded-b-lg w-full lg:ml-96 pr-96 h-16">
+			<nav className="fixed z-40 top-0 bg-gray-50 dark:bg-black text-black dark:text-white border-b border-gray-200 dark:border-gray-600 rounded-b-lg w-full lg:ml-96 pr-96 h-16">
 				<div className="px-3 py-3 lg:py-4 lg:px-5 lg:pl-3">
-					<div className="justify-between">
-						<div className="flex items-center justify-start">
+					<div className="flex justify-between items-center">
+						<div className="flex justify-start items-center">
 							<button
 								id="toggleSidebarMobile"
 								aria-expanded="true"
@@ -40,13 +41,13 @@ const BasicHeader = () => {
 										clipRule="evenodd"
 									></path>
 								</svg>
-								<svg id="toggleSidebarMobileClose" className="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-									<path
-										fillRule="evenodd"
-										d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-										clipRule="evenodd"
-									></path>
-								</svg>
+								{/*<svg id="toggleSidebarMobileClose" className="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">*/}
+								{/*	<path*/}
+								{/*		fillRule="evenodd"*/}
+								{/*		d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"*/}
+								{/*		clipRule="evenodd"*/}
+								{/*	></path>*/}
+								{/*</svg>*/}
 							</button>
 							<div onClick={headerLogoOnClick} className="flex cursor-pointer items-center lg:ml-2.5">
 								<Image src={'/limepiece1.png'} alt={'메인이미지'} width={40} height={40}></Image>

@@ -1,7 +1,7 @@
 import React from 'react';
-import BasicHeader from "@component/modul/common/BasicHeader";
-import BasicLeftSidebar from "@component/modul/common/BasicLeftSidebar";
-import BasicRightSidebar from "@component/modul/common/BasicRightSidebar";
+import BasicHeader from "@component/modul/header/BasicHeader";
+import BasicLeftSidebar from "@component/modul/leftSidebar/BasicLeftSidebar";
+import BasicRightSidebar from "@component/modul/rightSidebar/BasicRightSidebar";
 import {basicAnim} from "@motion/BasicAnim";
 import {motion} from "framer-motion";
 

@@ -1,12 +1,11 @@
 import React from 'react'
-import { useInsPostLike } from '@query/main/mutate'
-import { usePostCommentCnt } from '@query/main'
+import { useSelPostCommentCntQuery } from '@query/main'
 
 type PropsType = {
 	postId: number
 }
 const MainCardCommentCnt = (props: PropsType) => {
-	const selPostCommentCnt = usePostCommentCnt(props.postId)
+	const selPostCommentCnt = useSelPostCommentCntQuery(props.postId)
 
 	return (
 		<>

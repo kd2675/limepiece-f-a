@@ -24,6 +24,8 @@ import { useRouter } from 'next/router'
 import { authActions } from '@redux/reducers/auth'
 import { alertActions } from '@redux/reducers/alert'
 import useDidMountEffect from "../hook/useDidMountEffect";
+import Head from "next/head";
+import {useInsSiteVisit} from "@query/site/mutate";
 
 function App({ Component, pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
@@ -93,6 +95,9 @@ function App({ Component, pageProps }: AppProps) {
 				<Provider store={store}>
 					<AlertUtil />
 					<SSRProvider>
+						<Head>
+							<title>LIMEPiece</title>
+						</Head>
 						<Component {...props.pageProps} key={router.pathname} />
 						{process.env.NODE_ENV === 'development' && <ReactQueryDevtools />}
 					</SSRProvider>

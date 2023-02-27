@@ -4,7 +4,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { alertActions } from '@redux/reducers/alert'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
-import { useUpdPost } from '@query/main/mutate'
+import { useUpdPostQuery } from '@query/main/mutate'
 import { PostUpdRegisterSchema, PostUpdRegisterSchemaType } from '@schema/postUpd'
 import { usePostDetailQuery } from '@query/detail'
 import PostUpdCateInput from '@component/modul/postUpd/PostUpdCateInput'
@@ -17,7 +17,7 @@ const PostUpd = () => {
 	let dispatch = useDispatch()
 	let router = useRouter()
 
-	const updPost = useUpdPost()
+	const updPost = useUpdPostQuery()
 
 	const methods = useForm<PostUpdRegisterSchemaType>({
 		resolver: yupResolver(PostUpdRegisterSchema),

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import BasicComment from '@component/modul/common/BasicComment'
 import { PostCommentType } from '@api/detail'
-import { useMainInfiniteQuery } from '@query/main'
+import { useSelMainInfiniteQuery } from '@query/main'
 import { usePostCommentInfinityQuery } from '@query/detail'
 import { useInView } from 'react-intersection-observer'
 import MainCardA from '@component/modul/main/MainCardA'

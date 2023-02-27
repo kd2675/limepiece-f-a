@@ -4,8 +4,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '@redux/store/store'
 import { useQueryClient } from '@tanstack/react-query'
 import { motion } from 'framer-motion'
-import {useIsInsPostLike, useMainLikeCnt} from "@query/main";
-import {useInsPostLike} from "@query/main/mutate";
+import {useSelIsInsPostLikeQuery, useSelMainLikeCntQuery} from "@query/main";
+import {useInsPostLikeQuery} from "@query/main/mutate";
 
 type PropsType = {
 	postId: number
@@ -18,10 +18,10 @@ const MainCardLikeCnt = (props: PropsType) => {
 
 	const userId = useSelector((state: RootState) => state.auth.userInfo?.userId)
 
-	const selMainLikeCnt = useMainLikeCnt(props.postId)
-	const selIsInsPostLike = useIsInsPostLike(props.postId, userId)
+	const selMainLikeCnt = useSelMainLikeCntQuery(props.postId)
+	const selIsInsPostLike = useSelIsInsPostLikeQuery(props.postId, userId)
 
-	const insPostLike = useInsPostLike();
+	const insPostLike = useInsPostLikeQuery();
 
 	const likeOnClick = async () => {
 		await insPostLike.mutate(props.postId);

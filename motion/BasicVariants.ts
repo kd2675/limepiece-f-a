@@ -48,3 +48,22 @@ export const infinityHideShowVariants: {} = {
 		},
 	}),
 }
+
+export const rightSidebarVariants = {
+	hidden: {
+		opacity: 0,
+		x: 100,
+		transition: {
+			type: 'spring',
+			duration: 0.2,
+		},
+	},
+	visible: {
+		opacity: 1,
+		x: 0,
+		transition: {
+			type: 'spring',
+			duration: 0.4,
+		},
+	},
+}

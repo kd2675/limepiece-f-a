@@ -4,8 +4,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { delPost, DelPostType, insPost, insPostLike, InsPostType } from '@api/main'
 import { alertActions } from '@redux/reducers/alert'
 import { insPostComment, InsPostCommentParamType } from '@api/detail'
+import {useInsPostQuery} from "@query/main/mutate";
 
-export const useInsComment = () => {
+export const useInsCommentQuery = () => {
 	let router = useRouter()
 	let dispatch = useDispatch()
 	const queryClient = useQueryClient()

@@ -11,7 +11,7 @@ import moment from 'moment/moment'
 import BasicProfileLogo from '@component/modul/common/BasicProfileLogo'
 import MainCardLikeCnt from '@component/modul/main/MainCardLikeCnt'
 import { cardVariants, progressbarVariants } from '../../../motion/BasicVariants'
-import BasicProgressbar from '@component/modul/common/BasicProgressbar'
+import BasicLimeScorebar from '@component/modul/common/BasicLimeScorebar'
 import MainCardCommentCnt from '@component/modul/main/MainCardCommentCnt'
 
 type PropsType = PostType
@@ -37,6 +37,7 @@ const MainCardA = (props: PropsType) => {
 	const showMoreOnClick = () => {
 		goDetailPage({ type: 'push', id: props.postId })
 	}
+
 	return (
 		<>
 			<motion.article
@@ -48,7 +49,18 @@ const MainCardA = (props: PropsType) => {
 				whileInView="visible"
 				viewport={{ root: ref1, once: true, amount: 0.1 }}
 			>
-				<BasicProgressbar rating={7}></BasicProgressbar>
+				<BasicLimeScorebar
+					list={[
+						'bg-lime-300 border-lime-300',
+						'bg-lime-300 border-lime-300',
+						'bg-lime-300 border-lime-300',
+						'bg-lime-400 border-lime-400',
+						'bg-lime-500 border-lime-500',
+						'bg-orange-500 border-orange-500',
+						'bg-red-500 border-red-500',
+					]}
+					rating={7}
+				></BasicLimeScorebar>
 
 				<div className="rounded-b-xl border p-5 shadow-md w-full bg-white">
 					<div className="w-full items-center justify-between border-b pb-3">
@@ -73,14 +85,14 @@ const MainCardA = (props: PropsType) => {
 						<span className="text-sm">{props.postShort}</span>
 					</div>
 
-					<div>
+					{inView || isView ? (
 						<div className="flex items-center justify-between text-slate-500">
 							<div className="flex space-x-4 md:space-x-8">
 								<MainCardCommentCnt postId={props.postId}></MainCardCommentCnt>
 								<MainCardLikeCnt postId={props.postId}></MainCardLikeCnt>
 							</div>
 						</div>
-					</div>
+					) : null}
 					<hr></hr>
 					<div className="w-full cursor-pointer pt-4" onClick={showMoreOnClick}>
 						<a className="py-3 px-4 w-full block bg-slate-100 text-center rounded-lg font-medium hover:bg-slate-200 transition ease-in-out delay-75">Show more</a>

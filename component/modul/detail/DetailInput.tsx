@@ -10,7 +10,7 @@ import { DetailRegisterSchema, DetailRegisterSchemaType } from '@schema/detail'
 import BasicCommentInput from '@component/modul/common/BasicCommentInput'
 import { useQueryClient } from '@tanstack/react-query'
 import { insPostComment } from '@api/detail'
-import {useInsComment} from "@query/detail/mutate";
+import {useInsCommentQuery} from "@query/detail/mutate";
 
 type PropsType = {
 	postId: number
@@ -21,7 +21,7 @@ const DetailInput = (props: PropsType) => {
 	const dispatch = useDispatch()
 	const queryClient = useQueryClient()
 
-	const insComment = useInsComment();
+	const insComment = useInsCommentQuery();
 
 	const methods = useForm<DetailRegisterSchemaType>({
 		resolver: yupResolver(DetailRegisterSchema),

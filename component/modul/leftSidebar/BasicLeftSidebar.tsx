@@ -6,9 +6,9 @@ import ModalBg from '@component/modul/common/ModalBg'
 import BasicSwitchBtn from '@component/modul/common/BasicSwitchBtn'
 import { authActions } from '@redux/reducers/auth'
 import { AnimatePresence, motion } from 'framer-motion'
-import { goLogin, goSignUp } from '../../../link/main'
+import { goLogin, goSignUp } from '@link/main'
 import { mainActions } from '@redux/reducers/main'
-import {basicLeftSidebarAnim} from "../../../motion/BasicAnim";
+import {basicLeftSidebarAnim} from "@motion/BasicAnim";
 
 const BasicLeftSidebar = () => {
 	const dispatch = useDispatch()
@@ -51,13 +51,17 @@ const BasicLeftSidebar = () => {
 		}
 	}, [router.query])
 
+	useEffect(()=>{
+		console.log('BasicLeftSidebar mount');
+	}, [])
+
 	const LeftSidebarMain = (
 		<div className="relative flex-1 flex flex-col min-h-0">
 			<div className="flex-1 flex flex-col pb-4 overflow-y-auto">
 				<div className="flex-1 px-3 divide-y space-y-1">
 					<div className="space-y-2 pt-2">
 						<div className="flex pb-4">
-							<div className="flex-1 justify-start">
+							<div className=" flex-1 justify-start">
 								<button
 									type="button"
 									onClick={closeOnClick}
@@ -114,7 +118,7 @@ const BasicLeftSidebar = () => {
 						)}
 
 						<li>
-							<a href="#" className="text-base font-normal rounded-lg hover:bg-gray-200 flex items-center p-2 group ">
+							<a href="static/component/modul/common#" className="text-base font-normal rounded-lg hover:bg-gray-200 flex items-center p-2 group ">
 								<svg className="w-6 h-6 flex-shrink-0 group-hover:text-gray-900 transition duration-75" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
 									<path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd"></path>
 								</svg>
@@ -134,7 +138,7 @@ const BasicLeftSidebar = () => {
 						{/*	</a>*/}
 						{/*</li>*/}
 						<li>
-							<a href="#" className="text-base font-normal rounded-lg hover:bg-gray-200 flex items-center p-2 group ">
+							<a href="static/component/modul/common#" className="text-base font-normal rounded-lg hover:bg-gray-200 flex items-center p-2 group ">
 								<svg className="w-6 h-6 flex-shrink-0 group-hover:text-gray-900 transition duration-75" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
 									<path
 										fillRule="evenodd"
@@ -146,7 +150,7 @@ const BasicLeftSidebar = () => {
 							</a>
 						</li>
 						<li>
-							<a href="#" className="text-base font-normal rounded-lg hover:bg-gray-200 flex items-center p-2 group ">
+							<a href="static/component/modul/common#" className="text-base font-normal rounded-lg hover:bg-gray-200 flex items-center p-2 group ">
 								<svg className="w-6 h-6 flex-shrink-0 group-hover:text-gray-900 transition duration-75" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
 									<path
 										fillRule="evenodd"
@@ -159,7 +163,7 @@ const BasicLeftSidebar = () => {
 						</li>
 					</ul>
 					<div className="space-y-2 pt-2">
-						<a href="#" target="_blank" className="text-base text-gray-900 font-normal rounded-lg hover:bg-gray-200 group transition duration-75 flex items-center p-2">
+						<a href="static/component/modul/common#" target="_blank" className="text-base text-gray-900 font-normal rounded-lg hover:bg-gray-200 group transition duration-75 flex items-center p-2">
 							<svg className="w-6 h-6 text-gray-500 flex-shrink-0 group-hover:text-gray-900 transition duration-75" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
 								<path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"></path>
 								<path
@@ -170,13 +174,13 @@ const BasicLeftSidebar = () => {
 							</svg>
 							<span className="ml-3">Documentation</span>
 						</a>
-						<a href="#" target="_blank" className="text-base text-gray-900 font-normal rounded-lg hover:bg-gray-200 group transition duration-75 flex items-center p-2">
+						<a href="static/component/modul/common#" target="_blank" className="text-base text-gray-900 font-normal rounded-lg hover:bg-gray-200 group transition duration-75 flex items-center p-2">
 							<svg className="w-6 h-6 text-gray-500 flex-shrink-0 group-hover:text-gray-900 transition duration-75" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
 								<path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"></path>
 							</svg>
 							<span className="ml-3">Components</span>
 						</a>
-						<a href="#" target="_blank" className="text-base text-gray-900 font-normal rounded-lg hover:bg-gray-200 group transition duration-75 flex items-center p-2">
+						<a href="static/component/modul/common#" target="_blank" className="text-base text-gray-900 font-normal rounded-lg hover:bg-gray-200 group transition duration-75 flex items-center p-2">
 							<svg className="w-6 h-6 text-gray-500 flex-shrink-0 group-hover:text-gray-900 transition duration-75" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
 								<path
 									fillRule="evenodd"
@@ -215,7 +219,7 @@ const BasicLeftSidebar = () => {
 					<aside
 						id="leftSidebar"
 						className={
-							'hidden fixed z-30 pt-4 bg-gray-50 dark:bg-black text-gray-900 dark:text-white  border-r border-gray-200 dark:border-gray-600 h-full top-0 left-0 flex lg:flex flex-shrink-0 flex-col w-96 transition-width duration-75'
+							'hidden fixed z-40 pt-4 bg-gray-50 dark:bg-black text-gray-900 dark:text-white  border-r border-gray-200 dark:border-gray-600 h-full top-0 left-0 flex lg:flex flex-shrink-0 flex-col w-96 transition-width duration-75'
 						}
 						aria-label="Sidebar"
 					>

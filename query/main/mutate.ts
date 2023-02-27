@@ -5,7 +5,7 @@ import { delPost, DelPostType, insPost, insPostLike, InsPostType, updPost, UpdPo
 import { alertActions } from '@redux/reducers/alert'
 import { AxiosError } from 'axios'
 
-export const useInsPost = () => {
+export const useInsPostQuery = () => {
 	let router = useRouter()
 	let dispatch = useDispatch()
 	const queryClient = useQueryClient()
@@ -35,7 +35,7 @@ export const useInsPost = () => {
 	)
 }
 
-export const useUpdPost = () => {
+export const useUpdPostQuery = () => {
 	let router = useRouter()
 	let dispatch = useDispatch()
 	const queryClient = useQueryClient()
@@ -57,7 +57,7 @@ export const useUpdPost = () => {
 	)
 }
 
-export const useDelPost = () => {
+export const useDelPostQuery = () => {
 	let router = useRouter()
 	let dispatch = useDispatch()
 	const queryClient = useQueryClient()
@@ -80,7 +80,7 @@ export const useDelPost = () => {
 	)
 }
 
-export const useInsPostLike = () => {
+export const useInsPostLikeQuery = () => {
 	let router = useRouter()
 	let dispatch = useDispatch()
 	const queryClient = useQueryClient()

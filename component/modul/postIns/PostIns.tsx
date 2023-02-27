@@ -11,12 +11,12 @@ import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import PostInsShortInput from '@component/modul/postIns/PostInsShortInput'
 import {mainActions} from "@redux/reducers/main";
-import {useInsPost} from "@query/main/mutate";
+import {useInsPostQuery} from "@query/main/mutate";
 
 const PostIns = () => {
 	let dispatch = useDispatch()
 	let router = useRouter()
-	const insPost = useInsPost();
+	const insPost = useInsPostQuery();
 
 	const methods = useForm<PostInsRegisterSchemaType>({
 		resolver: yupResolver(PostInsRegisterSchema),
