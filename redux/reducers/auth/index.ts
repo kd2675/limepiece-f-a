@@ -18,7 +18,7 @@ const authReducer = createSlice({
 		setIsToken: (state, action: PayloadAction<string>) => {
 			state.isToken = action.payload
 		},
-		setUserInfo: (state, action: PayloadAction<UserInfoType>) => {
+		setUserInfo: (state, action: PayloadAction<UserInfoType | null>) => {
 			state.userInfo = action.payload
 		},
 		signUp: (state, action: PayloadAction<InsSignUpParamType>) => {

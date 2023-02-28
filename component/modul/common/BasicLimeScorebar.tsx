@@ -10,7 +10,7 @@ type PropsType = {
 const BasicLimeScorebar = (props: PropsType) => {
 	return (
 		<>
-			<motion.div variants={progressbarVariants} className="w-full sm:w-6/12 px-4 py-2 bg-white rounded-t-xl border-2 border-lime-300">
+			<motion.div variants={progressbarVariants} className="w-full px-4 py-2 bg-white rounded-t-xl border-2 border-lime-300">
 				<div className="flex px-4 gap-2 items-center justify-center">
 					<span className={'text-sm text-lime-500 font-fantasy'}>LimeScore : </span>
 					{props.list.map((v, i) => {

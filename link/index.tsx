@@ -22,7 +22,7 @@ export const goPostInsRoute = () => {
 	const goPage = ({ type }: { type: LinkType }) => {
 		if (isToken) {
 			router[type]({
-				pathname: '/ctf/postins',
+				pathname: '/ctf/postIns',
 			});
 		} else {
 			dispatch(alertActions.addAlert({msg:'로그인이 필요합니다', type:'danger'}))
@@ -34,7 +34,7 @@ export const goPostUpdRoute = () => {
 	const router = useRouter()
 	const goPage = ({ type, id }: { type: LinkType, id:number }) => {
 		router[type]({
-			pathname: '/ctf/postupd/'+id,
+			pathname: '/ctf/postUpd/'+id,
 		})
 	}
 	return goPage
@@ -74,7 +74,7 @@ export const goSignUpRoute = () => {
 	const router = useRouter()
 	const goPage = ({ type }: { type: LinkType }) => {
 		router[type]({
-			pathname: '/signup',
+			pathname: '/signUp',
 		})
 	}
 	return goPage

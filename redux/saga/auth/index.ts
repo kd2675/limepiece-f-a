@@ -25,13 +25,12 @@ function* loginSaga(action: PayloadAction<LoginParamType>) {
 		const { data }: { data: TokenType } = yield call(loginV1, action.payload)
 		// yield put(authActions.loginSuccess({ accessToken: data.accessToken, refreshToken: data.refreshToken }))
 		console.log('loginSaga', data)
-		// yield call(tokenRefreshSaga)
+		yield call(tokenRefreshSaga)
 		// yield call(setAuthorizationToken, data.accessToken)
 		yield put(alertActions.addAlert({ msg: '로그인 성공!.' }))
 		// yield put(authActions.setIsToken('y'))
 
-		yield router.replace('/')
-		yield router.reload()
+		yield router.push('/')
 	} catch (err) {
 		// yield put(authActions.loginFail())
 		yield put(alertActions.addAlert({ msg: '로그인에 실패하였습니다.', type: 'danger' }))
@@ -70,9 +69,9 @@ function* logoutSaga() {
 		yield call(tokenRefreshSaga)
 
 		yield call(logoutV1)
-		yield router.replace('/')
-		yield router.reload()
 		yield put(authActions.setIsToken('n'))
+		yield put(authActions.setUserInfo(null))
+
 		console.log('logoutSaga')
 	} catch (err) {
 		yield router.reload()
@@ -84,6 +83,7 @@ function* tokenRefreshSaga() {
 	try {
 		const { data }: { data: TokenType } = yield call(tokenRefreshV1)
 		if (data.accessToken == null) {
+			yield put(authActions.setIsToken('n'))
 			return
 		}
 		yield call(setAuthorizationToken, data.accessToken)

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {rightSidebarVariants} from "@motion/BasicVariants";
 import {useSelector} from "react-redux";
 import {RootState} from "@redux/store/store";
+import TestLoginForm from "@component/modul/common/TestLoginForm";
 
 const Index = () => {
 	const [state, setState] = useState<number>(0)
@@ -32,7 +33,7 @@ const Index = () => {
 		<>
 			<aside
 				id="rightSidebar"
-				className="fixed hidden bg-gray-50 dark:bg-black mt-10 z-30 h-full top-0 right-0 xl:flex lg:hidden flex-shrink-0 flex-col w-96 transition-width duration-75"
+				className="fixed hidden bg-gray-50 dark:bg-black mt-10 z-20 h-full top-0 right-0 xl:flex lg:hidden flex-shrink-0 flex-col w-96 transition-width duration-75"
 				aria-label="Sidebar"
 			>
 				<div className="relative flex-1 flex flex-col min-h-0 border-l border-gray-200 dark:border-gray-600 pt-0">
@@ -42,8 +43,9 @@ const Index = () => {
 							<AnimatePresence mode={'wait'} initial={false}>
 								<motion.div key={state} variants={rightSidebarVariants} initial="hidden" animate="visible" exit="hidden">
 									{(state == 0 && userInfo) && <BasicRightSidebarA {...userInfo}></BasicRightSidebarA>}
-									{state == 1 && <BasicRightSidebarB></BasicRightSidebarB>}
-									{state == 2 && <BasicRightSidebarC></BasicRightSidebarC>}
+									{(state == 0 && !userInfo) && <TestLoginForm></TestLoginForm>}
+									{(state == 1 && userInfo) && <BasicRightSidebarB></BasicRightSidebarB>}
+									{(state == 2 && userInfo) && <BasicRightSidebarC></BasicRightSidebarC>}
 								</motion.div>
 							</AnimatePresence>
 						</div>

@@ -4,13 +4,15 @@ import React from "react";
 
 export default function Document() {
   return (
-    <Html lang="en">
+    <Html lang="ko">
       <Head>
           <meta charSet="utf-8" />
+          <meta name="google" content="notranslate"/>
 
       </Head>
       <body>
 
+      <div id="root-modal"></div>
       <Main />
         <NextScript />
 

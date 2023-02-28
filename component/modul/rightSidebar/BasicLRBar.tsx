@@ -8,7 +8,7 @@ type PropsType = {
 const BasicLRBar = (props: PropsType) => {
 	return (
 		<>
-			<div className="lg:px-4 w-full mt-2">
+			<div className="lg:px-4 w-full my-3">
 				<div className="flex justify-center">
 					<div className="bg-white dark:bg-slate-800 rounded-xl shadow-md flex w-full  p-2 justify-between h-12 lg:h-fit items-center">
 						<button
