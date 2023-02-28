@@ -5,7 +5,7 @@ import {alertActions} from "@redux/reducers/alert";
 
 export type LinkType = 'push' | 'replace'
 
-export const goMain = () => {
+export const goMainRoute = () => {
 	const router = useRouter()
 	const goPage = ({ type }: { type: LinkType }) => {
 		router[type]({
@@ -15,7 +15,7 @@ export const goMain = () => {
 	return goPage
 }
 
-export const goPostIns = () => {
+export const goPostInsRoute = () => {
 	const router = useRouter()
 	const isToken = useSelector((state:RootState)=>state.auth.isToken);
 	const dispatch = useDispatch();
@@ -30,7 +30,7 @@ export const goPostIns = () => {
 	}
 	return goPage
 }
-export const goPostUpd = () => {
+export const goPostUpdRoute = () => {
 	const router = useRouter()
 	const goPage = ({ type, id }: { type: LinkType, id:number }) => {
 		router[type]({
@@ -40,7 +40,7 @@ export const goPostUpd = () => {
 	return goPage
 }
 
-export const goDetail = () => {
+export const goDetailRoute = () => {
 	const router = useRouter()
 	const goPage = ({ type, id }: { type: LinkType, id:number }) => {
 		router[type]({
@@ -50,7 +50,17 @@ export const goDetail = () => {
 	return goPage
 }
 
-export const goLogin = () => {
+export const goMyPageRoute = () => {
+	const router = useRouter()
+	const goPage = ({ type}: { type: LinkType}) => {
+		router[type]({
+			pathname: '/myPage',
+		})
+	}
+	return goPage
+}
+
+export const goLoginRoute = () => {
 	const router = useRouter()
 	const goPage = ({ type }: { type: LinkType }) => {
 		router[type]({
@@ -60,7 +70,7 @@ export const goLogin = () => {
 	return goPage
 }
 
-export const goSignUp = () => {
+export const goSignUpRoute = () => {
 	const router = useRouter()
 	const goPage = ({ type }: { type: LinkType }) => {
 		router[type]({

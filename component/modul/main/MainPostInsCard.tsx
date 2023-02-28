@@ -1,14 +1,14 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
-import { goPostIns } from '../../../link/main'
+import { goPostInsRoute } from '@link/index'
 import Image from 'next/image'
 import {useMotionValue, useSpring, motion, useTransform} from 'framer-motion'
 
 const MainPostInsCard = () => {
 	const dispatch = useDispatch()
 	let router = useRouter()
-	let goPostInsPage = goPostIns()
+	let goPostInsPage = goPostInsRoute()
 
 	const postInsBtnOnCline = () => {
 		goPostInsPage({ type: 'push' })

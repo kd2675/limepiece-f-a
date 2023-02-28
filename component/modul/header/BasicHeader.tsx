@@ -2,7 +2,7 @@ import React from 'react'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import { mainActions } from '@redux/reducers/main'
-import { goMain, goPostIns } from '@link/main'
+import { goMainRoute, goPostInsRoute } from '@link/index'
 import Image from 'next/image'
 import {useSelSiteVisitCntQuery} from "@query/site";
 
@@ -10,7 +10,7 @@ const BasicHeader = () => {
 	const dispatch = useDispatch()
 	const router = useRouter()
 
-	const goMainPage = goMain()
+	const goMainPage = goMainRoute()
 
 	const leftSidebarToggleOnClick = () => {
 		dispatch(mainActions.isLeftSidebar('y'))

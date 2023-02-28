@@ -1,17 +1,8 @@
 import { setAuthorizationToken } from '@api/index'
 import { call, getContext, put, takeLeading } from '@redux-saga/core/effects'
-import {
-	insSignUp,
-	InsSignUpParamType,
-	LoginParamType,
-	loginV1,
-	logoutV1,
-	tokenRefreshV1,
-	TokenType,
-	userInfo
-} from '@api/auth'
+import { insSignUp, InsSignUpParamType, LoginParamType, loginV1, logoutV1, tokenRefreshV1, TokenType, userInfo, UserInfoType } from '@api/auth'
 import { PayloadAction } from '@reduxjs/toolkit'
-import {authActions, UserInfoType} from '@redux/reducers/auth'
+import { authActions } from '@redux/reducers/auth'
 import { alertActions } from '@redux/reducers/alert'
 import { NextRouter } from 'next/router'
 
@@ -19,7 +10,7 @@ function* signUpSaga(action: PayloadAction<InsSignUpParamType>) {
 	const router: NextRouter = yield getContext('router')
 
 	try {
-		yield call(insSignUp, action.payload);
+		yield call(insSignUp, action.payload)
 		yield router.replace('/')
 		yield put(alertActions.addAlert({ msg: '회원가입을 축하드려요!', type: 'suc' }))
 	} catch (err) {
@@ -97,7 +88,7 @@ function* tokenRefreshSaga() {
 		}
 		yield call(setAuthorizationToken, data.accessToken)
 		yield put(authActions.setIsToken('y'))
-		yield call(setUserInfoSage);
+		yield call(setUserInfoSage)
 
 		console.log('tokenRefreshSaga', data)
 	} catch (err) {
@@ -109,8 +100,8 @@ function* tokenRefreshSaga() {
 function* setUserInfoSage() {
 	try {
 		const { data }: { data: UserInfoType } = yield call(userInfo)
-		yield put(authActions.setUserInfo(data));
-	} catch (err){
+		yield put(authActions.setUserInfo(data))
+	} catch (err) {
 		console.log('setUserInfoSage err')
 		console.log(err)
 	}

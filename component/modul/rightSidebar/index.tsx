@@ -5,9 +5,12 @@ import BasicRightSidebarB from '@component/modul/rightSidebar/BasicRightSidebarB
 import BasicRightSidebarC from '@component/modul/rightSidebar/BasicRightSidebarC'
 import { AnimatePresence, motion } from 'framer-motion'
 import {rightSidebarVariants} from "@motion/BasicVariants";
+import {useSelector} from "react-redux";
+import {RootState} from "@redux/store/store";
 
-const BasicRightSidebar = () => {
+const Index = () => {
 	const [state, setState] = useState<number>(0)
+	const userInfo = useSelector((state:RootState) => state.auth.userInfo);
 
 	const setPrevState = () => {
 		if (state == 0) {
@@ -38,7 +41,7 @@ const BasicRightSidebar = () => {
 							<BasicLRBar setPrevState={setPrevState} setNextState={setNextState}></BasicLRBar>
 							<AnimatePresence mode={'wait'} initial={false}>
 								<motion.div key={state} variants={rightSidebarVariants} initial="hidden" animate="visible" exit="hidden">
-									{state == 0 && <BasicRightSidebarA></BasicRightSidebarA>}
+									{(state == 0 && userInfo) && <BasicRightSidebarA {...userInfo}></BasicRightSidebarA>}
 									{state == 1 && <BasicRightSidebarB></BasicRightSidebarB>}
 									{state == 2 && <BasicRightSidebarC></BasicRightSidebarC>}
 								</motion.div>
@@ -51,4 +54,4 @@ const BasicRightSidebar = () => {
 	)
 }
 
-export default BasicRightSidebar
+export default Index

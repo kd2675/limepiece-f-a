@@ -1,7 +1,6 @@
 import axios from '@api/index'
 import { LoginRegisterSchemaType } from '@schema/login'
 import {SignUpRegisterSchemaType} from "@schema/signUp";
-import {UserInfoType} from "@redux/reducers/auth";
 
 
 export const loginV1 = async (data: LoginParamType) => {
@@ -41,3 +40,21 @@ export type TokenType = {
 }
 
 export type InsSignUpParamType = SignUpRegisterSchemaType;
+
+
+export type UserInfoType = {
+	userId: number
+	userEmail: string
+	userName: string
+	userPhone: string
+	userNick: string
+	userIp: string
+	userBlock: string
+	userWalletEntity: UserWalletType
+	userAuthRole: []
+}
+
+export type UserWalletType = {
+	userWalletId: number
+	userWalletPoint: number
+}

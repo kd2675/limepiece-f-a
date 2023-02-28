@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useRouter } from 'next/router'
 import { useQueryClient } from '@tanstack/react-query'
 import { RootState } from '@redux/store/store'
-import { goPostUpd } from '@link/main'
+import { goPostUpdRoute } from '@link/index'
 
 type PropsType = {
 	postId: number
@@ -15,7 +15,7 @@ const DetailToolbarUpd = (props: PropsType) => {
 	const router = useRouter()
 	const queryClient = useQueryClient()
 
-	const goPostUpdPage = goPostUpd()
+	const goPostUpdPage = goPostUpdRoute()
 
 	const userId = useSelector((state: RootState) => state.auth.userInfo?.userId)
 

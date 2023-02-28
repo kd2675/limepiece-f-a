@@ -1,16 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import { InsSignUpParamType, LoginParamType, TokenType } from '@api/auth'
-
-export type UserInfoType = {
-	userId: number
-	userEmail: string
-	userName: string
-	userPhone: string
-	userNick: string
-	userIp: string
-	userBlock: string
-	userAuthRole: []
-}
+import {InsSignUpParamType, LoginParamType, TokenType, UserInfoType} from '@api/auth'
 
 export type AuthReducerType = {
 	isToken: string | null

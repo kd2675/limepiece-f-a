@@ -5,7 +5,7 @@ import { useInView } from 'react-intersection-observer'
 import { PostType } from '@api/main'
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
-import { goDetail } from '../../../link/main'
+import { goDetailRoute } from '@link/index'
 import { motion } from 'framer-motion'
 import moment from 'moment/moment'
 import BasicProfileLogo from '@component/modul/common/BasicProfileLogo'
@@ -13,13 +13,14 @@ import MainCardLikeCnt from '@component/modul/main/MainCardLikeCnt'
 import { cardVariants, progressbarVariants } from '../../../motion/BasicVariants'
 import BasicLimeScorebar from '@component/modul/common/BasicLimeScorebar'
 import MainCardCommentCnt from '@component/modul/main/MainCardCommentCnt'
+import BasicShowMoreBtn from "@component/modul/common/BasicShowMoreBtn";
 
 type PropsType = PostType
 
 const MainCardA = (props: PropsType) => {
 	let router = useRouter()
 	let dispatch = useDispatch()
-	let goDetailPage = goDetail()
+	let goDetailPage = goDetailRoute()
 
 	const [isView, setIsView] = useState<boolean>(false)
 	const [ref, inView] = useInView()
@@ -94,9 +95,7 @@ const MainCardA = (props: PropsType) => {
 						</div>
 					) : null}
 					<hr></hr>
-					<div className="w-full cursor-pointer pt-4" onClick={showMoreOnClick}>
-						<a className="py-3 px-4 w-full block bg-slate-100 text-center rounded-lg font-medium hover:bg-slate-200 transition ease-in-out delay-75">Show more</a>
-					</div>
+					<BasicShowMoreBtn showMoreOnClick={showMoreOnClick}></BasicShowMoreBtn>
 				</div>
 			</motion.article>
 		</>

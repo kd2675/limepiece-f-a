@@ -5,7 +5,7 @@ import MainCardSwiper from '@component/modul/main/MainCardSwiper'
 import { useInView } from 'react-intersection-observer'
 import { PostType } from '@api/main'
 import BasicImageLoading from '@component/modul/common/BasicImageLoading'
-import { goDetail } from '../../../link/main'
+import { goDetailRoute } from '@link/index'
 import moment from 'moment'
 import MainCardLikeCnt from '@component/modul/main/MainCardLikeCnt'
 import BasicComment from '@component/modul/common/BasicComment'
@@ -18,7 +18,7 @@ type PropsType = PostType
 const MainCard = (props: PropsType) => {
 	let router = useRouter()
 	let dispatch = useDispatch()
-	let goDetailPage = goDetail()
+	let goDetailPage = goDetailRoute()
 
 	const [isView, setIsView] = useState<boolean>(false)
 	const [ref, inView] = useInView()

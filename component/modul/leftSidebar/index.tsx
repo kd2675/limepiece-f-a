@@ -3,19 +3,18 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useRouter } from 'next/router'
 import { RootState } from '@redux/store/store'
 import ModalBg from '@component/modul/common/ModalBg'
-import BasicSwitchBtn from '@component/modul/common/BasicSwitchBtn'
 import { authActions } from '@redux/reducers/auth'
 import { AnimatePresence, motion } from 'framer-motion'
-import { goLogin, goSignUp } from '@link/main'
+import { goLoginRoute, goSignUpRoute } from '@link/index'
 import { mainActions } from '@redux/reducers/main'
-import {basicLeftSidebarAnim} from "@motion/BasicAnim";
+import { basicLeftSidebarAnim } from '@motion/BasicAnim'
 
-const BasicLeftSidebar = () => {
+const Index = () => {
 	const dispatch = useDispatch()
 	const router = useRouter()
 
-	const goLoginPage = goLogin()
-	const goSignUpPage = goSignUp()
+	const goLoginPage = goLoginRoute()
+	const goSignUpPage = goSignUpRoute()
 
 	const isLeftSidebar = useSelector((state: RootState) => state.main.isLeftSidebar)
 	const isToken = useSelector((state: RootState) => state.auth.isToken)
@@ -31,7 +30,7 @@ const BasicLeftSidebar = () => {
 	}
 
 	const closeOnClick = () => {
-		dispatch(mainActions.isLeftSidebar('y'));
+		dispatch(mainActions.isLeftSidebar('y'))
 		router.back()
 	}
 
@@ -51,17 +50,17 @@ const BasicLeftSidebar = () => {
 		}
 	}, [router.query])
 
-	useEffect(()=>{
-		console.log('BasicLeftSidebar mount');
+	useEffect(() => {
+		console.log('BasicLeftSidebar mount')
 	}, [])
 
 	const LeftSidebarMain = (
 		<div className="relative flex-1 flex flex-col min-h-0">
 			<div className="flex-1 flex flex-col pb-4 overflow-y-auto">
 				<div className="flex-1 px-3 divide-y space-y-1">
-					<div className="space-y-2 pt-2">
+					<div className="lg:hidden space-y-2 pt-2">
 						<div className="flex pb-4">
-							<div className=" flex-1 justify-start">
+							<div className="flex-1 justify-start">
 								<button
 									type="button"
 									onClick={closeOnClick}
@@ -197,7 +196,7 @@ const BasicLeftSidebar = () => {
 	)
 	return (
 		<>
-			<AnimatePresence>
+			<AnimatePresence mode={'wait'} initial={false}>
 				{isLeftSidebar == 'y' && (
 					<>
 						<ModalBg></ModalBg>
@@ -218,9 +217,7 @@ const BasicLeftSidebar = () => {
 				<>
 					<aside
 						id="leftSidebar"
-						className={
-							'hidden fixed z-40 pt-4 bg-gray-50 dark:bg-black text-gray-900 dark:text-white  border-r border-gray-200 dark:border-gray-600 h-full top-0 left-0 flex lg:flex flex-shrink-0 flex-col w-96 transition-width duration-75'
-						}
+						className={'hidden fixed z-40 lg:flex w-96 h-full pt-4 top-0 left-0 bg-gray-50 dark:bg-black text-gray-900 dark:text-white  border-r border-gray-200 dark:border-gray-600'}
 						aria-label="Sidebar"
 					>
 						{LeftSidebarMain}
@@ -231,4 +228,4 @@ const BasicLeftSidebar = () => {
 	)
 }
 
-export default BasicLeftSidebar
+export default Index
