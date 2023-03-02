@@ -26,7 +26,7 @@ const Index = () => {
 		defaultValues: { postPicture: [] },
 	})
 
-	const categoryPostIdRegister = methods.register('categoryPostId')
+	const categoryPostRegister = methods.register('categoryPost')
 	const postTitleRegister = methods.register('postTitle')
 	const postContentRegister = methods.register('postContent')
 	const postShortRegister = methods.register('postShort')
@@ -60,7 +60,7 @@ const Index = () => {
 	useEffect(() => {
 		if (data) {
 			methods.setValue('postId', Number(router.query['postId']))
-			methods.setValue('categoryPostId', data.categoryPostEntity.categoryPostId)
+			methods.setValue('categoryPost', data.categoryPostEntity)
 			methods.setValue('postTitle', data.postTitle)
 			methods.setValue('postContent', data.postContent)
 			methods.setValue('postShort', data.postShort)
@@ -101,7 +101,7 @@ const Index = () => {
 								</div>
 
 								<div className="space-y">
-									<PostUpdCateInput register={categoryPostIdRegister}></PostUpdCateInput>
+									<PostUpdCateInput register={categoryPostRegister}></PostUpdCateInput>
 									<PostUpdTitleInput register={postTitleRegister}></PostUpdTitleInput>
 									<PostUpdContentInput register={postContentRegister}></PostUpdContentInput>
 									<PostUpdShortInput register={postShortRegister}></PostUpdShortInput>

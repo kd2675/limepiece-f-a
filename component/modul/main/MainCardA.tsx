@@ -13,7 +13,7 @@ import MainCardLikeCnt from '@component/modul/main/MainCardLikeCnt'
 import { cardVariants, progressbarVariants } from '../../../motion/BasicVariants'
 import BasicLimeScorebar from '@component/modul/common/BasicLimeScorebar'
 import MainCardCommentCnt from '@component/modul/main/MainCardCommentCnt'
-import BasicShowMoreBtn from "@component/modul/common/BasicShowMoreBtn";
+import BasicShowMoreBtn from '@component/modul/common/BasicShowMoreBtn'
 
 type PropsType = PostType
 
@@ -73,7 +73,11 @@ const MainCardA = (props: PropsType) => {
 								<div className="text-lg font-bold text-slate-700">{props.userEntity.userNick}</div>
 							</div>
 							<div className={'flex-auto flex justify-end'}>
-								<button className="rounded-2xl border bg-neutral-100 px-3 py-1 ml-12 text-xs font-semibold">@{props.categoryPostEntity.categoryPostContent}</button>
+								<button className="rounded-2xl border bg-neutral-100 px-3 py-1 ml-12 text-xs font-semibold">
+									{/*{props.categoryPostEntity.map((v, i, a) => {*/}
+									{/*	return <div key={v.categoryPostId}>@{v.categoryEntity.categoryContent}</div>*/}
+									{/*})}*/}
+								</button>
 							</div>
 						</div>
 						<div className="mt-2 right-0 text-xs text-neutral-500">{moment(props.createDate, 'YYYY-MM-DD HH:mm:ss').format('YYYY MM DD HH:mm:ss')}</div>

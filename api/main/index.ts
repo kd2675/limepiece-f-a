@@ -46,15 +46,20 @@ export type PostType = {
 	postShort: string
 	createDate: string
 	updateDate: string
-	categoryPostEntity: CategoryPostType
+	categoryPostEntity: CategoryPostType[]
 	userEntity: UserType
 	postPictureEntityList: PostPictureType[]
 }
 
 export type CategoryPostType = {
 	categoryPostId: number
-	categoryPostContent: string
-	categoryPostLogin: string
+	categoryEntity: CategoryType
+}
+
+export type CategoryType = {
+	categoryId: number
+	categoryContent: string
+	categoryLogin: string
 }
 
 export type UserType = {
