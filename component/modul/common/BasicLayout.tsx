@@ -19,7 +19,7 @@ const BasicLayout = (props:PropsType) => {
                 <motion.div className="flex text-black dark:text-white" initial={basicAnim.initial} animate={basicAnim.animate}>
                     {props.children}
                 </motion.div>
-                <BasicFooter></BasicFooter>
+                {/*<BasicFooter></BasicFooter>*/}
             </motion.div>
         </>
     );

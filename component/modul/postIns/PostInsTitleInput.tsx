@@ -1,7 +1,6 @@
 import React from 'react'
 import BasicInput from '@component/modul/common/BasicInput'
 import { UseFormRegisterReturn } from 'react-hook-form'
-import { LoginRegisterSchemaType } from '@schema/login'
 import { PostInsRegisterSchemaType } from '@schema/postIns'
 
 type PropsType = {

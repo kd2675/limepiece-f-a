@@ -20,7 +20,7 @@ export const userInfo = async ()=>{
 }
 
 export const insSignUp = async (data:InsSignUpParamType) => {
-	return await axios.post('/api/auth/signUp/user', data)
+	return await axios.post<number>('/api/auth/signUp/user', data)
 }
 
 export const selSignUpEmailCheck = async (userEmail:string) => {

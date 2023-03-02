@@ -1,5 +1,4 @@
 import React from 'react';
-import BasicDynamicEditor from "@component/modul/common/BasicDynamicEditor";
 import {UseFormRegisterReturn} from "react-hook-form";
 import {PostInsRegisterSchemaType} from "@schema/postIns";
 import BasicTextarea from "@component/modul/common/BasicTextarea";

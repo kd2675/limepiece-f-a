@@ -34,9 +34,8 @@ const Index = () => {
 	return (
 		<>
 			<BasicLayout>
-				<div id="main-content" className="bg-gray-100 dark:bg-gray-500 h-full w-full relative overflow-y-auto xl:mx-96 lg:ml-96 lg:mr-0 mt-2">
-					<div className="pt-12 px-4">
-						<div className="w-full box-border max-w-7xl mt-4 sm:columns-1">
+				<div id="main-content" className="bg-gray-100 dark:bg-gray-500 h-full w-full relative">
+						<div className="xl:mx-96 lg:ml-96 px-4 h-[92vh] mt-16 box-border overflow-y-auto">
 							<MainPostInsCard></MainPostInsCard>
 							{selSiteVisitCntQuery ? <MainPplCard title={'오늘의 방문자 수'} content={String(selSiteVisitCntQuery.data)}></MainPplCard> : <></>}
 
@@ -62,7 +61,6 @@ const Index = () => {
 							{/*<MainPplCard></MainPplCard>*/}
 							{/*<MainPplLargeCard></MainPplLargeCard>*/}
 						</div>
-					</div>
 				</div>
 			</BasicLayout>
 		</>

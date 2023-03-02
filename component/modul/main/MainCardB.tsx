@@ -22,7 +22,7 @@ const MainCardB = (props: PropsType) => {
     }, [inView])
     return (
         <>
-            <div ref={ref} className="flex flex-col border rounded-lg overflow-hidden bg-white">
+            <div ref={ref} className="flex flex-col border rounded-lg bg-white">
                 <div className="grid grid-cols-1 sm:grid-cols-2">
                     {props.postPictureEntityList.length > 0 && <div className="border-b sm:border-b-0 items-center p-8 sm:px-4 sm:h-full sm:justify-center">
                         {inView || isView ? <MainCardSwiper data={props.postPictureEntityList}></MainCardSwiper> : <BasicImageLoading></BasicImageLoading>}

@@ -4,7 +4,7 @@ import { useRouter } from 'next/router'
 import { mainActions } from '@redux/reducers/main'
 import { goMainRoute, goPostInsRoute } from '@link/index'
 import Image from 'next/image'
-import {useSelSiteVisitCntQuery} from "@query/site";
+import { useSelSiteVisitCntQuery } from '@query/site'
 
 const BasicHeader = () => {
 	const dispatch = useDispatch()
@@ -17,16 +17,21 @@ const BasicHeader = () => {
 		router.push({ pathname: router.pathname, query: { ...router.query, leftSidebar: '1' } })
 	}
 
+	const rightSidebarToggleOnClick = () => {
+		dispatch(mainActions.isRightSidebar('y'))
+		router.push({ pathname: router.pathname, query: { ...router.query, rightSidebar: '1' } })
+	}
+
 	const headerLogoOnClick = () => {
 		goMainPage({ type: 'push' })
 	}
 
 	return (
 		<>
-			<nav className="fixed z-30 top-0 bg-gray-50 dark:bg-black text-black dark:text-white border-b border-gray-200 dark:border-gray-600 rounded-b-lg w-full lg:ml-96 pr-96 h-16">
-				<div className="px-3 py-3 lg:py-4 lg:px-5 lg:pl-3">
+			<nav className={"fixed z-30 w-full h-16 top-0 text-black dark:text-white"}>
+				<div className="xl:mx-96 lg:ml-96 px-3 py-3 lg:px-5 lg:pl-3 bg-gray-50 dark:bg-black bg-gray-50 border-b border-gray-200 dark:border-gray-600 rounded-b-lg">
 					<div className="flex justify-between items-center">
-						<div className="flex justify-start items-center">
+						<div className="flex flex-1 justify-start items-center">
 							<button
 								id="toggleSidebarMobile"
 								aria-expanded="true"
@@ -53,6 +58,27 @@ const BasicHeader = () => {
 								<Image src={'/limepiece1.png'} alt={'메인이미지'} width={40} height={40}></Image>
 								<span className="text-3xl font-medium font-fantasy whitespace-nowrap bg-gradient-to-r from-lime-500 via-lime-400 to-lime-400 text-transparent bg-clip-text">LIMEPiece</span>
 							</div>
+						</div>
+						<div className="flex flex-1 justify-end items-center">
+							<button
+								id="toggleSidebarMobile"
+								aria-expanded="true"
+								aria-controls="sidebar"
+								className="right-0 xl:hidden mr-2 cursor-pointer p-2 hover:ring-2 hover:ring-gray-100 focus:ring-2 focus:ring-gray-100 rounded"
+								onClick={rightSidebarToggleOnClick}
+							>
+								{/*<div className="flex h-12 w-12 items-center rounded-lg bg-gray-200 text-black group-hover:bg-green-200">*/}
+									<span className="tag w-full text-center text-xl font-medium text-gray-700 group-hover:text-green-900">
+										<svg className="mx-auto h-6 w-6" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+											<path
+												d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"
+												strokeLinecap="round"
+												strokeLinejoin="round"
+											></path>
+										</svg>
+									</span>
+								{/*</div>*/}
+							</button>
 						</div>
 					</div>
 				</div>

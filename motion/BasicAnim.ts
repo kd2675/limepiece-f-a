@@ -48,3 +48,30 @@ export const basicLeftSidebarAnim = {
 		},
 	},
 }
+
+export const basicRightSidebarAnim = {
+	initial: {
+		x: '100%',
+		opacity: 0.5,
+		transition: {
+			type: 'spring',
+			damping: 20,
+		},
+	},
+	animate: {
+		x: '0%',
+		opacity: 1,
+		transition: {
+			type: 'spring',
+			damping: 20,
+		},
+	},
+	exit: {
+		x: '100%',
+		opacity: 0.5,
+		transition: {
+			type: 'spring',
+			damping: 20,
+		},
+	},
+}

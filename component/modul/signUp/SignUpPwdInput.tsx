@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { useFormContext, UseFormRegisterReturn } from 'react-hook-form'
+import React from 'react'
+import { UseFormRegisterReturn } from 'react-hook-form'
 import BasicInput from "@component/modul/common/BasicInput";
 import {SignUpRegisterSchemaType} from "@schema/signUp";
 
