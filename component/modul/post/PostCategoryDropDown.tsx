@@ -1,6 +1,6 @@
 import React from 'react'
 
-const MainCategoryDropDown = () => {
+const PostCategoryDropDown = () => {
 	return (
 		<>
 			<div className="absolute right-0 z-20 w-56 py-2 mt-2 overflow-hidden bg-white rounded-md shadow-xl dark:bg-gray-800">
@@ -84,4 +84,4 @@ const MainCategoryDropDown = () => {
 	)
 }
 
-export default MainCategoryDropDown
+export default PostCategoryDropDown

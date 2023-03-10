@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useQueryClient } from '@tanstack/react-query'
 import { RootState } from '@redux/store/store'
 import { motion } from 'framer-motion'
-import {  UserType } from '@api/main'
+import {  UserType } from '@api/post'
 
 type PropsType = {
 	// postId: number

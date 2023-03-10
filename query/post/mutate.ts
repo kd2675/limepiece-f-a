@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { delPost, DelPostType, insPost, insPostLike, InsPostType, updPost, UpdPostType } from '@api/main'
+import { delPost, DelPostType, insPost, insPostLike, InsPostType, updPost, UpdPostType } from '@api/post'
 import { alertActions } from '@redux/reducers/alert'
 import { AxiosError } from 'axios'
 

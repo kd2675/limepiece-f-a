@@ -1,14 +1,14 @@
 import React, { useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Scrollbar, Lazy } from 'swiper'
-import { PostPictureType } from '@api/main'
+import { PostPictureType } from '@api/post'
 import Image from 'next/image'
 
 type PropsType = {
 	data: PostPictureType[]
 }
 
-const MainCardSwiper = (props: PropsType) => {
+const PostCardSwiper = (props: PropsType) => {
 	const [isLoading, setIsLoading] = useState(true)
 	return (
 		<>
@@ -57,4 +57,4 @@ const MainCardSwiper = (props: PropsType) => {
 	)
 }
 
-export default MainCardSwiper
+export default PostCardSwiper

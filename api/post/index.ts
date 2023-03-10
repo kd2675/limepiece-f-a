@@ -1,25 +1,25 @@
 import axios from '@api/index'
 import { PostInsRegisterSchemaType } from '@schema/postIns'
-import {InsPostCommentParamType} from "@api/detail";
-import {PostUpdRegisterSchemaType} from "@schema/postUpd";
+import { InsPostCommentParamType } from '@api/detail'
+import { PostUpdRegisterSchemaType } from '@schema/postUpd'
 
-export const selMainList = async ({ cateSlct, pageNo, pagePerCnt }: SelMainListType) => {
-	return await axios.get<PostType[]>(`/api/post/selPostList/${cateSlct}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`);
+export const selPostList = async ({ cateSlct, pageNo, pagePerCnt }: SelMainListType) => {
+	return await axios.get<PostType[]>(`/api/post/selPostList/${cateSlct}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`)
 }
 
 export const selPostPicture = async ({ postId }: { postId: number }) => {
 	return await axios.get(`/api/post/selPostPicture?postId=${postId}`)
 }
 
-export const selPostLikeCnt = async (postId:number) => {
+export const selPostLikeCnt = async (postId: number) => {
 	return await axios.get<number>(`/api/post/selPostLikeCnt?postId=${postId}`)
 }
 
-export const selPostCommentCnt = async (postId:number) => {
+export const selPostCommentCnt = async (postId: number) => {
 	return await axios.get<number>(`/api/post/selPostCommentCnt?postId=${postId}`)
 }
 
-export const selIsInsPostLike = async (postId:number) => {
+export const selIsInsPostLike = async (postId: number) => {
 	return await axios.get<string>(`/api/post/ctf/selIsInsPostLike?postId=${postId}`)
 }
 
@@ -27,7 +27,7 @@ export const insPost = async (data: InsPostType) => {
 	return await axios.post('/api/post/ctf/insPost', data)
 }
 
-export const insPostLike = async (data: {postId:number}) => {
+export const insPostLike = async (data: { postId: number }) => {
 	return await axios.post('/api/post/ctf/insPostLike', data)
 }
 
@@ -46,14 +46,15 @@ export type PostType = {
 	postShort: string
 	createDate: string
 	updateDate: string
-	categoryPostEntity: CategoryPostType[]
-	userEntity: UserType
-	postPictureEntityList: PostPictureType[]
+	userDTO: UserType
+	categoryPostDTOList: CategoryPostType[]
+	postPictureDTOList: PostPictureType[]
 }
 
 export type CategoryPostType = {
 	categoryPostId: number
-	categoryEntity: CategoryType
+	postId: number
+	categoryId: number
 }
 
 export type CategoryType = {

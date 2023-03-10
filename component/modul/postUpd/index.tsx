@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import BasicLayout from '@component/modul/common/BasicLayout'
-import { useUpdPostQuery } from '@query/main/mutate'
+import { useUpdPostQuery } from '@query/post/mutate'
 import { FormProvider, SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form'
 import { PostUpdRegisterSchema, PostUpdRegisterSchemaType } from '@schema/postUpd'
 import { yupResolver } from '@hookform/resolvers/yup'
@@ -60,7 +60,7 @@ const Index = () => {
 	useEffect(() => {
 		if (data) {
 			methods.setValue('postId', Number(router.query['postId']))
-			methods.setValue('categoryPost', data.categoryPostEntity)
+			methods.setValue('categoryPost', data.categoryPostEntityCategoryContent)
 			methods.setValue('postTitle', data.postTitle)
 			methods.setValue('postContent', data.postContent)
 			methods.setValue('postShort', data.postShort)
@@ -68,9 +68,9 @@ const Index = () => {
 			data.postPictureEntityList.map((s, i, a) => {
 				let values = methods.getValues('postPicture')
 				if (values) {
-					methods.setValue('postPicture', [...values, s.postPictureContent])
+					methods.setValue('postPicture', [...values, s])
 				} else {
-					methods.setValue('postPicture', [s.postPictureContent])
+					methods.setValue('postPicture', [s])
 				}
 			})
 			// methods.setValue('postPicture', [...data.postPictureEntityList]);

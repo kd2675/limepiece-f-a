@@ -1,23 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react'
-import MainCardSwiper from '@component/modul/main/MainCardSwiper'
+import PostCardSwiper from '@component/modul/post/PostCardSwiper'
 import BasicImageLoading from '@component/modul/common/BasicImageLoading'
 import { useInView } from 'react-intersection-observer'
-import { PostType } from '@api/main'
+import { PostType } from '@api/post'
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
 import { goDetailRoute } from '@link/index'
 import { motion } from 'framer-motion'
 import moment from 'moment/moment'
 import BasicProfileLogo from '@component/modul/common/BasicProfileLogo'
-import MainCardLikeCnt from '@component/modul/main/MainCardLikeCnt'
+import PostCardLikeCnt from '@component/modul/post/PostCardLikeCnt'
 import { cardVariants, progressbarVariants } from '../../../motion/BasicVariants'
 import BasicLimeScorebar from '@component/modul/common/BasicLimeScorebar'
-import MainCardCommentCnt from '@component/modul/main/MainCardCommentCnt'
+import PostCardCommentCnt from '@component/modul/post/PostCardCommentCnt'
 import BasicShowMoreBtn from '@component/modul/common/BasicShowMoreBtn'
 
 type PropsType = PostType
 
-const MainCardA = (props: PropsType) => {
+const PostCardA = (props: PropsType) => {
 	let router = useRouter()
 	let dispatch = useDispatch()
 	let goDetailPage = goDetailRoute()
@@ -70,7 +70,7 @@ const MainCardA = (props: PropsType) => {
 								<BasicProfileLogo></BasicProfileLogo>
 							</div>
 							<div className={'flex-auto'}>
-								<div className="text-lg font-bold text-slate-700">{props.userEntity.userNick}</div>
+								<div className="text-lg font-bold text-slate-700">{props.userDTO.userNick}</div>
 							</div>
 							<div className={'flex-auto flex justify-end'}>
 								<button className="rounded-2xl border bg-neutral-100 px-3 py-1 ml-12 text-xs font-semibold">
@@ -83,7 +83,7 @@ const MainCardA = (props: PropsType) => {
 						<div className="mt-2 right-0 text-xs text-neutral-500">{moment(props.createDate, 'YYYY-MM-DD HH:mm:ss').format('YYYY MM DD HH:mm:ss')}</div>
 					</div>
 
-					{inView || isView ? <MainCardSwiper data={props.postPictureEntityList}></MainCardSwiper> : <BasicImageLoading></BasicImageLoading>}
+					{inView || isView ? <PostCardSwiper data={props.postPictureDTOList}></PostCardSwiper> : <BasicImageLoading></BasicImageLoading>}
 
 					<div className="w-full mt-4 mb-6 break-words">
 						<div className="mb-3 text-xl font-bold">{props.postTitle}</div>
@@ -93,8 +93,8 @@ const MainCardA = (props: PropsType) => {
 					{inView || isView ? (
 						<div className="flex items-center justify-between text-slate-500">
 							<div className="flex space-x-4 md:space-x-8">
-								<MainCardCommentCnt postId={props.postId}></MainCardCommentCnt>
-								<MainCardLikeCnt postId={props.postId}></MainCardLikeCnt>
+								<PostCardCommentCnt postId={props.postId}></PostCardCommentCnt>
+								<PostCardLikeCnt postId={props.postId}></PostCardLikeCnt>
 							</div>
 						</div>
 					) : null}
@@ -106,4 +106,4 @@ const MainCardA = (props: PropsType) => {
 	)
 }
 
-export default MainCardA
+export default PostCardA

@@ -1,5 +1,5 @@
 import axios from '@api/index'
-import {PostType, SelCommentListType, UserType} from '@api/main'
+import {PostType, SelCommentListType, UserType} from '@api/post'
 
 export const selPostDetail = async ({ postId }: { postId: number }) => {
 	return await axios.get<PostType>(`/api/post/selPostDetail/${postId}`)

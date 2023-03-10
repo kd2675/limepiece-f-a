@@ -1,10 +1,10 @@
 import React from 'react'
-import { useSelPostCommentCntQuery } from '@query/main'
+import { useSelPostCommentCntQuery } from '@query/post'
 
 type PropsType = {
 	postId: number
 }
-const MainCardCommentCnt = (props: PropsType) => {
+const PostCardCommentCnt = (props: PropsType) => {
 	const selPostCommentCnt = useSelPostCommentCntQuery(props.postId)
 
 	return (
@@ -21,4 +21,4 @@ const MainCardCommentCnt = (props: PropsType) => {
 	)
 }
 
-export default MainCardCommentCnt
+export default PostCardCommentCnt

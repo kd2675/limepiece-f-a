@@ -4,21 +4,21 @@ import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '@redux/store/store'
 import { useQueryClient } from '@tanstack/react-query'
 import { motion } from 'framer-motion'
-import {useSelIsInsPostLikeQuery, useSelMainLikeCntQuery} from "@query/main";
-import {useInsPostLikeQuery} from "@query/main/mutate";
+import {useSelIsInsPostLikeQuery, useSelPostLikeCntQuery} from "@query/post";
+import {useInsPostLikeQuery} from "@query/post/mutate";
 
 type PropsType = {
 	postId: number
 }
 
-const MainCardLikeCnt = (props: PropsType) => {
+const PostCardLikeCnt = (props: PropsType) => {
 	let router = useRouter()
 	let dispatch = useDispatch()
 	const queryClient = useQueryClient()
 
 	const userId = useSelector((state: RootState) => state.auth.userInfo?.userId)
 
-	const selMainLikeCnt = useSelMainLikeCntQuery(props.postId)
+	const selMainLikeCnt = useSelPostLikeCntQuery(props.postId)
 	const selIsInsPostLike = useSelIsInsPostLikeQuery(props.postId, userId)
 
 	const insPostLike = useInsPostLikeQuery();
@@ -51,4 +51,4 @@ const MainCardLikeCnt = (props: PropsType) => {
 	)
 }
 
-export default MainCardLikeCnt
+export default PostCardLikeCnt

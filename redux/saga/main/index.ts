@@ -1,7 +1,7 @@
 import { call, getContext, put, takeLeading } from '@redux-saga/core/effects'
 import { PayloadAction } from '@reduxjs/toolkit'
 import { mainActions } from '@redux/reducers/main'
-import { delPost, DelPostType, insPost, insPostLike, InsPostType } from '@api/main'
+import { delPost, DelPostType, insPost, insPostLike, InsPostType } from '@api/post'
 import { alertActions } from '@redux/reducers/alert'
 import { NextRouter } from 'next/router'
 import {QueryClient} from "@tanstack/query-core";

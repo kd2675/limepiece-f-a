@@ -2,13 +2,13 @@ import React, {useEffect, useState} from 'react';
 import {useRouter} from "next/router";
 import {useDispatch} from "react-redux";
 import {useInView} from "react-intersection-observer";
-import {PostType} from "@api/main";
-import MainCardSwiper from "@component/modul/main/MainCardSwiper";
+import {PostType} from "@api/post";
+import PostCardSwiper from "@component/modul/post/PostCardSwiper";
 import BasicImageLoading from "@component/modul/common/BasicImageLoading";
 
 type PropsType = PostType
 
-const MainCardB = (props: PropsType) => {
+const PostCardB = (props: PropsType) => {
     let router = useRouter()
     let dispatch = useDispatch()
     const [isView, setIsView] = useState<boolean>(false)
@@ -24,8 +24,8 @@ const MainCardB = (props: PropsType) => {
         <>
             <div ref={ref} className="flex flex-col border rounded-lg bg-white">
                 <div className="grid grid-cols-1 sm:grid-cols-2">
-                    {props.postPictureEntityList.length > 0 && <div className="border-b sm:border-b-0 items-center p-8 sm:px-4 sm:h-full sm:justify-center">
-                        {inView || isView ? <MainCardSwiper data={props.postPictureEntityList}></MainCardSwiper> : <BasicImageLoading></BasicImageLoading>}
+                    {props.postPictureDTOList.length > 0 && <div className="border-b sm:border-b-0 items-center p-8 sm:px-4 sm:h-full sm:justify-center">
+                        {inView || isView ? <PostCardSwiper data={props.postPictureDTOList}></PostCardSwiper> : <BasicImageLoading></BasicImageLoading>}
                     </div>}
 
                     <div className="flex flex-col sm:border-l col-span-1">
@@ -112,4 +112,4 @@ const MainCardB = (props: PropsType) => {
     );
 };
 
-export default MainCardB;
+export default PostCardB;

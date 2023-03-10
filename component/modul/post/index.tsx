@@ -3,11 +3,11 @@ import { useRouter } from 'next/router'
 import BasicLayout from '@component/modul/common/BasicLayout'
 import {useDispatch} from "react-redux";
 import {useInView} from "react-intersection-observer";
-import {useSelMainInfiniteQuery} from "@query/main";
+import {useSelPostListInfiniteQuery} from "@query/post";
 import {useSelSiteVisitCntQuery} from "@query/site";
-import MainPostInsCard from "@component/modul/main/MainPostInsCard";
-import MainPplCard from "@component/modul/main/MainPplCard";
-import MainCardA from "@component/modul/main/MainCardA";
+import PostPostInsCard from "@component/modul/post/PostPostInsCard";
+import PostPplCard from "@component/modul/post/PostPplCard";
+import PostCardA from "@component/modul/post/PostCardA";
 
 const Index = () => {
 	let router = useRouter()
@@ -16,7 +16,7 @@ const Index = () => {
 	const [cateSlct, setCateSlct] = useState(1)
 	const [ref, inView] = useInView()
 	//리스트 데이터
-	const { data, fetchNextPage, hasNextPage } = useSelMainInfiniteQuery(cateSlct)
+	const { data, fetchNextPage, hasNextPage } = useSelPostListInfiniteQuery(cateSlct)
 
 	const selSiteVisitCntQuery = useSelSiteVisitCntQuery()
 
@@ -36,8 +36,8 @@ const Index = () => {
 			<BasicLayout>
 				<div id="main-content" className="bg-gray-100 dark:bg-gray-500 h-full w-full relative">
 						<div className="xl:mx-96 lg:ml-96 px-4 h-[92vh] mt-16 box-border overflow-y-auto">
-							<MainPostInsCard></MainPostInsCard>
-							{selSiteVisitCntQuery ? <MainPplCard title={'오늘의 방문자 수'} content={String(selSiteVisitCntQuery.data)}></MainPplCard> : <></>}
+							<PostPostInsCard></PostPostInsCard>
+							{selSiteVisitCntQuery ? <PostPplCard title={'이번달의 방문자 수'} content={String(selSiteVisitCntQuery.data)}></PostPplCard> : <></>}
 
 							{data && (
 								<>
@@ -46,7 +46,7 @@ const Index = () => {
 											{v.data.map((s, index, array) => (
 												<div key={index}>
 													{/*<MainCard {...s}></MainCard>*/}
-													<MainCardA {...s}></MainCardA>
+													<PostCardA {...s}></PostCardA>
 													{/*<MainCardB {...s}></MainCardB>*/}
 													{/*<MainCardC {...s}></MainCardC>*/}
 												</div>

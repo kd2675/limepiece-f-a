@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react'
-import { PostType } from '@api/main'
+import { PostType } from '@api/post'
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
 import { useInView } from 'react-intersection-observer'
-import MainCardSwiper from '@component/modul/main/MainCardSwiper'
+import PostCardSwiper from '@component/modul/post/PostCardSwiper'
 import BasicImageLoading from '@component/modul/common/BasicImageLoading'
 
 type PropsType = PostType
 
-const MainCardC = (props: PropsType) => {
+const PostCardC = (props: PropsType) => {
 	let router = useRouter()
 	let dispatch = useDispatch()
 	const [isView, setIsView] = useState<boolean>(false)
@@ -24,9 +24,9 @@ const MainCardC = (props: PropsType) => {
 		<>
 			<div ref={ref} className="w-full  py-8 flex flex-row items-center justify-center mx-auto bg-[#FFFBFB] rounded-lg shadow-xl">
 				<div className="flex flex-col md:flex-row w-3/4 md:w-5/6 space-x-0 md:space-x-8">
-					{props.postPictureEntityList.length > 0 && (
+					{props.postPictureDTOList.length > 0 && (
 						<div className="w-full md:w-2/5   items-center justify-center">
-							{inView || isView ? <MainCardSwiper data={props.postPictureEntityList}></MainCardSwiper> : <BasicImageLoading></BasicImageLoading>}
+							{inView || isView ? <PostCardSwiper data={props.postPictureDTOList}></PostCardSwiper> : <BasicImageLoading></BasicImageLoading>}
 						</div>
 					)}
 					<div className="w-full  space-y-4 flex flex-col justify-center items-center">
@@ -59,4 +59,4 @@ const MainCardC = (props: PropsType) => {
 	)
 }
 
-export default MainCardC
+export default PostCardC

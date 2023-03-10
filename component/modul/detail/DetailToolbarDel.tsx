@@ -4,7 +4,7 @@ import { useRouter } from 'next/router'
 import { mainActions } from '@redux/reducers/main'
 import { RootState } from '@redux/store/store'
 import { useQueryClient } from '@tanstack/react-query'
-import {useDelPostQuery} from "@query/main/mutate";
+import {useDelPostQuery} from "@query/post/mutate";
 
 type PropsType = {
 	postId: number

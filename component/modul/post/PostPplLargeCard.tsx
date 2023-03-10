@@ -1,6 +1,6 @@
 import React from 'react';
 
-const MainPplLargeCard = () => {
+const PostPplLargeCard = () => {
     return (
         <>
             <div className="w-full my-4">
@@ -109,4 +109,4 @@ const MainPplLargeCard = () => {
     );
 };
 
-export default MainPplLargeCard;
+export default PostPplLargeCard;

@@ -1,21 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
-import MainCardSwiper from '@component/modul/main/MainCardSwiper'
+import PostCardSwiper from '@component/modul/post/PostCardSwiper'
 import { useInView } from 'react-intersection-observer'
-import { PostType } from '@api/main'
+import { PostType } from '@api/post'
 import BasicImageLoading from '@component/modul/common/BasicImageLoading'
 import { goDetailRoute } from '@link/index'
 import moment from 'moment'
-import MainCardLikeCnt from '@component/modul/main/MainCardLikeCnt'
+import PostCardLikeCnt from '@component/modul/post/PostCardLikeCnt'
 import BasicComment from '@component/modul/common/BasicComment'
-import MainCardRipple from '@component/modul/main/MainCardRipple'
+import PostCardRipple from '@component/modul/post/PostCardRipple'
 import { motion } from 'framer-motion'
 import BasicProfileLogo from '@component/modul/common/BasicProfileLogo'
 
 type PropsType = PostType
 
-const MainCard = (props: PropsType) => {
+const PostCard = (props: PropsType) => {
 	let router = useRouter()
 	let dispatch = useDispatch()
 	let goDetailPage = goDetailRoute()
@@ -114,4 +114,4 @@ const MainCard = (props: PropsType) => {
 	)
 }
 
-export default MainCard
+export default PostCard

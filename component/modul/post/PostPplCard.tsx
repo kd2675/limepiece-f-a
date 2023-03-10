@@ -3,7 +3,7 @@ type PropsType = {
 	title: string
 	content: string
 }
-const MainPplCard = (props:PropsType) => {
+const PostPplCard = (props:PropsType) => {
 	return (
 		<>
 			<div className="w-full mb-4">
@@ -23,4 +23,4 @@ const MainPplCard = (props:PropsType) => {
 	)
 }
 
-export default MainPplCard;
+export default PostPplCard;

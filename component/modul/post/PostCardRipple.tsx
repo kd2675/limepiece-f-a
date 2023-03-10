@@ -1,6 +1,6 @@
 import React from 'react';
 
-const MainCardRipple = () => {
+const PostCardRipple = () => {
     return (
         <>
             <div className={'ml-6'}>
@@ -15,4 +15,4 @@ const MainCardRipple = () => {
     );
 };
 
-export default MainCardRipple;
+export default PostCardRipple;

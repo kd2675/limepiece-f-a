@@ -1,10 +1,10 @@
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { delPost, DelPostType, insPost, insPostLike, InsPostType } from '@api/main'
+import { delPost, DelPostType, insPost, insPostLike, InsPostType } from '@api/post'
 import { alertActions } from '@redux/reducers/alert'
 import { insPostComment, InsPostCommentParamType } from '@api/detail'
-import {useInsPostQuery} from "@query/main/mutate";
+import {useInsPostQuery} from "@query/post/mutate";
 
 export const useInsCommentQuery = () => {
 	let router = useRouter()

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { useRouter } from 'next/router'
-import Main from '@component/modul/main'
+import Post from '@component/modul/post'
 import {useInsSiteVisit} from "@query/site/mutate";
 
 const Index = () => {
@@ -14,7 +14,7 @@ const Index = () => {
 
 	return (
 		<>
-			<Main></Main>
+			<Post></Post>
 		</>
 	)
 }
