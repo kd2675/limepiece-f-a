@@ -60,12 +60,12 @@ const Index = () => {
 	useEffect(() => {
 		if (data) {
 			methods.setValue('postId', Number(router.query['postId']))
-			methods.setValue('categoryPost', data.categoryPostEntityCategoryContent)
+			methods.setValue('categoryPost', data.categoryPostDTOList)
 			methods.setValue('postTitle', data.postTitle)
 			methods.setValue('postContent', data.postContent)
 			methods.setValue('postShort', data.postShort)
 			// methods.setValue('postPicture', Array.from(data.postPictureEntityList))
-			data.postPictureEntityList.map((s, i, a) => {
+			data.postPictureDTOList.map((s, i, a) => {
 				let values = methods.getValues('postPicture')
 				if (values) {
 					methods.setValue('postPicture', [...values, s])

@@ -19,7 +19,7 @@ const Index = () => {
 			<BasicLayout>
 				{data && (
 					<div className="bg-gray-50 dark:bg-gray-500 h-full w-full relative xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
-						<DetailToolbar postId={data.postId} userId={data.userEntity.userId}></DetailToolbar>
+						<DetailToolbar postId={data.postId} userId={data.userDTO.userId}></DetailToolbar>
 						<div className="mx-auto bg-white p-5 mt-16 rounded-lg">
 							<div className={'flex'}>
 								<div className="relative w-12 h-12  bg-gray-100 rounded-full dark:bg-gray-600 mb-4">
@@ -30,7 +30,7 @@ const Index = () => {
 									</div>
 								</div>
 								<div className={'ml-4'}>
-									<span className="font-extrabold text-xl">{data.userEntity.userNick}</span>
+									<span className="font-extrabold text-xl">{data.userDTO.userNick}</span>
 									<br />
 									<span className={'text-sm'}>{moment(data.createDate, 'YYYY-MM-DD HH:mm:ss').format(`YYYY/MM/DD|HH:mm:ss`).toString()}</span>
 								</div>
