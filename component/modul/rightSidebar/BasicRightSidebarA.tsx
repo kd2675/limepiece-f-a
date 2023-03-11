@@ -27,7 +27,7 @@ const BasicRightSidebarA = (props:PropsType) => {
 							</li>
 							<li className="flex border-b py-2">
 								<span className="font-bold w-24">Point:</span>
-								<span className="text-gray-700">{props.userWalletEntity.userWalletPoint}</span>
+								<span className="text-gray-700">{props.userWalletEntityPoint}</span>
 							</li>
 						</ul>
 						<BasicShowMoreBtn showMoreOnClick={showMoreOnClick}></BasicShowMoreBtn>

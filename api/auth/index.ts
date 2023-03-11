@@ -50,8 +50,7 @@ export type UserInfoType = {
 	userNick: string
 	userIp: string
 	userBlock: string
-	userWalletEntity: UserWalletType
-	userAuthRole: []
+	userWalletEntityPoint: number
 }
 
 export type UserWalletType = {
