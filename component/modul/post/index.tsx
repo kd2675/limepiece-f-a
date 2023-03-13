@@ -34,8 +34,8 @@ const Index = () => {
 	return (
 		<>
 			<BasicLayout>
-				<div id="main-content" className="bg-gray-100 dark:bg-gray-500 h-full w-full relative">
-						<div className="xl:mx-96 lg:ml-96 px-4 h-[92vh] mt-16 box-border overflow-y-auto">
+				<div id="main-content" className="bg-gray-100 dark:bg-gray-500 h-full w-full relative  overflow-y-auto ">
+						<div className="xl:mx-96 lg:ml-96 px-4 h-[92vh] mt-16 box-border ">
 							<PostPostInsCard></PostPostInsCard>
 							{selSiteVisitCntQuery ? <PostPplCard title={'이번달의 방문자 수'} content={String(selSiteVisitCntQuery.data)}></PostPplCard> : <></>}
 
