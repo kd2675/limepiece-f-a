@@ -20,7 +20,7 @@ export const usePostCommentInfinityQuery = (postId:number) => {
 		['selPostComment', postId],
 		async ({ pageParam = 0 }) => {
 			const res = await selPostComment({ postId: postId, pageNo: pageParam, pagePerCnt: 10 })
-			console.log('postSelect : ', res)
+			console.log('selPostComment : ', res)
 			return {
 				data: [...res.data],
 				pageNo: pageParam,
