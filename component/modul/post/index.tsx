@@ -40,7 +40,7 @@ const Index = () => {
 							{selSiteVisitCntQuery ? <PostPplCard title={'이번달의 방문자 수'} content={String(selSiteVisitCntQuery.data)}></PostPplCard> : <></>}
 
 							{data && (
-								<>
+								<div className={'relative'}>
 									{data?.pages.map((v, index, array) => (
 										<div key={index}>
 											{v.data.map((s, index, array) => (
@@ -53,10 +53,9 @@ const Index = () => {
 											))}
 										</div>
 									))}
-									<div className={'mb-20'}></div>
 									{/*인피니티 스크롤 옵저버*/}
 									<div ref={ref} style={{ position: 'absolute', bottom: '100px' }}></div>
-								</>
+								</div>
 							)}
 							{/*<MainPplCard></MainPplCard>*/}
 							{/*<MainPplLargeCard></MainPplLargeCard>*/}

@@ -12,7 +12,7 @@ type PropsType = {
 const BasicLayout = (props:PropsType) => {
     return (
         <>
-            <motion.div className={'overflow-hidden'}>
+            <div className={'overflow-hidden'}>
                 <BasicHeader></BasicHeader>
                 <LeftSidebar></LeftSidebar>
                 <RightSidebar></RightSidebar>
@@ -20,7 +20,7 @@ const BasicLayout = (props:PropsType) => {
                     {props.children}
                 </motion.div>
                 {/*<BasicFooter></BasicFooter>*/}
-            </motion.div>
+            </div>
         </>
     );
 };
