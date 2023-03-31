@@ -1,7 +1,7 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
-import BasicLayout from '@component/modul/common/BasicLayout'
+import BasicLayout from '@component/modul/common/layout/BasicLayout'
 import { FormProvider, SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form'
 import PostInsCateInput from '@component/modul/postIns/PostInsCateInput'
 import PostInsTitleInput from '@component/modul/postIns/PostInsTitleInput'

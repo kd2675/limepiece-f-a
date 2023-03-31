@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
-import BasicLayout from '@component/modul/common/BasicLayout'
+import BasicLayout from '@component/modul/common/layout/BasicLayout'
 import { useUpdPostQuery } from '@query/post/mutate'
 import { FormProvider, SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form'
 import { PostUpdRegisterSchema, PostUpdRegisterSchemaType } from '@schema/postUpd'

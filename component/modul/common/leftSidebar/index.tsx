@@ -6,7 +6,7 @@ import ModalBg from '@component/modul/common/ModalBg'
 import { AnimatePresence, motion } from 'framer-motion'
 import { mainActions } from '@redux/reducers/main'
 import { basicLeftSidebarAnim } from '@motion/BasicAnim'
-import BasicLeftSidebar from "@component/modul/leftSidebar/BasicLeftSidebar";
+import BasicLeftSidebar from "@component/modul/common/leftSidebar/BasicLeftSidebar";
 
 const Index = () => {
 	const dispatch = useDispatch()

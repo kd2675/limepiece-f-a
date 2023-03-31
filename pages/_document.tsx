@@ -1,5 +1,5 @@
 import { Html, Head, Main, NextScript } from 'next/document'
-import BasicHeader from "@component/modul/header/BasicHeader";
+import BasicHeader from "@component/modul/common/header/BasicHeader";
 import React from "react";
 
 export default function Document() {

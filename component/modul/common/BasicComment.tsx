@@ -22,7 +22,7 @@ const BasicComment = (props: PropsType) => {
 				<div className="media-body">
 					<div>
 						<a className="inline-block text-base font-bold mr-2" href="#">
-							{props.userEntity.userNick}
+							{props.userDTO.userNick}
 						</a>
 						{/*{moment(props.createDate, 'YYYY-MM-DD HH:mm:ss').format("ddd YYYY MM DD HH:MM:ss")}*/}
 						{m < 60 ? m + ' minute' : 'long'} ago

@@ -34,12 +34,6 @@ function App({ Component, pageProps }: AppProps) {
 	const router = useRouter()
 	const isToken = store.getState().auth.isToken
 
-	const insSiteVisit = useInsSiteVisit();
-
-	useEffect(()=>{
-		insSiteVisit.mutate()
-	}, [])
-
 	useEffect(() => {
 		if (router.pathname == "/404") {
 			return;

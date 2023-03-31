@@ -23,5 +23,5 @@ export type PostCommentType = {
 	postCommentContent: string
 	createDate: string
 	updateDate: string
-	userEntity: UserType
+	userDTO: UserType
 }

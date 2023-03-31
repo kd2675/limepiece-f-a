@@ -1,7 +1,7 @@
 import React from 'react'
 import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
-import BasicLayout from '@component/modul/common/BasicLayout'
+import BasicLayout from '@component/modul/common/layout/BasicLayout'
 import { usePostDetailQuery } from '@query/detail'
 import DetailToolbar from '@component/modul/detail/DetailToolbar'
 import moment from 'moment/moment'

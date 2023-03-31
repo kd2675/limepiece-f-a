@@ -55,6 +55,7 @@ export type CategoryPostType = {
 	categoryPostId: number
 	postId: number
 	categoryId: number
+	categoryContent: string
 }
 
 export type CategoryType = {

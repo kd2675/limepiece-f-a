@@ -5,7 +5,7 @@ import { RootState } from '@redux/store/store'
 import { useRouter } from 'next/router'
 import { mainActions } from '@redux/reducers/main'
 import ModalBg from '@component/modul/common/ModalBg'
-import BasicRightSidebar from "@component/modul/rightSidebar/BasicRightSidebar";
+import BasicRightSidebar from "@component/modul/common/rightSidebar/BasicRightSidebar";
 import {basicRightSidebarAnim} from "@motion/BasicAnim";
 
 const Index = () => {

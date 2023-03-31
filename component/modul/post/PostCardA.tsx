@@ -74,9 +74,9 @@ const PostCardA = (props: PropsType) => {
 							</div>
 							<div className={'flex-auto flex justify-end'}>
 								<button className="rounded-2xl border bg-neutral-100 px-3 py-1 ml-12 text-xs font-semibold">
-									{/*{props.categoryPostEntity.map((v, i, a) => {*/}
-									{/*	return <div key={v.categoryPostId}>@{v.categoryEntity.categoryContent}</div>*/}
-									{/*})}*/}
+									{props.categoryPostDTOList.map((v, i, a) => {
+										return <div key={v.categoryPostId}>#{v.categoryContent}</div>
+									})}
 								</button>
 							</div>
 						</div>

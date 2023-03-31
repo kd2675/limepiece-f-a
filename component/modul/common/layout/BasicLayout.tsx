@@ -1,10 +1,10 @@
 import React from 'react';
-import BasicHeader from "@component/modul/header/BasicHeader";
+import BasicHeader from "@component/modul/common/header/BasicHeader";
 import {basicAnim} from "@motion/BasicAnim";
 import {motion} from "framer-motion";
-import LeftSidebar from "@component/modul/leftSidebar";
-import RightSidebar from "@component/modul/rightSidebar";
-import BasicFooter from "@component/modul/footer/BasicFooter";
+import LeftSidebar from "@component/modul/common/leftSidebar";
+import RightSidebar from "@component/modul/common/rightSidebar";
+import BasicFooter from "@component/modul/common/footer/BasicFooter";
 
 type PropsType = {
     children: React.ReactNode
