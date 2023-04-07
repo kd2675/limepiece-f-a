@@ -17,7 +17,7 @@ export const useInsCommentQuery = () => {
 		},
 		{
 			onSuccess: () => {
-				queryClient.invalidateQueries({ queryKey: ['postDetail'] })
+				queryClient.invalidateQueries({ queryKey: ['selPostComment'] })
 			},
 			onError: (error) => {
 				dispatch(alertActions.addAlert({ msg: '서버 응답 실패' }))

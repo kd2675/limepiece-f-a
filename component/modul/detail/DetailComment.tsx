@@ -26,15 +26,19 @@ const DetailComment = (props: PropsType) => {
 		<>
 			{data && (
 				<>
-					{data?.pages.map((v, index, array) => (
-						<div key={index}>
-							{v.data.map((s, index, array) => (
+					<div className="w-full rounded-xl border border-gray-200 bg-white py-4 px-2 shadow-md shadow-gray-100">
+						<div className="flex items-center justify-between px-2 text-base font-medium text-gray-700">
+							{data?.pages.map((v, index, array) => (
 								<div key={index}>
-									<BasicComment {...s}></BasicComment>
+									{v.data.map((s, index, array) => (
+										<div key={index}>
+											<BasicComment {...s}></BasicComment>
+										</div>
+									))}
 								</div>
 							))}
 						</div>
-					))}
+					</div>
 					<div className={'mb-20'}></div>
 					{/*인피니티 스크롤 옵저버*/}
 					<div ref={ref} style={{ position: 'absolute', bottom: '100px' }}></div>

@@ -24,6 +24,7 @@ const BasicHeader = () => {
 
 	const headerLogoOnClick = () => {
 		goMainPage({ type: 'push' })
+		router.reload();
 	}
 
 	return (

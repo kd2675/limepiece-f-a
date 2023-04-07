@@ -71,7 +71,7 @@ function* logoutSaga() {
 		yield call(logoutV1)
 		yield put(authActions.setIsToken('n'))
 		yield put(authActions.setUserInfo(null))
-
+		yield router.push('/')
 		console.log('logoutSaga')
 	} catch (err) {
 		yield router.reload()
