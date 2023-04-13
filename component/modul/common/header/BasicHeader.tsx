@@ -14,12 +14,12 @@ const BasicHeader = () => {
 
 	const leftSidebarToggleOnClick = () => {
 		dispatch(mainActions.isLeftSidebar('y'))
-		router.push({ pathname: router.pathname, query: { ...router.query, leftSidebar: '1' } })
+		router.push({ pathname: router.pathname, query: { ...router.query, leftSidebar: '1' }}, undefined, { shallow: true })
 	}
 
 	const rightSidebarToggleOnClick = () => {
 		dispatch(mainActions.isRightSidebar('y'))
-		router.push({ pathname: router.pathname, query: { ...router.query, rightSidebar: '1' } })
+		router.push({ pathname: router.pathname, query: { ...router.query, rightSidebar: '1' }}, undefined, { shallow: true })
 	}
 
 	const headerLogoOnClick = () => {

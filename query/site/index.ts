@@ -7,7 +7,8 @@ export const useSelSiteVisitCntQuery = () => {
         ['siteVisitCnt'],
         async () => {
             const res = await selSiteVisitCnt();
-            return res.data
+            console.log("res : ", res);
+            return res.data.data
         },
     )
 }

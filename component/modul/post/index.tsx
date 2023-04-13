@@ -1,13 +1,13 @@
-import React, {useEffect, useState} from 'react'
+import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import BasicLayout from '@component/modul/common/layout/BasicLayout'
-import {useDispatch} from "react-redux";
-import {useInView} from "react-intersection-observer";
-import {useSelPostListInfiniteQuery} from "@query/post";
-import {useSelSiteVisitCntQuery} from "@query/site";
-import PostPostInsCard from "@component/modul/post/PostPostInsCard";
-import PostPplCard from "@component/modul/post/PostPplCard";
-import PostCardA from "@component/modul/post/PostCardA";
+import { useDispatch } from 'react-redux'
+import { useInView } from 'react-intersection-observer'
+import { useSelPostListInfiniteQuery } from '@query/post'
+import { useSelSiteVisitCntQuery } from '@query/site'
+import PostPostInsCard from '@component/modul/post/PostPostInsCard'
+import PostPplCard from '@component/modul/post/PostPplCard'
+import PostCardA from '@component/modul/post/PostCardA'
 
 const Index = () => {
 	let router = useRouter()
@@ -35,31 +35,31 @@ const Index = () => {
 		<>
 			<BasicLayout>
 				<div id="main-content" className="bg-gray-100 dark:bg-gray-500 h-full w-full relative">
-						<div className="xl:mx-96 lg:ml-96 px-4 mt-16 box-border">
-							<PostPostInsCard></PostPostInsCard>
-							{selSiteVisitCntQuery ? <PostPplCard title={'이번달의 방문자 수'} content={String(selSiteVisitCntQuery.data)}></PostPplCard> : <></>}
+					<div className="xl:mx-96 lg:ml-96 px-4 mt-16 box-border">
+						<PostPostInsCard></PostPostInsCard>
+						{selSiteVisitCntQuery ? <PostPplCard title={'이번달의 방문자 수'} content={String(selSiteVisitCntQuery.data)}></PostPplCard> : <></>}
 
-							{data && (
-								<div className={'relative'}>
-									{data?.pages.map((v, index, array) => (
-										<div key={index}>
-											{v.data.map((s, index, array) => (
-												<div key={index}>
-													{/*<MainCard {...s}></MainCard>*/}
-													<PostCardA {...s}></PostCardA>
-													{/*<MainCardB {...s}></MainCardB>*/}
-													{/*<MainCardC {...s}></MainCardC>*/}
-												</div>
-											))}
-										</div>
-									))}
-									{/*인피니티 스크롤 옵저버*/}
-									<div ref={ref} style={{ position: 'absolute', bottom: '100px' }}></div>
-								</div>
-							)}
-							{/*<MainPplCard></MainPplCard>*/}
-							{/*<MainPplLargeCard></MainPplLargeCard>*/}
-						</div>
+						{data && (
+							<div className={'relative'}>
+								{data?.pages.map((v, index, array) => (
+									<div key={index}>
+										{v.data.map((s, index, array) => (
+											<div key={index}>
+												{/*<MainCard {...s}></MainCard>*/}
+												<PostCardA {...s}></PostCardA>
+												{/*<MainCardB {...s}></MainCardB>*/}
+												{/*<MainCardC {...s}></MainCardC>*/}
+											</div>
+										))}
+									</div>
+								))}
+								{/*인피니티 스크롤 옵저버*/}
+								<div ref={ref} style={{ position: 'absolute', bottom: '100px' }}></div>
+							</div>
+						)}
+						{/*<MainPplCard></MainPplCard>*/}
+						{/*<MainPplLargeCard></MainPplLargeCard>*/}
+					</div>
 				</div>
 			</BasicLayout>
 		</>
