@@ -22,6 +22,6 @@ RUN npm i -y
 
 COPY . .
 
-ENV	USE_PROFILE dev
+ENV	USE_PROFILE "dev"
 
 CMD [ "npm", "run", "$USE_PROFILE"]
