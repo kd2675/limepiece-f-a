@@ -13,7 +13,7 @@ const nextConfig = {
   serverRuntimeConfig: { // Will only be available on the server side
     rootDir: path.join(__dirname, './'),
     hostname: 'localhost',
-    PORT: 8801,
+    PORT: process.env.NEXT_PUBLIC_SERVER_PORT,
     HTTP: 'http'
   },
   publicRuntimeConfig: { // Will be available on both server and client
@@ -36,6 +36,12 @@ const nextConfig = {
         protocol: 'http',
         hostname:  'limepiece.com',
         port: '8803',
+        pathname: '/api/image/show/**',
+      },
+      {
+        protocol: 'http',
+        hostname:  'limepiece.com',
+        port: '8903',
         pathname: '/api/image/show/**',
       },
     ],
