@@ -24,4 +24,4 @@ COPY . .
 
 ENV	USE_PROFILE "dev"
 
-CMD [ "npm", "run", "$USE_PROFILE"]
+CMD ["sh", "-c", "npm run $USE_PROFILE"]
