@@ -1,7 +1,7 @@
 import axios, {axiosFile} from "@api/index";
 
 export const imageUpload = async (formData: any) => {
-    return await axiosFile.post<ImageReturnType>('/api/image/upload', formData, {
+    return await axiosFile.post<ImageReturnType>('/image/upload', formData, {
         headers: {
             'Content-Type': 'multipart/form-data',
             // 'Authorization': `Bearer ${getToken()}`,

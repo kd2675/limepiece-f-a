@@ -2,15 +2,15 @@ import axios from '@api/index'
 import {PostType, SelCommentListType, UserType} from '@api/post'
 
 export const selPostDetail = async ({ postId }: { postId: number }) => {
-	return await axios.get<PostType>(`/api/post/selPostDetail/${postId}`)
+	return await axios.get<PostType>(`/post/selPostDetail/${postId}`)
 }
 
 export const selPostComment = async ({ postId, pageNo, pagePerCnt }: SelCommentListType) => {
-	return await axios.get<PostCommentType[]>(`/api/post/selPostComment/${postId}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`);
+	return await axios.get<PostCommentType[]>(`/post/selPostComment/${postId}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`);
 }
 
 export const insPostComment = async (data: InsPostCommentParamType) => {
-	return await axios.post<void>(`/api/post/ctf/insPostComment`, data)
+	return await axios.post<void>(`/post/ctf/insPostComment`, data)
 }
 
 export type InsPostCommentParamType = {
