@@ -48,16 +48,6 @@ function App({ Component, ...pageProps }: AppProps) {
 		}
 	}, [router.pathname])
 
-	useDidMountEffect(() => {
-		if (router.pathname.startsWith('/ctf') || router.pathname.includes('/ctf')) {
-			console.log(isToken)
-			if (!isToken || isToken == 'n') {
-				router.replace('/login')
-				store.dispatch(alertActions.addAlert({ msg: '로그인이 필요합니다', type: 'danger' }))
-			}
-		}
-	}, [router, isToken])
-
 	//스크롤 유지
 	// useEffect(() => {
 	// 	window.history.scrollRestoration = 'auto'
