@@ -21,7 +21,7 @@ export const axiosFile = axiosLib.create({
 	// 	'Autholrization': useSelector((state: RootState) => state.auth.token)
 	// },
 	// ? ( location?.origin.indexOf("yeoboya.com") > -1 ? location?.origin : process.env.API_SERVER_URL )
-	// : process.env.API_SERVER_URL,
+	// : process.env.API_SERVER_URL,z
 	// adapter: cacheAdapterEnhancer(axiosLib.defaults.adapter, { enabledByDefault: false }),
 	// withCredentials: true,
 })
