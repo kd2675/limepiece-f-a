@@ -24,4 +24,4 @@ COPY . .
 
 ENV	USE_PROFILE dev
 
-CMD pm2-runtime 'npm run $USE_PROFILE'
+CMD ["/bin/sh", "-c", "pm2-runtime 'npm run $USE_PROFILE'"]
