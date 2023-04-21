@@ -1,10 +1,10 @@
 import React from 'react';
-import SingUp from "@component/modul/signUp";
+import Join from "component/modul/join";
 
 const Index = () => {
     return (
         <>
-            <SingUp></SingUp>
+            <Join></Join>
         </>
     );
 };

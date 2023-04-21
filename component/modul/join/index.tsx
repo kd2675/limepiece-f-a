@@ -10,12 +10,12 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { authActions } from '@redux/reducers/auth'
 import { alertActions } from '@redux/reducers/alert'
 import { signUpActions } from '@redux/reducers/signUp'
-import SignUpEmailInput from '@component/modul/signUp/SignUpEmailInput'
-import SignUpPwdInput from '@component/modul/signUp/SignUpPwdInput'
-import SignUpPwdCheckInput from '@component/modul/signUp/SignUpPwdCheckInput'
-import SignUpNameInput from '@component/modul/signUp/SignUpNameInput'
-import SignUpPhoneInput from '@component/modul/signUp/SignUpPhoneInput'
-import SignUpNickInput from '@component/modul/signUp/SignUpNickInput'
+import SignUpEmailInput from '@component/modul/join/SignUpEmailInput'
+import SignUpPwdInput from '@component/modul/join/SignUpPwdInput'
+import SignUpPwdCheckInput from '@component/modul/join/SignUpPwdCheckInput'
+import SignUpNameInput from '@component/modul/join/SignUpNameInput'
+import SignUpPhoneInput from '@component/modul/join/SignUpPhoneInput'
+import SignUpNickInput from '@component/modul/join/SignUpNickInput'
 
 const Index = () => {
 	const dispatch = useDispatch()
