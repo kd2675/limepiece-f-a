@@ -5,7 +5,7 @@ const cookieParser = require('cookie-parser')
 const os = require("os");
 const {PORT, HTTP} = serverRuntimeConfig;
 const hostname = process.env.host;
-const port = 8801
+const port = process.env.NEXT_PUBLIC_SERVER_PORT
 
 const {isLocal, isDev, isProd, ENV} = publicRuntimeConfig;
 const app = next({dev: !isProd, hostname, port});
