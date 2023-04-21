@@ -24,4 +24,4 @@ COPY . .
 
 ENV	USE_PROFILE dev
 
-CMD ["/bin/sh", "-c", "pm2-runtime 'npm run $USE_PROFILE'"]
+CMD ["sh", "-c", "nginx && pm2-runtime start ecosystem.config.js --env $USE_PROFILE"]
