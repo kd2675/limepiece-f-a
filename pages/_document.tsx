@@ -5,9 +5,9 @@ export default function Document() {
   return (
     <Html lang="ko">
       <Head>
+          <base href="/"/>
           <meta charSet="utf-8" />
           <meta name="google" content="notranslate"/>
-
       </Head>
       <body>
 
