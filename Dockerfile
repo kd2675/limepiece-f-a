@@ -20,8 +20,10 @@ COPY package*.json ./
 
 RUN npm i -y
 
+RUN npm i pm2 -g
+
 COPY . .
 
 ENV	USE_PROFILE dev
 
-CMD ["sh", "-c", "nginx && pm2-runtime start ecosystem.config.js --env $USE_PROFILE"]
+CMD ["sh", "-c", "pm2-runtime", "npm run $USE_PROFILE"]
