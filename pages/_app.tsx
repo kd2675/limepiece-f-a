@@ -20,7 +20,7 @@ import {useEffect, useState} from 'react'
 import {QueryClient} from '@tanstack/query-core'
 import process from 'process'
 import {ReactQueryDevtools} from '@tanstack/react-query-devtools'
-import {useRouter} from 'next/router'
+import {NextRouter, Router, useRouter} from 'next/router'
 import {authActions} from '@redux/reducers/auth'
 import {alertActions} from '@redux/reducers/alert'
 import Head from 'next/head'
@@ -44,6 +44,10 @@ function App({ Component, ...pageProps }: AppProps) {
 			console.log('app tokenRefresh')
 		}
 	}, [router.pathname])
+
+	useEffect(()=>{
+		pageAuthCheck(store, router);
+	}, [])
 
 	//스크롤 유지
 	// useEffect(() => {
@@ -98,70 +102,33 @@ function App({ Component, ...pageProps }: AppProps) {
 	)
 }
 
-App.getInitialProps = wrapper2.getInitialPageProps((store) => async (context: any) => {
-	const { ctx, Component } = context
-	let dev = null
-	let pageProps = {
-		store: {},
-	}
-
-	const pathname = ctx.pathname
-	const { req, res } = ctx
-
-	await redirectUrl(store, ctx)
-
-	if (Component.getInitialProps) {
-		let initProps = await Component.getInitialProps(ctx)
-		pageProps = { ...initProps, store: store }
-	} else {
-		pageProps = { ...pageProps, store }
-	}
-	return {
-		pageProps: {
-			...pageProps,
-			pathname: ctx.pathname,
-			dev: dev,
-		},
-	}
-})
-
-export default App
-const redirectUrl = async (store: ToolkitStore, ctx: any) => {
-	const pathname = ctx.pathname
+const pageAuthCheck = (store: ToolkitStore, router: NextRouter) => {
 	const member = store.getState().auth.userInfo
-	const urlCheck = (member: UserInfoType, pathname: string): { redirectPathname: string } => {
-		// 로그인 예외 리스트
-		const LOGIN_EXCEPTED_LIST = ['/', '/join', '/login', '/postIns', '/postUpd', '/detail']
-		// 로그인 되어있을때 들어가면 안되는 페이지 리스트
-		const TURN_OVER_LIST = ['/join', '/login']
+	const pathName = router.pathname
 
-		const isLoginExcepted = LOGIN_EXCEPTED_LIST.includes(pathname)
-		const isTurnOver = TURN_OVER_LIST.includes(pathname)
-
-		// 로그인 체크
-		if (member && member?.userBlock == 'n') {
-			return {
-				redirectPathname: isTurnOver ? '/' : '',
-			}
-		}
-
-		return {
-			redirectPathname: isLoginExcepted ? '' : '/',
-		}
-	}
-
-	const checkResult = urlCheck(member, pathname)
-	if (checkResult.redirectPathname) {
-		if (isServer()) {
-			ctx.res.writeHead(307, {
-				// Location: `https://${ctx.req.headers.host}${checkResult.redirectPathname}`,
-				Location: `http://${ctx.req.headers.host}${checkResult.redirectPathname}`,
-			})
-			ctx.res.end()
-		} else {
-			location.replace(checkResult.redirectPathname)
-		}
-		await store.dispatch(alertActions.addAlert({ msg: '로그인이 필요합니다.', type: 'danger' }))
-		await new Promise((resolve, reject) => {})
+	const check = urlCheck(member, pathName);
+	if (check.redirectPathname) {
+		router.push({pathname: check.redirectPathname}).then();
 	}
 }
+const urlCheck = (member: UserInfoType, pathname: string): { redirectPathname: string } => {
+	// 로그인 예외 리스트
+	const LOGIN_EXCEPTED_LIST = ['/', '/join', '/login', '/postIns', '/postUpd', '/detail']
+	// 로그인 되어있을때 들어가면 안되는 페이지 리스트
+	const TURN_OVER_LIST = ['/join', '/login']
+
+	const isLoginExcepted = LOGIN_EXCEPTED_LIST.includes(pathname)
+	const isTurnOver = TURN_OVER_LIST.includes(pathname)
+
+	// 로그인 체크
+	if (member && member?.userBlock == 'n') {
+		return {
+			redirectPathname: isTurnOver ? '/' : '',
+		}
+	}
+
+	return {
+		redirectPathname: isLoginExcepted ? '' : '/',
+	}
+}
+export default App
