@@ -6,7 +6,7 @@
 import { configureStore, Reducer, AnyAction, ThunkAction, Action, CombinedState, getDefaultMiddleware } from '@reduxjs/toolkit';
 import { HYDRATE, createWrapper } from 'next-redux-wrapper';
 import { combineReducers } from 'redux';
-import alert from '../reducers/alert/index';
+import alert from '@redux/reducers/alert/index';
 import {Alert} from "@redux/types/alertType";
 import signUp, {SignUpReducerType} from "@redux/reducers/signUp";
 import main, {MainReducerType} from "@redux/reducers/main";

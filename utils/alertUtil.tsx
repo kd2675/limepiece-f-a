@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { Alert } from '../redux/types/alertType'
+import { Alert } from '@redux/types/alertType'
 import { SetStateAction, useEffect, useRef } from 'react'
-import { RootState } from '../redux/store/store'
+import { RootState } from '@redux/store/store'
 import { alertActions } from '@redux/reducers/alert/index'
 import AlertInfo from '@component/modul/common/alert/AlertInfo'
 import AlertDanger from '@component/modul/common/alert/AlertDanger'
@@ -9,7 +9,7 @@ import AlertSuc from '@component/modul/common/alert/AlertSuc'
 import AlertWarn from '@component/modul/common/alert/AlertWarn'
 import BasicAlert from '@component/modul/common/BasicAlert'
 import { motion, AnimatePresence } from 'framer-motion'
-import {basicAnim} from "../motion/BasicAnim";
+import {basicAnim} from "@motion/BasicAnim";
 
 
 const AlertUtil = () => {

@@ -27,6 +27,8 @@
       "@query/*": ["query/*"],
       "@motion/*": ["motion/*"],
       "@link/*": ["link/*"],
+      "@redux/*": ["redux/*"],
+      "@reducers/*": ["reducers/*"],
 
     }
   },

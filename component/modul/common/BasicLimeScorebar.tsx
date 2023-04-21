@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { infinityHideShowVariants, progressbarVariants } from '../../../motion/BasicVariants'
+import { infinityHideShowVariants, progressbarVariants } from '@motion/BasicVariants'
 
 type PropsType = {
 	list: string[]

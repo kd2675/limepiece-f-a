@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import Image from 'next/image'
 import BasicModal from '@component/modul/common/BasicModal'
-import usePortal from '../../../hook/usePortal'
+import usePortal from '@hooks/usePortal'
 
 const TestLoginForm = () => {
 	const testLoginPortal = usePortal()
