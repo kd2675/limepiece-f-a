@@ -13,27 +13,6 @@ const Index = () => {
 	const router = useRouter()
 
 	const isLeftSidebar = useSelector((state: RootState) => state.main.isLeftSidebar)
-	const isToken = useSelector((state: RootState) => state.auth.isToken)
-
-	const historyBackHandler = function () {
-		if (router.query?.leftSidebar) {
-			dispatch(mainActions.isLeftSidebar('n'))
-		}
-	}
-
-	useEffect(() => {
-		if (router.query?.leftSidebar) {
-			dispatch(mainActions.isLeftSidebar('y'))
-		}
-		router.events.on('routeChangeStart', historyBackHandler)
-		return () => {
-			router.events.off('routeChangeStart', historyBackHandler)
-		}
-	}, [router.query])
-
-	useEffect(() => {
-		console.log('BasicLeftSidebar mount')
-	}, [])
 
 	return (
 		<>

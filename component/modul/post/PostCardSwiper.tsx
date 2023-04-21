@@ -38,7 +38,7 @@ const PostCardSwiper = (props: PropsType) => {
 									{/*/>*/}
 									{isLoading && <div className="swiper-lazy-preloader swiper-lazy-preloader-white"></div>}
 									<Image
-										src={process.env.NEXT_PUBLIC_File_SERVER_URL + 'image/show/' + v.postPictureContent}
+										src={process.env.NEXT_PUBLIC_File_SERVER_URL + '/api/image/show/' + v.postPictureContent}
 										className="swiper-lazy"
 										alt={''}
 										fill={true}

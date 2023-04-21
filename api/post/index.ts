@@ -4,39 +4,39 @@ import { InsPostCommentParamType } from '@api/detail'
 import { PostUpdRegisterSchemaType } from '@schema/postUpd'
 
 export const selPostList = async ({ cateSlct, pageNo, pagePerCnt }: SelMainListType) => {
-	return await axios.get<PostType[]>(`/post/selPostList/${cateSlct}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`)
+	return await axios.get<PostType[]>(`/api/post/selPostList/${cateSlct}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`)
 }
 
 export const selPostPicture = async ({ postId }: { postId: number }) => {
-	return await axios.get(`/post/selPostPicture?postId=${postId}`)
+	return await axios.get(`/api/post/selPostPicture?postId=${postId}`)
 }
 
 export const selPostLikeCnt = async (postId: number) => {
-	return await axios.get<number>(`/post/selPostLikeCnt?postId=${postId}`)
+	return await axios.get<number>(`/api/post/selPostLikeCnt?postId=${postId}`)
 }
 
 export const selPostCommentCnt = async (postId: number) => {
-	return await axios.get<number>(`/post/selPostCommentCnt?postId=${postId}`)
+	return await axios.get<number>(`/api/post/selPostCommentCnt?postId=${postId}`)
 }
 
 export const selIsInsPostLike = async (postId: number) => {
-	return await axios.get<string>(`/post/ctf/selIsInsPostLike?postId=${postId}`)
+	return await axios.get<string>(`/api/post/ctf/selIsInsPostLike?postId=${postId}`)
 }
 
 export const insPost = async (data: InsPostType) => {
-	return await axios.post('/post/ctf/insPost', data)
+	return await axios.post('/api/post/ctf/insPost', data)
 }
 
 export const insPostLike = async (data: { postId: number }) => {
-	return await axios.post('/post/ctf/insPostLike', data)
+	return await axios.post('/api/post/ctf/insPostLike', data)
 }
 
 export const updPost = async (data: UpdPostType) => {
-	return await axios.post<void>(`/post/ctf/updPost`, data)
+	return await axios.post<void>(`/api/post/ctf/updPost`, data)
 }
 
 export const delPost = async (data: DelPostType) => {
-	return await axios.post('/post/ctf/delPost', data)
+	return await axios.post('/api/post/ctf/delPost', data)
 }
 
 export type PostType = {

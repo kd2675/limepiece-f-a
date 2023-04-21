@@ -35,7 +35,7 @@ const BasicRightSidebar = () => {
 	}
 
 	const closeOnClick = () => {
-		router.back()
+		dispatch(mainActions.isRightSidebar('n'))
 	}
 
 	return (

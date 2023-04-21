@@ -14,25 +14,25 @@ const Index = () => {
 
 	const isRightSidebar = useSelector((state: RootState) => state.main.isRightSidebar)
 
-	const historyBackHandler = function () {
-		if (router.query?.rightSidebar) {
-			dispatch(mainActions.isRightSidebar('n'))
-		}
-	}
-
-	useEffect(() => {
-		if (router.query?.rightSidebar) {
-			dispatch(mainActions.isRightSidebar('y'))
-		}
-		router.events.on('routeChangeStart', historyBackHandler)
-		return () => {
-			router.events.off('routeChangeStart', historyBackHandler)
-		}
-	}, [router.query])
-
-	useEffect(() => {
-		console.log('BasicRightSidebar mount')
-	}, [])
+	// const historyBackHandler = function () {
+	// 	if (router.query?.rightSidebar) {
+	// 		dispatch(mainActions.isRightSidebar('n'))
+	// 	}
+	// }
+	//
+	// useEffect(() => {
+	// 	if (router.query?.rightSidebar) {
+	// 		dispatch(mainActions.isRightSidebar('y'))
+	// 	}
+	// 	router.events.on('routeChangeStart', historyBackHandler)
+	// 	return () => {
+	// 		router.events.off('routeChangeStart', historyBackHandler)
+	// 	}
+	// }, [router.query])
+	//
+	// useEffect(() => {
+	// 	console.log('BasicRightSidebar mount')
+	// }, [])
 
 	return (
 		<>

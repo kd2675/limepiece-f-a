@@ -4,6 +4,7 @@ import {useDispatch, useSelector} from "react-redux";
 import {useRouter} from "next/router";
 import {goLoginRoute, goSignUpRoute} from "@link/index";
 import {RootState} from "@redux/store/store";
+import {mainActions} from "@redux/reducers/main";
 
 const BasicLeftSidebar = () => {
     const dispatch = useDispatch()
@@ -25,7 +26,7 @@ const BasicLeftSidebar = () => {
     }
 
     const closeOnClick = () => {
-        router.back()
+        dispatch(mainActions.isLeftSidebar('n'))
     }
 
     return (
