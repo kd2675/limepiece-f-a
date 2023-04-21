@@ -5,8 +5,8 @@
 	"scripts": {
 		"start": "env-cmd -f .env.local next build && env-cmd -f .env.local  node server.js",
 		"local": "env-cmd -f .env.local next build && env-cmd -f .env.local  node server.js",
-		"dev": "env-cmd -f .env.dev next build && env-cmd -f .env.dev pm2 start ecosystem.config.js",
-		"prod": "env-cmd -f .env.prod next build && env-cmd -f .env.prod pm2 start ecosystem.config.js",
+		"dev": "env-cmd -f .env.dev next build && env-cmd -f .env.dev pm2-runtime start ecosystem.config.js",
+		"prod": "env-cmd -f .env.prod next build && env-cmd -f .env.prod pm2-runtime start ecosystem.config.js",
 		"build": "next build",
 		"export": "next build && next export"
 	},
