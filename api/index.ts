@@ -1,8 +1,5 @@
 import axiosLib from 'axios'
-import { authActions } from '@redux/reducers/auth'
-import { logoutV1, tokenRefreshV1, TokenType } from "@api/auth";
-import {alertActions} from "@redux/reducers/alert";
-import {useDispatch} from "react-redux";
+import { tokenRefreshV1, TokenType } from '@api/auth'
 
 export const axios = axiosLib.create({
 	baseURL: `${process.env.NEXT_PUBLIC_API_SERVER_URL}`, // typeof location !== "undefined"
@@ -49,20 +46,20 @@ axios.interceptors.response.use(
 		}
 
 		if (error.response && error.response.status === 401) {
-			console.log('401error');
+			console.log('401error')
 
 			try {
-				const originalRequest = error.config;
+				const originalRequest = error.config
 				const { data }: { data: TokenType } = await tokenRefreshV1()
 				if (data.accessToken == null) {
 					// location.href = '/login'
 					return Promise.reject(error)
 				}
-				await setAuthorizationToken(data.accessToken);
-				originalRequest.headers['Authorization'] = `Bearer ${data.accessToken}`;
-				return await axios.request(originalRequest);
+				await setAuthorizationToken(data.accessToken)
+				originalRequest.headers.Authorization = `Bearer ${data.accessToken}`
+				return await axios.request(originalRequest)
 			} catch (error) {
-				console.log("401error error : ", error);
+				console.log('401error error : ', error)
 				return Promise.reject(error)
 			}
 		}
@@ -73,7 +70,7 @@ axios.interceptors.response.use(
 
 export const setAuthorizationToken = async (token: string) => {
 	console.log('setAuthorizationToken')
-	if (token) {
+	if (token && token !== '') {
 		axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
 	} else {
 		delete axios.defaults.headers.common['Authorization']

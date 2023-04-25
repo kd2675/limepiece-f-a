@@ -5,7 +5,7 @@ import BasicLayout from '@component/modul/common/layout/BasicLayout'
 import { usePostDetailQuery } from '@query/detail'
 import DetailToolbar from '@component/modul/detail/DetailToolbar'
 import moment from 'moment/moment'
-import DetailInput from '@component/modul/detail/DetailInput'
+import DetailCommentInput from '@component/modul/detail/DetailCommentInput'
 import DetailComment from '@component/modul/detail/DetailComment'
 
 const Index = () => {
@@ -18,19 +18,19 @@ const Index = () => {
 		<>
 			<BasicLayout>
 				{data && (
-					<div className="bg-gray-50 dark:bg-gray-500 h-full w-full relative xl:mx-96 lg:ml-96 lg:mr-0 mt-16">
+					<div className="relative mt-16 h-full w-full bg-gray-50 dark:bg-gray-500 lg:ml-96 lg:mr-0 xl:mx-96">
 						<DetailToolbar postId={data.postId} userId={data.userDTO.userId}></DetailToolbar>
-						<div className="mx-auto bg-white p-5 mt-16 rounded-lg">
+						<div className="mx-auto mt-16 rounded-lg bg-white p-5">
 							<div className={'flex'}>
-								<div className="relative w-12 h-12  bg-gray-100 rounded-full dark:bg-gray-600 mb-4">
-									<div className="relative w-12 h-12 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
-										<svg className="absolute w-14 h-14 text-gray-400 -left-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+								<div className="relative mb-4 h-12  w-12 rounded-full bg-gray-100 dark:bg-gray-600">
+									<div className="relative h-12 w-12 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-600">
+										<svg className="absolute -left-1 h-14 w-14 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
 											<path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd"></path>
 										</svg>
 									</div>
 								</div>
 								<div className={'ml-4'}>
-									<span className="font-extrabold text-xl">{data.userDTO.userNick}</span>
+									<span className="text-xl font-extrabold">{data.userDTO.userNick}</span>
 									<br />
 									<span className={'text-sm'}>{moment(data.createDate, 'YYYY-MM-DD HH:mm:ss').format(`YYYY/MM/DD|HH:mm:ss`).toString()}</span>
 								</div>
@@ -39,10 +39,9 @@ const Index = () => {
 							<hr></hr>
 
 							<div className="mt-4" dangerouslySetInnerHTML={{ __html: data.postContent }}></div>
-							<DetailInput postId={data.postId}></DetailInput>
-							<div className="pt-6">
-								<DetailComment postId={data.postId}></DetailComment>
-							</div>
+							<hr className="my-6 border-gray-200 dark:border-gray-700 sm:mx-auto lg:my-8" />
+							<DetailCommentInput postId={data.postId}></DetailCommentInput>
+							<DetailComment postId={data.postId}></DetailComment>
 						</div>
 					</div>
 				)}

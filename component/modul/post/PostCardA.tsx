@@ -42,7 +42,7 @@ const PostCardA = (props: PropsType) => {
 	return (
 		<>
 			<motion.article
-				className="flex-col items-center justify-center mb-4"
+				className="mb-4 flex-col items-center justify-center"
 				ref={ref}
 				key={props.postId}
 				variants={cardVariants}
@@ -63,7 +63,7 @@ const PostCardA = (props: PropsType) => {
 					rating={7}
 				></BasicLimeScorebar>
 
-				<div className="rounded-b-xl border p-5 shadow-md w-full bg-white">
+				<div className="w-full rounded-b-xl border bg-white p-5 shadow-md">
 					<div className="w-full items-center justify-between border-b pb-3">
 						<div className="flex items-center">
 							<div className={'flex-initial'}>
@@ -72,20 +72,20 @@ const PostCardA = (props: PropsType) => {
 							<div className={'flex-auto'}>
 								<div className="text-lg font-bold text-slate-700">{props.userDTO.userNick}</div>
 							</div>
-							<div className={'flex-auto flex justify-end'}>
-								<button className="rounded-2xl border bg-neutral-100 px-3 py-1 ml-12 text-xs font-semibold">
+							<div className={'flex flex-auto justify-end'}>
+								<button className="ml-12 rounded-2xl border bg-neutral-100 px-3 py-1 text-xs font-semibold">
 									{props.categoryPostDTOList.map((v, i, a) => {
 										return <div key={v.categoryPostId}>#{v.categoryContent}</div>
 									})}
 								</button>
 							</div>
 						</div>
-						<div className="mt-2 right-0 text-xs text-neutral-500">{moment(props.createDate, 'YYYY-MM-DD HH:mm:ss').format('YYYY MM DD HH:mm:ss')}</div>
+						<div className="right-0 mt-2 text-xs text-neutral-500">{moment(props.createDate, 'YYYY-MM-DD HH:mm:ss').format('YYYY MM DD HH:mm:ss')}</div>
 					</div>
 
 					{inView || isView ? <PostCardSwiper data={props.postPictureDTOList}></PostCardSwiper> : <BasicImageLoading></BasicImageLoading>}
 
-					<div className="w-full mt-4 mb-6 break-words">
+					<div className="mt-4 mb-6 w-full break-words">
 						<div className="mb-3 text-xl font-bold">{props.postTitle}</div>
 						<span className="text-sm">{props.postShort}</span>
 					</div>

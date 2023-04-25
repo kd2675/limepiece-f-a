@@ -1,36 +1,39 @@
-import React, {useEffect, useState} from 'react';
-import {useRouter} from "next/router";
-import {useDispatch} from "react-redux";
-import {useInView} from "react-intersection-observer";
-import {PostType} from "@api/post";
-import PostCardSwiper from "@component/modul/post/PostCardSwiper";
-import BasicImageLoading from "@component/modul/common/BasicImageLoading";
+import React, { useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
+import { useDispatch } from 'react-redux'
+import { useInView } from 'react-intersection-observer'
+import { PostType } from '@api/post'
+import PostCardSwiper from '@component/modul/post/PostCardSwiper'
+import BasicImageLoading from '@component/modul/common/BasicImageLoading'
 
 type PropsType = PostType
 
 const PostCardB = (props: PropsType) => {
-    let router = useRouter()
-    let dispatch = useDispatch()
-    const [isView, setIsView] = useState<boolean>(false)
-    const [ref, inView] = useInView()
-    useEffect(() => {
-        if (inView) {
-            if (!isView) {
-                setIsView(true)
-            }
-        }
-    }, [inView])
-    return (
-        <>
-            <div ref={ref} className="flex flex-col border rounded-lg bg-white">
-                <div className="grid grid-cols-1 sm:grid-cols-2">
-                    {props.postPictureDTOList.length > 0 && <div className="border-b sm:border-b-0 items-center p-8 sm:px-4 sm:h-full sm:justify-center">
-                        {inView || isView ? <PostCardSwiper data={props.postPictureDTOList}></PostCardSwiper> : <BasicImageLoading></BasicImageLoading>}
-                    </div>}
+	let router = useRouter()
 
-                    <div className="flex flex-col sm:border-l col-span-1">
-                        <div className="flex flex-col space-y-4  p-6 text-gray-600">
-                            <div className="flex flex-row text-sm">
+	let dispatch = useDispatch()
+	const [isView, setIsView] = useState<boolean>(false)
+	const [ref, inView] = useInView()
+	useEffect(() => {
+		if (inView) {
+			if (!isView) {
+				setIsView(true)
+			}
+		}
+	}, [inView])
+	return (
+		<>
+			<div ref={ref} className="flex flex-col rounded-lg border bg-white">
+				<div className="grid grid-cols-1 sm:grid-cols-2">
+					{props.postPictureDTOList.length > 0 && (
+						<div className="items-center border-b p-8 sm:h-full sm:justify-center sm:border-b-0 sm:px-4">
+							{inView || isView ? <PostCardSwiper data={props.postPictureDTOList}></PostCardSwiper> : <BasicImageLoading></BasicImageLoading>}
+						</div>
+					)}
+
+					<div className="col-span-1 flex flex-col sm:border-l">
+						<div className="flex flex-col space-y-4  p-6 text-gray-600">
+							<div className="flex flex-row text-sm">
 								<span className="mr-3">
 									<svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" height="20px" viewBox="0 0 24 24" width="20px" fill="#64748b">
 										<g>
@@ -41,25 +44,25 @@ const PostCardB = (props: PropsType) => {
 										</g>
 									</svg>
 								</span>
-                                <p className="flex items-center  text-gray-500">
-                                    <span className="font-semibold mr-2 text-xs uppercase">Name:</span>
-                                    <span>Jane Doe</span>
-                                </p>
-                            </div>
+								<p className="flex items-center  text-gray-500">
+									<span className="mr-2 text-xs font-semibold uppercase">Name:</span>
+									<span>Jane Doe</span>
+								</p>
+							</div>
 
-                            <div className="flex flex-row text-sm">
+							<div className="flex flex-row text-sm">
 								<span className="mr-3">
 									<svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="#64748b">
 										<path d="M0 0h24v24H0z" fill="none" />
 										<path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" />
 									</svg>
 								</span>
-                                <p className="flex items-center  text-gray-500">
-                                    <span className="font-semibold mr-2 text-xs uppercase">Date of birth:</span>
-                                    <span>26 April 2022</span>
-                                </p>
-                            </div>
-                            <div className="flex flex-row text-sm">
+								<p className="flex items-center  text-gray-500">
+									<span className="mr-2 text-xs font-semibold uppercase">Date of birth:</span>
+									<span>26 April 2022</span>
+								</p>
+							</div>
+							<div className="flex flex-row text-sm">
 								<span className="mr-3">
 									<svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" height="20px" viewBox="0 0 24 24" width="20px" fill="#64748b">
 										<rect fill="none" height="24" width="24" />
@@ -68,48 +71,48 @@ const PostCardB = (props: PropsType) => {
 										</g>
 									</svg>{' '}
 								</span>
-                                <p className="flex items-center  text-gray-500">
-                                    <span className="font-semibold mr-2 text-xs uppercase">Hobbies:</span>
-                                    <span>Cooking, Fishing, Darwing</span>
-                                </p>
-                            </div>
-                        </div>
-                        <div className="flex flex-col w-full relative bottom-0">
-                            <div className="grid grid-cols-3 border-t divide-x text-[#0ed3cf]  bg-gray-50 dark:bg-transparent py-3">
-                                <a className=" cursor-pointer uppercase text-xs flex flex-row items-center justify-center font-semibold">
-                                    <div className="mr-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="#0ed3cf">
-                                            <path d="M0 0h24v24H0z" fill="none" />
-                                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
-                                        </svg>
-                                    </div>
-                                    Update
-                                </a>
-                                <a className="cursor-pointer uppercase text-xs flex flex-row items-center justify-center font-semibold">
-                                    <div className="mr-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="#0ed3cf">
-                                            <path d="M0 0h24v24H0V0z" fill="none" />
-                                            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z" />
-                                        </svg>
-                                    </div>
-                                    Remove
-                                </a>
-                                <a className="cursor-pointer uppercase text-xs flex flex-row items-center justify-center font-semibold">
-                                    <div className="mr-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="#0ed3cf">
-                                            <path d="M0 0h24v24H0z" fill="none" />
-                                            <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
-                                        </svg>
-                                    </div>
-                                    View
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </>
-    );
-};
+								<p className="flex items-center  text-gray-500">
+									<span className="mr-2 text-xs font-semibold uppercase">Hobbies:</span>
+									<span>Cooking, Fishing, Darwing</span>
+								</p>
+							</div>
+						</div>
+						<div className="relative bottom-0 flex w-full flex-col">
+							<div className="grid grid-cols-3 divide-x border-t bg-gray-50  py-3 text-[#0ed3cf] dark:bg-transparent">
+								<a className=" flex cursor-pointer flex-row items-center justify-center text-xs font-semibold uppercase">
+									<div className="mr-2">
+										<svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="#0ed3cf">
+											<path d="M0 0h24v24H0z" fill="none" />
+											<path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+										</svg>
+									</div>
+									Update
+								</a>
+								<a className="flex cursor-pointer flex-row items-center justify-center text-xs font-semibold uppercase">
+									<div className="mr-2">
+										<svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="#0ed3cf">
+											<path d="M0 0h24v24H0V0z" fill="none" />
+											<path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z" />
+										</svg>
+									</div>
+									Remove
+								</a>
+								<a className="flex cursor-pointer flex-row items-center justify-center text-xs font-semibold uppercase">
+									<div className="mr-2">
+										<svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="#0ed3cf">
+											<path d="M0 0h24v24H0z" fill="none" />
+											<path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+										</svg>
+									</div>
+									View
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</>
+	)
+}
 
-export default PostCardB;
+export default PostCardB

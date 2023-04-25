@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { delPost, DelPostType, insPost, insPostLike, InsPostType } from '@api/post'
 import { alertActions } from '@redux/reducers/alert'
 import { insPostComment, InsPostCommentParamType } from '@api/detail'
-import {useInsPostQuery} from "@query/post/mutate";
+import { useInsPostQuery } from '@query/post/mutate'
 
 export const useInsCommentQuery = () => {
 	let router = useRouter()
@@ -19,7 +19,10 @@ export const useInsCommentQuery = () => {
 			onSuccess: () => {
 				queryClient.invalidateQueries({ queryKey: ['selPostComment'] })
 			},
-			onError: (error) => {
+			onError: (error: any, variables, context) => {
+				if (error.response.status == 401) {
+					dispatch(alertActions.addAlert({ msg: '로그인이 필요합니다.' }))
+				}
 				dispatch(alertActions.addAlert({ msg: '서버 응답 실패' }))
 			},
 		}

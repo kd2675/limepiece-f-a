@@ -34,10 +34,10 @@ const Index = () => {
 	return (
 		<>
 			<BasicLayout>
-				<div id="main-content" className="bg-gray-100 dark:bg-gray-500 h-full w-full relative">
-					<div className="xl:mx-96 lg:ml-96 px-4 mt-16 box-border">
+				<div id="main-content" className="relative h-full w-full bg-gray-100 dark:bg-gray-500">
+					<div className="mt-16 box-border px-4 lg:ml-96 xl:mx-96">
 						<PostGoPostInsCard></PostGoPostInsCard>
-						{selSiteVisitCntQuery ? <PostPplCard title={'이번달의 방문자 수'} content={String(selSiteVisitCntQuery.data)}></PostPplCard> : <></>}
+						{!selSiteVisitCntQuery.isLoading ? <PostPplCard title={'이번달의 방문자 수'} content={String(selSiteVisitCntQuery.data)}></PostPplCard> : <></>}
 
 						{data && (
 							<div className={'relative'}>
