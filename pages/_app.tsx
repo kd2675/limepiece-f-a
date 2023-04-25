@@ -1,7 +1,7 @@
-import type {AppProps} from 'next/app'
+import type { AppProps } from 'next/app'
 import SSRProvider from 'react-bootstrap/SSRProvider'
 import wrapper2 from '@redux/store/store'
-import {Provider} from 'react-redux'
+import { Provider } from 'react-redux'
 import AlertUtil from '@utils/alertUtil'
 
 import 'tailwindcss/tailwind.css'
@@ -15,18 +15,19 @@ import 'swiper/css/pagination'
 
 import '@styles/globals.css'
 
-import {QueryClientProvider} from '@tanstack/react-query'
-import {useEffect, useState} from 'react'
-import {QueryClient} from '@tanstack/query-core'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { useEffect, useState } from 'react'
+import { QueryClient } from '@tanstack/query-core'
 import process from 'process'
-import {ReactQueryDevtools} from '@tanstack/react-query-devtools'
-import {useRouter} from 'next/router'
-import {authActions} from '@redux/reducers/auth'
-import {alertActions} from '@redux/reducers/alert'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { useRouter } from 'next/router'
+import { authActions } from '@redux/reducers/auth'
+import { alertActions } from '@redux/reducers/alert'
 import Head from 'next/head'
-import {UserInfoType} from '@api/auth'
+import { UserInfoType } from '@api/auth'
 import isServer from '@utils/is-next-server'
-import {ToolkitStore} from '@reduxjs/toolkit/src/configureStore'
+import { ToolkitStore } from '@reduxjs/toolkit/src/configureStore'
+import { time } from '@motionone/utils'
 
 function App({ Component, ...pageProps }: AppProps) {
 	let { store, props } = wrapper2.useWrappedStore(pageProps)
@@ -132,7 +133,7 @@ const redirectUrl = async (store: ToolkitStore, ctx: any) => {
 	const member = store.getState().auth.userInfo
 	const urlCheck = (member: UserInfoType, pathname: string): { redirectPathname: string } => {
 		// 로그인 예외 리스트
-		const LOGIN_EXCEPTED_LIST = ['/', '/join', '/login', '/postIns', '/postUpd', '/detail']
+		const LOGIN_EXCEPTED_LIST = ['/', '/join', '/login', '/detail']
 		// 로그인 되어있을때 들어가면 안되는 페이지 리스트
 		const TURN_OVER_LIST = ['/join', '/login']
 
@@ -162,7 +163,6 @@ const redirectUrl = async (store: ToolkitStore, ctx: any) => {
 		} else {
 			location.replace(checkResult.redirectPathname)
 		}
-		await store.dispatch(alertActions.addAlert({ msg: '로그인이 필요합니다.', type: 'danger' }))
 		await new Promise((resolve, reject) => {})
 	}
 }

@@ -5,7 +5,7 @@ import { goPostInsRoute } from '@link/index'
 import Image from 'next/image'
 import {useMotionValue, useSpring, motion, useTransform} from 'framer-motion'
 
-const PostPostInsCard = () => {
+const PostGoPostInsCard = () => {
 	const dispatch = useDispatch()
 	let router = useRouter()
 	let goPostInsPage = goPostInsRoute()
@@ -39,4 +39,4 @@ const PostPostInsCard = () => {
 	)
 }
 
-export default PostPostInsCard
+export default PostGoPostInsCard

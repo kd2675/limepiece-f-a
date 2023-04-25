@@ -20,9 +20,10 @@ export const goPostInsRoute = () => {
 	const isToken = useSelector((state:RootState)=>state.auth.isToken);
 	const dispatch = useDispatch();
 	const goPage = ({ type }: { type: LinkType }) => {
-		if (isToken) {
+		console.log(isToken)
+		if (isToken === 'y') {
 			router[type]({
-				pathname: '/ctf/postIns',
+				pathname: '/post/ins',
 			});
 		} else {
 			dispatch(alertActions.addAlert({msg:'로그인이 필요합니다', type:'danger'}))
@@ -34,7 +35,7 @@ export const goPostUpdRoute = () => {
 	const router = useRouter()
 	const goPage = ({ type, id }: { type: LinkType, id:number }) => {
 		router[type]({
-			pathname: '/ctf/postUpd/'+id,
+			pathname: '/post/upd/'+id,
 		})
 	}
 	return goPage
@@ -54,7 +55,7 @@ export const goMyPageRoute = () => {
 	const router = useRouter()
 	const goPage = ({ type}: { type: LinkType}) => {
 		router[type]({
-			pathname: '/myPage',
+			pathname: '/my/page',
 		})
 	}
 	return goPage

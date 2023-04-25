@@ -5,7 +5,7 @@ import { useDispatch } from 'react-redux'
 import { useInView } from 'react-intersection-observer'
 import { useSelPostListInfiniteQuery } from '@query/post'
 import { useSelSiteVisitCntQuery } from '@query/site'
-import PostPostInsCard from '@component/modul/post/PostPostInsCard'
+import PostGoPostInsCard from '@component/modul/post/PostGoPostInsCard'
 import PostPplCard from '@component/modul/post/PostPplCard'
 import PostCardA from '@component/modul/post/PostCardA'
 
@@ -36,7 +36,7 @@ const Index = () => {
 			<BasicLayout>
 				<div id="main-content" className="bg-gray-100 dark:bg-gray-500 h-full w-full relative">
 					<div className="xl:mx-96 lg:ml-96 px-4 mt-16 box-border">
-						<PostPostInsCard></PostPostInsCard>
+						<PostGoPostInsCard></PostGoPostInsCard>
 						{selSiteVisitCntQuery ? <PostPplCard title={'이번달의 방문자 수'} content={String(selSiteVisitCntQuery.data)}></PostPplCard> : <></>}
 
 						{data && (
