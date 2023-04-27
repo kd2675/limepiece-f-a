@@ -35,7 +35,7 @@ type CheckFilesResult = {
 	isSizeOver: boolean
 }
 
-export const checkFile = ({ file, allowFileType = ['image/jpeg', 'image/jpg', 'image/png'] }: { file: File | Blob; allowFileType: string[] }):resultType => {
+export const checkFile = ({ file, allowFileType = ['image/jpeg', 'image/jpg', 'image/png'] }: { file: File | Blob; allowFileType: string[] }): resultType => {
 	const MAX_SIZE = 1024 * 1024 * 10
 
 	const result: resultType = {
@@ -50,8 +50,25 @@ export const checkFile = ({ file, allowFileType = ['image/jpeg', 'image/jpg', 'i
 		result.isError = true
 		result.isSizeOver = true
 	}
-
 	if (result.isSizeOver) result.msg = '10MB 이하의 사진만 등록할 수 있습니다.'
+
+	// 파일 타입 체크
+	const extensionArr = allowFileType.map((v) => v.split('/')[1])
+	const fileNameCheck = (fileName: string) => {
+		const fileNameArr = fileName.split('.')
+		const fileExtension = fileNameArr[fileNameArr.length - 1]
+		if (extensionArr.includes(fileExtension)) {
+			return true
+		} else {
+			return false
+		}
+	}
+	if (allowFileType.includes(file.type) && fileNameCheck(file.name)) {
+	} else {
+		result.isError = true
+		result.hasNoneAllowType = true
+	}
+	if (result.hasNoneAllowType) result.msg = '이미지 타입의 사진만 등록할 수 있습니다.'
 
 	return result
 }

@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { UseFormRegisterReturn } from 'react-hook-form'
 import { PostInsRegisterSchemaType } from '@schema/postIns'
-const BasicEditor = dynamic(() => import('@component/modul/common/editor/ToastUiReactEditor'), { ssr: false })
+import BasicLoading from '@component/modul/common/loading/BasicLoading'
+const BasicEditor = dynamic(() => import('@component/modul/common/editor/ToastUiReactEditor'), { ssr: false, loading: () => <BasicLoading /> })
+// const BasicEditor = dynamic(() => import('@component/modul/common/editor/ReactQuillEditor'), { ssr: false, loading: () => <BasicLoading /> })
 
 type PropsType = {
 	register: UseFormRegisterReturn<keyof PostInsRegisterSchemaType>
@@ -21,7 +23,7 @@ const BasicDynamicEditor = (props: PropsType) => {
 	// testtesttest
 	return (
 		<>
-			{BasicEditor ? <BasicEditor></BasicEditor> : null}
+			<BasicEditor></BasicEditor>
 			{/*<BasicEditor htmlStr={htmlStr} setHtmlStr={setHtmlStr}></BasicEditor>*/}
 			{/*<div>*/}
 			{/*	<h2>Editor를 통해 만들어진 html 코드입니다.</h2>*/}

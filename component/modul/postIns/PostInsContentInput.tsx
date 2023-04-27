@@ -11,7 +11,7 @@ const PostContentInput = (props: PropsType) => {
 	return (
 		<>
 			<div className="mx-auto max-w-2xl">
-				<div className="mb-4 w-full rounded-lg border border-gray-200 bg-white bg-gray-50 dark:border-gray-600 dark:bg-gray-700">
+				<div className="mb-4 w-full rounded-lg border border-gray-200 bg-white dark:border-gray-600 dark:bg-gray-700">
 					<BasicDynamicEditor register={props.register}></BasicDynamicEditor>
 				</div>
 			</div>
