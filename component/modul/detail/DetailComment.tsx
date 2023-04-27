@@ -24,22 +24,20 @@ const DetailComment = (props: PropsType) => {
 
 	return (
 		<>
-			{data && (
-				<>
-					<div className="h-[400px] w-full overflow-y-auto rounded-xl border border-gray-200 bg-white p-4 shadow-md shadow-gray-100">
-						{data?.pages.map((v, index, array) => (
-							<div key={index}>
-								{v.data.map((s, index, array) => (
-									<div key={index}>
-										<BasicComment {...s}></BasicComment>
-									</div>
-								))}
-							</div>
-						))}
-						{/*인피니티 스크롤 옵저버*/}
-						<div ref={ref} style={{ position: 'relative', bottom: '10px' }}></div>
-					</div>
-				</>
+			{data && data?.pages[0].data.length > 0 && (
+				<div className="h-max-[400px] w-full overflow-y-auto rounded-xl border border-gray-200 bg-white px-4 py-2 shadow-md shadow-gray-100">
+					{data?.pages.map((v, index, array) => (
+						<div key={index}>
+							{v.data.map((s, index, array) => (
+								<div key={index}>
+									<BasicComment {...s}></BasicComment>
+								</div>
+							))}
+						</div>
+					))}
+					{/*인피니티 스크롤 옵저버*/}
+					<div ref={ref} style={{ position: 'relative', bottom: '10px' }}></div>
+				</div>
 			)}
 		</>
 	)

@@ -10,7 +10,7 @@ const BasicComment = (props: PropsType) => {
 
 	return (
 		<>
-			<div className="flex pb-4">
+			<div className="flex py-1">
 				<a className="mr-4" href="#">
 					<div className="relative mb-4 h-10  w-10 rounded-full bg-gray-100 dark:bg-gray-600">
 						<div className="relative h-10 w-10 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-600">

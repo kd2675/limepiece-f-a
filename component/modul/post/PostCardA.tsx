@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import PostCardSwiper from '@component/modul/post/PostCardSwiper'
-import BasicImageLoading from '@component/modul/common/BasicImageLoading'
+import BasicImageLoading from '@component/modul/common/loading/BasicImageLoading'
 import { useInView } from 'react-intersection-observer'
 import { PostType } from '@api/post'
 import { useRouter } from 'next/router'
@@ -13,7 +13,7 @@ import PostCardLikeCnt from '@component/modul/post/PostCardLikeCnt'
 import { cardVariants, progressbarVariants } from '@motion/BasicVariants'
 import BasicLimeScorebar from '@component/modul/common/BasicLimeScorebar'
 import PostCardCommentCnt from '@component/modul/post/PostCardCommentCnt'
-import BasicShowMoreBtn from '@component/modul/common/BasicShowMoreBtn'
+import BasicShowMoreBtn from '@component/modul/common/btn/BasicShowMoreBtn'
 
 type PropsType = PostType
 

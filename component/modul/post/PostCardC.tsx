@@ -4,7 +4,7 @@ import { useRouter } from 'next/router'
 import { useDispatch } from 'react-redux'
 import { useInView } from 'react-intersection-observer'
 import PostCardSwiper from '@component/modul/post/PostCardSwiper'
-import BasicImageLoading from '@component/modul/common/BasicImageLoading'
+import BasicImageLoading from '@component/modul/common/loading/BasicImageLoading'
 
 type PropsType = PostType
 
@@ -22,19 +22,19 @@ const PostCardC = (props: PropsType) => {
 	}, [inView])
 	return (
 		<>
-			<div ref={ref} className="w-full  py-8 flex flex-row items-center justify-center mx-auto bg-[#FFFBFB] rounded-lg shadow-xl">
-				<div className="flex flex-col md:flex-row w-3/4 md:w-5/6 space-x-0 md:space-x-8">
+			<div ref={ref} className="mx-auto  flex w-full flex-row items-center justify-center rounded-lg bg-[#FFFBFB] py-8 shadow-xl">
+				<div className="flex w-3/4 flex-col space-x-0 md:w-5/6 md:flex-row md:space-x-8">
 					{props.postPictureDTOList.length > 0 && (
-						<div className="w-full md:w-2/5   items-center justify-center">
+						<div className="w-full items-center   justify-center md:w-2/5">
 							{inView || isView ? <PostCardSwiper data={props.postPictureDTOList}></PostCardSwiper> : <BasicImageLoading></BasicImageLoading>}
 						</div>
 					)}
-					<div className="w-full  space-y-4 flex flex-col justify-center items-center">
+					<div className="flex  w-full flex-col items-center justify-center space-y-4">
 						<div className="flex flex-col justify-center">
-							<h1 className="text-center md:text-left text-2xl font-bold text-gray-900">Justine Howell</h1>
-							<p className="inline text-gray-700 font-normal leading-6 w-full text-base">UX Researcher, Co-host of the Interesting Design podcast and a proud mother of three children</p>
+							<h1 className="text-center text-2xl font-bold text-gray-900 md:text-left">Justine Howell</h1>
+							<p className="inline w-full text-base font-normal leading-6 text-gray-700">UX Researcher, Co-host of the Interesting Design podcast and a proud mother of three children</p>
 						</div>
-						<ul className="space-y-4  md:space-y-0 space-x-0 md:space-x-4 flex flex-col md:flex-row text-left justify-center">
+						<ul className="flex  flex-col justify-center space-y-4 space-x-0 text-left md:flex-row md:space-y-0 md:space-x-4">
 							<li className="text-sm">
 								<i className="iconoir-pin-alt mr-2"></i>NYC
 							</li>
@@ -43,7 +43,7 @@ const PostCardC = (props: PropsType) => {
 							</li>
 						</ul>
 
-						<ul className="space-x-4 flex flex-row justify-center w-full mb-4">
+						<ul className="mb-4 flex w-full flex-row justify-center space-x-4">
 							<li className="text-sm text-gray-800">
 								<strong className="text-gray-900">10.9k</strong> Followers
 							</li>
@@ -51,7 +51,7 @@ const PostCardC = (props: PropsType) => {
 								<strong className="text-gray-900">100</strong> Following
 							</li>
 						</ul>
-						<button className="transition-colors bg-purple-700 hover:bg-purple-800 p-2 rounded-sm w-full text-white text-hover shadow-md shadow-purple-900">Follow</button>
+						<button className="text-hover w-full rounded-sm bg-purple-700 p-2 text-white shadow-md shadow-purple-900 transition-colors hover:bg-purple-800">Follow</button>
 					</div>
 				</div>
 			</div>

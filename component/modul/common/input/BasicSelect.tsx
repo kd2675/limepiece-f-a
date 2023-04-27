@@ -1,7 +1,7 @@
-import React, {FC, useEffect, useState} from 'react'
+import React, { FC, useEffect, useState } from 'react'
 import { useFormContext, UseFormRegisterReturn } from 'react-hook-form'
 import { SignUpRegisterSchemaType } from '@schema/signUp'
-import BasicInputErrorP from '@component/modul/common/BasicInputErrorP'
+import BasicInputErrorP from '@component/modul/common/input/BasicInputErrorP'
 
 type PropsType = {
 	id: string
@@ -33,7 +33,7 @@ const BasicSelect = (props: PropsType) => {
 	return (
 		<>
 			{props.labelName && (
-				<label htmlFor={props.id} className="block text-gray-700 text-sm font-bold mb-2">
+				<label htmlFor={props.id} className="mb-2 block text-sm font-bold text-gray-700">
 					{props.labelName}
 				</label>
 			)}
@@ -44,7 +44,7 @@ const BasicSelect = (props: PropsType) => {
 				autoComplete={props.autoComplete}
 				className={
 					(formStateData == 'error' ? 'border-red-300 ' : 'border-gray-300 ') +
-					'shadow appearance-none mt-1 block w-full text-gray-700 rounded-md  focus:outline-none focus:shadow-outline focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+					'focus:shadow-outline mt-1 block w-full appearance-none rounded-md text-gray-700  shadow focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm'
 				}
 				{...props.register}
 				onChange={async () => {
@@ -64,8 +64,10 @@ const BasicSelect = (props: PropsType) => {
 					await setFormStateData('default')
 					await props.register.onBlur(e)
 				}}
-			>{props.children}</select>
-			{formState?.errors[props.register.name] ? <BasicInputErrorP type={props.type}></BasicInputErrorP> : <p className="text-red-500 text-xs italic invisible">test</p>}
+			>
+				{props.children}
+			</select>
+			{formState?.errors[props.register.name] ? <BasicInputErrorP type={props.type}></BasicInputErrorP> : <p className="invisible text-xs italic text-red-500">test</p>}
 		</>
 	)
 }

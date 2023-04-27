@@ -7,10 +7,9 @@ import AlertInfo from '@component/modul/common/alert/AlertInfo'
 import AlertDanger from '@component/modul/common/alert/AlertDanger'
 import AlertSuc from '@component/modul/common/alert/AlertSuc'
 import AlertWarn from '@component/modul/common/alert/AlertWarn'
-import BasicAlert from '@component/modul/common/BasicAlert'
+import BasicAlert from '@component/modul/common/alert/BasicAlert'
 import { motion, AnimatePresence } from 'framer-motion'
-import {basicAnim} from "@motion/BasicAnim";
-
+import { basicAnim } from '@motion/BasicAnim'
 
 const AlertUtil = () => {
 	let dispatch = useDispatch()
@@ -39,7 +38,7 @@ const AlertUtil = () => {
 		<>
 			<AnimatePresence>
 				<motion.div
-					className={"fixed z-40 max-w-md px-2"}
+					className={'fixed z-40 max-w-md px-2'}
 					style={{ margin: '0 auto', left: '0', right: '0', top: '40%' }}
 					key={alert[0]?.uuid}
 					initial={basicAnim.initial}

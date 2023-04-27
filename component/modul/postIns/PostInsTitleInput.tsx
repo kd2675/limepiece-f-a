@@ -1,5 +1,5 @@
 import React from 'react'
-import BasicInput from '@component/modul/common/BasicInput'
+import BasicInput from '@component/modul/common/input/BasicInput'
 import { UseFormRegisterReturn } from 'react-hook-form'
 import { PostInsRegisterSchemaType } from '@schema/postIns'
 

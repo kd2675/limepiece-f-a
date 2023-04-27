@@ -1,7 +1,7 @@
 import React from 'react'
 import { useFormContext, UseFormRegisterReturn } from 'react-hook-form'
-import BasicCheckBtn from '@component/modul/common/BasicCheckBtn'
-import BasicInput from '@component/modul/common/BasicInput'
+import BasicCheckBtn from '@component/modul/common/btn/BasicCheckBtn'
+import BasicInput from '@component/modul/common/input/BasicInput'
 import { SignUpRegisterSchemaType } from '@schema/signUp'
 import { selSignUpNickCheck } from '@api/auth'
 import { signUpActions } from '@redux/reducers/signUp'
@@ -25,12 +25,12 @@ const SignUpNickInput = (props: PropsType) => {
 			let { data } = await selSignUpNickCheck(getValues('userNick'))
 			if (data == 1) {
 				dispatch(signUpActions.setNickCheckYn('y'))
-				dispatch(alertActions.addAlert({ msg: '사용 가능한 닉네임입니다.', type:'info'}))
+				dispatch(alertActions.addAlert({ msg: '사용 가능한 닉네임입니다.', type: 'info' }))
 			} else {
-				dispatch(alertActions.addAlert({ msg: '중복된 닉네임입니다.', type:'danger' }))
+				dispatch(alertActions.addAlert({ msg: '중복된 닉네임입니다.', type: 'danger' }))
 			}
 		} else {
-			dispatch(alertActions.addAlert({ msg: '닉네임을 입력해주세요', type:'danger' }))
+			dispatch(alertActions.addAlert({ msg: '닉네임을 입력해주세요', type: 'danger' }))
 		}
 	}
 	const onChange = () => {

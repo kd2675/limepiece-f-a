@@ -1,6 +1,6 @@
 import React from 'react'
 import { UseFormRegisterReturn } from 'react-hook-form'
-import BasicInput from '@component/modul/common/BasicInput'
+import BasicInput from '@component/modul/common/input/BasicInput'
 import { SignUpRegisterSchemaType } from '@schema/signUp'
 
 type PropsType = {

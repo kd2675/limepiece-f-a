@@ -2,8 +2,7 @@ import React, { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { UseFormRegisterReturn } from 'react-hook-form'
 import { PostInsRegisterSchemaType } from '@schema/postIns'
-const BasicEditor = dynamic(() => import('@component/modul/common/ToastUiReactEditor'), { ssr: false })
-
+const BasicEditor = dynamic(() => import('@component/modul/common/editor/ToastUiReactEditor'), { ssr: false })
 
 type PropsType = {
 	register: UseFormRegisterReturn<keyof PostInsRegisterSchemaType>

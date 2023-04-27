@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux'
 import { useInView } from 'react-intersection-observer'
 import { PostType } from '@api/post'
 import PostCardSwiper from '@component/modul/post/PostCardSwiper'
-import BasicImageLoading from '@component/modul/common/BasicImageLoading'
+import BasicImageLoading from '@component/modul/common/loading/BasicImageLoading'
 
 type PropsType = PostType
 

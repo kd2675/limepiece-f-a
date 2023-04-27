@@ -1,8 +1,8 @@
 import React from 'react'
 import { UseFormRegisterReturn } from 'react-hook-form'
 import { PostInsRegisterSchemaType } from '@schema/postIns'
-import BasicSelect from '@component/modul/common/BasicSelect'
-import BasicCheckBox from '@component/modul/common/BasicCheckBox'
+import BasicSelect from '@component/modul/common/input/BasicSelect'
+import BasicCheckBox from '@component/modul/common/input/BasicCheckBox'
 import { useSelPostLikeCntQuery } from '@query/post'
 import { useSelCategoryList } from '@query/category'
 
