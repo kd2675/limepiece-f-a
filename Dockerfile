@@ -13,15 +13,10 @@
 #CMD ["npm", "run", "prod"]
 
 FROM node:14-alpine
-
 WORKDIR /usr/src/app
-
+RUN apk add curl
 COPY package*.json ./
-
 RUN npm i -y
-
 COPY . .
-
 ENV	USE_PROFILE dev
-
 CMD ["sh", "-c", "npm run $USE_PROFILE"]
