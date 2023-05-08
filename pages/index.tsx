@@ -1,17 +1,17 @@
-import React, {useEffect} from 'react'
-import Post from '@component/modul/post'
-import {useInsSiteVisit} from "@query/site/mutate";
+import React, { useEffect } from 'react'
+import { useInsSiteVisit } from '@query/site/mutate'
+import Home from '@component/modul/common/home'
 
 const Index = () => {
-	const insSiteVisit = useInsSiteVisit();
+	const insSiteVisit = useInsSiteVisit()
 
-	useEffect(()=>{
+	useEffect(() => {
 		insSiteVisit.mutate()
 	}, [])
 
 	return (
 		<>
-			<Post></Post>
+			<Home></Home>
 		</>
 	)
 }

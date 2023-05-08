@@ -12,7 +12,7 @@ import BasicInputBtn from '@component/modul/common/btn/BasicInputBtn'
 import BasicInput from '@component/modul/common/input/BasicInput'
 
 type PropsType = {
-	postId: number
+	feedId: number
 }
 
 const CommentInput = (props: PropsType) => {
@@ -27,8 +27,8 @@ const CommentInput = (props: PropsType) => {
 		reValidateMode: 'onSubmit',
 	})
 
-	const postIdRegister = methods.register('postId')
-	const postCommentContentRegister = methods.register('postCommentContent')
+	const feedIdRegister = methods.register('feedId')
+	const feedCommentContentRegister = methods.register('feedCommentContent')
 	const submitHandler: SubmitHandler<DetailRegisterSchemaType> = async (data) => {
 		console.log(data)
 		await insComment.mutate(data)
@@ -41,18 +41,18 @@ const CommentInput = (props: PropsType) => {
 	}
 
 	useEffect(() => {
-		methods.setValue('postId', props.postId)
+		methods.setValue('feedId', props.feedId)
 	}, [])
 
 	const basicInputBtnCallback = async () => {
-		await methods.resetField('postCommentContent')
+		await methods.resetField('feedCommentContent')
 	}
 
 	return (
 		<>
 			<div className="relative mb-6 pt-6">
 				<FormProvider {...methods}>
-					<BasicInput register={postCommentContentRegister} type={'text'} autoComplete={'false'} id={'postCommentContent'} />
+					<BasicInput register={feedCommentContentRegister} type={'text'} autoComplete={'false'} id={'feedCommentContent'} />
 					<BasicInputBtn methods={methods} submitHandler={submitHandler} submitErrorHandler={submitErrorHandler} callBack={basicInputBtnCallback} />
 				</FormProvider>
 			</div>

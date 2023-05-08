@@ -1,16 +1,16 @@
 import { call, getContext, put, takeLeading } from '@redux-saga/core/effects'
 import { PayloadAction } from '@reduxjs/toolkit'
 import { mainActions } from '@redux/reducers/main'
-import { delPost, DelPostType, insPost, insPostLike, InsPostType } from '@api/post'
+import { delFeed, DelFeedType, insFeed, insFeedLike, InsFeedType } from 'api/feed'
 import { alertActions } from '@redux/reducers/alert'
 import { NextRouter } from 'next/router'
-import {QueryClient} from "@tanstack/query-core";
+import { QueryClient } from '@tanstack/query-core'
 //
-// function* insPostSaga(action: PayloadAction<InsPostType>) {
+// function* insFeedSaga(action: PayloadAction<InsFeedType>) {
 // 	const router: NextRouter = yield getContext('router')
 //
 // 	try {
-// 		const { data }: { data: number } = yield call(insPost, action.payload)
+// 		const { data }: { data: number } = yield call(insFeed, action.payload)
 // 		if (data == 1) {
 // 			yield put(alertActions.addAlert({ msg: '게시글이 저장되었습니다.', type: 'suc' }))
 // 			setTimeout(() => {
@@ -25,11 +25,11 @@ import {QueryClient} from "@tanstack/query-core";
 // 	}
 // }
 
-// function* delPostSaga(action: PayloadAction<DelPostType>) {
+// function* delFeedSaga(action: PayloadAction<DelFeedType>) {
 // 	const router: NextRouter = yield getContext('router')
 //
 // 	try {
-// 		const { data }: { data: number } = yield call(delPost, action.payload)
+// 		const { data }: { data: number } = yield call(delFeed, action.payload)
 // 		if (data == 1) {
 // 			router.back()
 // 			yield put(alertActions.addAlert({msg: '게시글이  삭제되었습니다.', type: 'suc'}))
@@ -42,9 +42,9 @@ import {QueryClient} from "@tanstack/query-core";
 // 	}
 // }
 
-// function* insPostLikeSaga(action: PayloadAction<number>) {
+// function* insFeedLikeSaga(action: PayloadAction<number>) {
 // 	try {
-// 		const { data }: { data: number } = yield call(insPostLike, { postId: action.payload })
+// 		const { data }: { data: number } = yield call(insFeedLike, { feedId: action.payload })
 // 	} catch (err) {
 // 		yield put(alertActions.addAlert({ msg: '로그인이 필요합니다.', type: 'danger' }))
 // 		console.error(err)
@@ -52,9 +52,9 @@ import {QueryClient} from "@tanstack/query-core";
 // }
 
 export function* mainSaga() {
-	// yield takeLeading(mainActions.insPost, insPostSaga)
-	// yield takeLeading(mainActions.delPost, delPostSaga)
-	// yield takeLeading(mainActions.insPostLike, insPostLikeSaga)
+	// yield takeLeading(mainActions.insFeed, insFeedSaga)
+	// yield takeLeading(mainActions.delFeed, delFeedSaga)
+	// yield takeLeading(mainActions.insFeedLike, insFeedLikeSaga)
 }
 
 const main = [mainSaga()]

@@ -1,12 +1,11 @@
-import {useInfiniteQuery, useQuery} from '@tanstack/react-query'
-import {selPostComment, selPostDetail} from "@api/detail";
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { selFeedComment, selFeedDetail } from '@api/detail'
 
-
-export const usePostDetailQuery = (postId: number) => {
+export const useFeedDetailQuery = (feedId: number) => {
 	return useQuery(
-		['postDetail', postId],
+		['feedDetail', feedId],
 		async () => {
-			const res = await selPostDetail({ postId: postId })
+			const res = await selFeedDetail({ feedId: feedId })
 			return res.data
 		},
 		{
@@ -15,12 +14,12 @@ export const usePostDetailQuery = (postId: number) => {
 	)
 }
 
-export const usePostCommentInfinityQuery = (postId:number) => {
+export const useFeedCommentInfinityQuery = (feedId: number) => {
 	return useInfiniteQuery(
-		['selPostComment', postId],
+		['selFeedComment', feedId],
 		async ({ pageParam = 0 }) => {
-			const res = await selPostComment({ postId: postId, pageNo: pageParam, pagePerCnt: 10 })
-			console.log('selPostComment : ', res)
+			const res = await selFeedComment({ feedId: feedId, pageNo: pageParam, pagePerCnt: 10 })
+			console.log('selFeedComment : ', res)
 			return {
 				data: [...res.data],
 				pageNo: pageParam,
@@ -31,7 +30,7 @@ export const usePostCommentInfinityQuery = (postId:number) => {
 			getNextPageParam: (lastPage, allPages) => {
 				return !lastPage.isLast && lastPage.pageNo + 1
 			},
-			enabled: !(postId === undefined || postId === null),
+			enabled: !(feedId === undefined || feedId === null),
 			refetchOnWindowFocus: false,
 			refetchOnMount: true,
 		}

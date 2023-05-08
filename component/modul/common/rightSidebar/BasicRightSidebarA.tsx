@@ -1,7 +1,7 @@
 import React from 'react'
 import { UserInfoType } from '@api/auth'
 import BasicShowMoreBtn from '@component/modul/common/btn/BasicShowMoreBtn'
-import { goDetailRoute, goMyPageRoute } from '@link/index'
+import { goFeedDetailRoute, goMyPageRoute } from '@link/index'
 
 type PropsType = UserInfoType
 const BasicRightSidebarA = (props: PropsType) => {

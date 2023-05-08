@@ -1,8 +1,8 @@
 import React from 'react'
 import moment from 'moment/moment'
-import { PostCommentType } from '@api/detail'
+import { FeedCommentType } from '@api/detail'
 
-type PropsType = PostCommentType
+type PropsType = FeedCommentType
 
 const BasicComment = (props: PropsType) => {
 	console.log(props.createDate)
@@ -29,7 +29,7 @@ const BasicComment = (props: PropsType) => {
 						{m < 60 ? m + ' minute' : 'long'} ago
 						{/*<span className="text-slate-500">25 minutes ago</span>*/}
 					</div>
-					<p>{props.postCommentContent}</p>
+					<p>{props.feedCommentContent}</p>
 				</div>
 			</div>
 		</>

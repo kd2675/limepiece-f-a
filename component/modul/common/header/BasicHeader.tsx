@@ -2,7 +2,7 @@ import React from 'react'
 import { useDispatch } from 'react-redux'
 import { useRouter } from 'next/router'
 import { mainActions } from '@redux/reducers/main'
-import { goMainRoute, goPostInsRoute } from '@link/index'
+import { goMainRoute, goFeedInsRoute } from '@link/index'
 import Image from 'next/image'
 import { useSelSiteVisitCntQuery } from '@query/site'
 
@@ -22,23 +22,23 @@ const BasicHeader = () => {
 
 	const headerLogoOnClick = () => {
 		goMainPage({ type: 'push' })
-		router.reload();
+		router.reload()
 	}
 
 	return (
 		<>
-			<nav className={"fixed z-30 w-full h-16 top-0 text-black dark:text-white"}>
-				<div className="xl:mx-96 lg:ml-96 px-3 py-3 lg:px-5 lg:pl-3 bg-gray-50 dark:bg-black bg-gray-50 border-b border-gray-200 dark:border-gray-600 rounded-b-lg">
-					<div className="flex justify-between items-center">
-						<div className="flex flex-1 justify-start items-center">
+			<nav className={'fixed top-0 z-30 h-16 w-full text-black dark:text-white'}>
+				<div className="rounded-b-lg border-b border-gray-200 bg-gray-50 bg-gray-50 px-3 py-3 dark:border-gray-600 dark:bg-black lg:ml-96 lg:px-5 lg:pl-3 xl:mx-96">
+					<div className="flex items-center justify-between">
+						<div className="flex flex-1 items-center justify-start">
 							<button
 								id="toggleSidebarMobile"
 								aria-expanded="true"
 								aria-controls="sidebar"
-								className="lg:hidden mr-2 cursor-pointer p-2 hover:ring-2 hover:ring-gray-100 focus:ring-2 focus:ring-gray-100 rounded"
+								className="mr-2 cursor-pointer rounded p-2 hover:ring-2 hover:ring-gray-100 focus:ring-2 focus:ring-gray-100 lg:hidden"
 								onClick={leftSidebarToggleOnClick}
 							>
-								<svg id="toggleSidebarMobileHamburger" className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+								<svg id="toggleSidebarMobileHamburger" className="h-6 w-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
 									<path
 										fillRule="evenodd"
 										d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
@@ -55,27 +55,27 @@ const BasicHeader = () => {
 							</button>
 							<div onClick={headerLogoOnClick} className="flex cursor-pointer items-center lg:ml-2.5">
 								<Image src={'/limepiece1.png'} alt={'메인이미지'} width={40} height={40}></Image>
-								<span className="text-3xl font-medium font-fantasy whitespace-nowrap bg-gradient-to-r from-lime-500 via-lime-400 to-lime-400 text-transparent bg-clip-text">LIMEPiece</span>
+								<span className="whitespace-nowrap bg-gradient-to-r from-lime-500 via-lime-400 to-lime-400 bg-clip-text font-fantasy text-3xl font-medium text-transparent">LIMEPiece</span>
 							</div>
 						</div>
-						<div className="flex flex-1 justify-end items-center">
+						<div className="flex flex-1 items-center justify-end">
 							<button
 								id="toggleSidebarMobile"
 								aria-expanded="true"
 								aria-controls="sidebar"
-								className="right-0 xl:hidden mr-2 cursor-pointer p-2 hover:ring-2 hover:ring-gray-100 focus:ring-2 focus:ring-gray-100 rounded"
+								className="right-0 mr-2 cursor-pointer rounded p-2 hover:ring-2 hover:ring-gray-100 focus:ring-2 focus:ring-gray-100 xl:hidden"
 								onClick={rightSidebarToggleOnClick}
 							>
 								{/*<div className="flex h-12 w-12 items-center rounded-lg bg-gray-200 text-black group-hover:bg-green-200">*/}
-									<span className="tag w-full text-center text-xl font-medium text-gray-700 group-hover:text-green-900">
-										<svg className="mx-auto h-6 w-6" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-											<path
-												d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"
-												strokeLinecap="round"
-												strokeLinejoin="round"
-											></path>
-										</svg>
-									</span>
+								<span className="tag w-full text-center text-xl font-medium text-gray-700 group-hover:text-green-900">
+									<svg className="mx-auto h-6 w-6" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+										<path
+											d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										></path>
+									</svg>
+								</span>
 								{/*</div>*/}
 							</button>
 						</div>

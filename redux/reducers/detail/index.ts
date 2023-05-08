@@ -1,22 +1,18 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import {InsPostCommentParamType} from "@api/detail";
+import { InsFeedCommentParamType } from '@api/detail'
 
-export type DetailReducerType = {
+export type DetailReducerType = {}
 
-}
-
-const initState: DetailReducerType = {
-
-}
+const initState: DetailReducerType = {}
 
 const detailReducer = createSlice({
-    name: 'detail',
-    initialState: initState,
-    reducers: {
-        // insComment: (state, action: PayloadAction<InsPostCommentParamType>) => {
-        //
-        // },
-    },
+	name: 'detail',
+	initialState: initState,
+	reducers: {
+		// insComment: (state, action: PayloadAction<InsFeedCommentParamType>) => {
+		//
+		// },
+	},
 })
 
 const { actions, reducer: detail } = detailReducer

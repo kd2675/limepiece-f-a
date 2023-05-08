@@ -133,7 +133,7 @@ const redirectUrl = async (store: ToolkitStore, ctx: any) => {
 	const member = store.getState().auth.userInfo
 	const urlCheck = (member: UserInfoType, pathname: string): { redirectPathname: string } => {
 		// 로그인 예외 리스트
-		const LOGIN_EXCEPTED_LIST = ['/', '/join', '/login', '/detail']
+		const LOGIN_EXCEPTED_LIST = ['/', '/feed', '/join', '/login', '/detail']
 		// 로그인 되어있을때 들어가면 안되는 페이지 리스트
 		const TURN_OVER_LIST = ['/join', '/login']
 

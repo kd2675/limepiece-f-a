@@ -1,26 +1,26 @@
 import axios from '@api/index'
-import {PostType, SelCommentListType, UserType} from '@api/post'
+import { FeedType, SelCommentListType, UserType } from 'api/feed'
 
-export const selPostDetail = async ({ postId }: { postId: number }) => {
-	return await axios.get<PostType>(`/api/post/selPostDetail/${postId}`)
+export const selFeedDetail = async ({ feedId }: { feedId: number }) => {
+	return await axios.get<FeedType>(`/api/feed/selFeedDetail/${feedId}`)
 }
 
-export const selPostComment = async ({ postId, pageNo, pagePerCnt }: SelCommentListType) => {
-	return await axios.get<PostCommentType[]>(`/api/post/selPostComment/${postId}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`);
+export const selFeedComment = async ({ feedId, pageNo, pagePerCnt }: SelCommentListType) => {
+	return await axios.get<FeedCommentType[]>(`/api/feed/selFeedComment/${feedId}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`)
 }
 
-export const insPostComment = async (data: InsPostCommentParamType) => {
-	return await axios.post<void>(`/api/post/ctf/insPostComment`, data)
+export const insFeedComment = async (data: InsFeedCommentParamType) => {
+	return await axios.post<void>(`/api/feed/ctf/insFeedComment`, data)
 }
 
-export type InsPostCommentParamType = {
-	postCommentContent: String
-	postId: number
+export type InsFeedCommentParamType = {
+	feedCommentContent: String
+	feedId: number
 }
 
-export type PostCommentType = {
-	postCommentId: number
-	postCommentContent: string
+export type FeedCommentType = {
+	feedCommentId: number
+	feedCommentContent: string
 	createDate: string
 	updateDate: string
 	userDTO: UserType

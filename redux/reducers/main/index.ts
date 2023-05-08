@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import { DelPostType, InsPostType } from '@api/post'
+import { DelFeedType, InsFeedType } from 'api/feed'
 
 export type MainReducerType = {
 	select: number

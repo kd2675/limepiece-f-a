@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router'
 import { useDispatch, useSelector } from 'react-redux'
-import {RootState} from "@redux/store/store";
-import {alertActions} from "@redux/reducers/alert";
+import { RootState } from '@redux/store/store'
+import { alertActions } from '@redux/reducers/alert'
 
 export type LinkType = 'push' | 'replace'
 
@@ -15,37 +15,37 @@ export const goMainRoute = () => {
 	return goPage
 }
 
-export const goPostInsRoute = () => {
+export const goFeedInsRoute = () => {
 	const router = useRouter()
-	const isToken = useSelector((state:RootState)=>state.auth.isToken);
-	const dispatch = useDispatch();
+	const isToken = useSelector((state: RootState) => state.auth.isToken)
+	const dispatch = useDispatch()
 	const goPage = ({ type }: { type: LinkType }) => {
 		console.log(isToken)
 		if (isToken === 'y') {
 			router[type]({
-				pathname: '/post/ins',
-			});
+				pathname: '/feed/ins',
+			})
 		} else {
-			dispatch(alertActions.addAlert({msg:'로그인이 필요합니다', type:'danger'}))
+			dispatch(alertActions.addAlert({ msg: '로그인이 필요합니다', type: 'danger' }))
 		}
 	}
 	return goPage
 }
-export const goPostUpdRoute = () => {
+export const goFeedUpdRoute = () => {
 	const router = useRouter()
-	const goPage = ({ type, id }: { type: LinkType, id:number }) => {
+	const goPage = ({ type, id }: { type: LinkType; id: number }) => {
 		router[type]({
-			pathname: '/post/upd/'+id,
+			pathname: '/feed/upd/' + id,
 		})
 	}
 	return goPage
 }
 
-export const goDetailRoute = () => {
+export const goFeedDetailRoute = () => {
 	const router = useRouter()
-	const goPage = ({ type, id }: { type: LinkType, id:number }) => {
+	const goPage = ({ type, id }: { type: LinkType; id: number }) => {
 		router[type]({
-			pathname: '/detail/'+id,
+			pathname: '/feed/detail/' + id,
 		})
 	}
 	return goPage
@@ -53,7 +53,7 @@ export const goDetailRoute = () => {
 
 export const goMyPageRoute = () => {
 	const router = useRouter()
-	const goPage = ({ type}: { type: LinkType}) => {
+	const goPage = ({ type }: { type: LinkType }) => {
 		router[type]({
 			pathname: '/my/page',
 		})

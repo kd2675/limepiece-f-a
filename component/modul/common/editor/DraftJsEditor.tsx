@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react'
 // import { Editor } from 'react-draft-wysiwyg';
 // import {ContentState, convertToRaw, EditorState} from 'draft-js';
 // import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css';

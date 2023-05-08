@@ -21,10 +21,10 @@ const ToastUiReactEditor = () => {
 	useEffect(() => {
 		if (editorRef.current) {
 			let instance = editorRef.current.getInstance()
-			let html = instance.setHTML(getValues('postContent'), true)
-			setEditorRefContent(getValues('postContent'))
+			let html = instance.setHTML(getValues('feedContent'), true)
+			setEditorRefContent(getValues('feedContent'))
 		}
-	}, [watch('postId')])
+	}, [watch('feedId')])
 
 	const onChange = () => {
 		if (editorRef.current) {
@@ -35,7 +35,7 @@ const ToastUiReactEditor = () => {
 	}
 
 	useEffect(() => {
-		setValue('postContent', editorRefContent)
+		setValue('feedContent', editorRefContent)
 	}, [editorRefContent])
 
 	const uploadImage = async (blob: Blob) => {
@@ -60,11 +60,11 @@ const ToastUiReactEditor = () => {
 			return
 		}
 		console.log(res.data)
-		let values = getValues('postPicture')
+		let values = getValues('feedPicture')
 		if (values) {
-			setValue('postPicture', [...values, res.data.fileName])
+			setValue('feedPicture', [...values, res.data.fileName])
 		} else {
-			setValue('postPicture', [res.data.fileName])
+			setValue('feedPicture', [res.data.fileName])
 		}
 
 		return res.data.pathUrl

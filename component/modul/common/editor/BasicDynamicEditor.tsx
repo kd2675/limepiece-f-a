@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { UseFormRegisterReturn } from 'react-hook-form'
-import { PostInsRegisterSchemaType } from '@schema/postIns'
+import { FeedInsRegisterSchemaType } from '@schema/feedIns'
 import BasicLoading from '@component/modul/common/loading/BasicLoading'
 const BasicEditor = dynamic(() => import('@component/modul/common/editor/ToastUiReactEditor'), { ssr: false, loading: () => <BasicLoading /> })
 // const BasicEditor = dynamic(() => import('@component/modul/common/editor/ReactQuillEditor'), { ssr: false, loading: () => <BasicLoading /> })
 
 type PropsType = {
-	register: UseFormRegisterReturn<keyof PostInsRegisterSchemaType>
+	register: UseFormRegisterReturn<keyof FeedInsRegisterSchemaType>
 }
 
 const BasicDynamicEditor = (props: PropsType) => {
