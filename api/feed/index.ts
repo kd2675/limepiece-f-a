@@ -1,10 +1,9 @@
-import axios from '@api/index'
+import axios, { BaseResponseType } from '@api/index'
 import { FeedInsRegisterSchemaType } from '@schema/feedIns'
-import { InsFeedCommentParamType } from '@api/detail'
 import { FeedUpdRegisterSchemaType } from '@schema/feedUpd'
 
 export const selFeedList = async ({ cateSlct, pageNo, pagePerCnt }: SelFeedListParamType) => {
-	return await axios.get<FeedType[]>(`/api/feed/selFeedList/${cateSlct}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`)
+	return await axios.get<BaseResponseType<FeedType[]>>(`/api/feed/selFeedList/${cateSlct}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`)
 }
 
 export const selFeedPicture = async ({ feedId }: { feedId: number }) => {
@@ -12,7 +11,7 @@ export const selFeedPicture = async ({ feedId }: { feedId: number }) => {
 }
 
 export const selFeedLikeCnt = async (feedId: number) => {
-	return await axios.get<number>(`/api/feed/selFeedLikeCnt?feedId=${feedId}`)
+	return await axios.get<BaseResponseType<number>>(`/api/feed/selFeedLikeCnt?feedId=${feedId}`)
 }
 
 export const selFeedCommentCnt = async (feedId: number) => {
@@ -20,7 +19,7 @@ export const selFeedCommentCnt = async (feedId: number) => {
 }
 
 export const selIsInsFeedLike = async (feedId: number) => {
-	return await axios.get<string>(`/api/feed/ctf/selIsInsFeedLike?feedId=${feedId}`)
+	return await axios.get<BaseResponseType<string>>(`/api/feed/ctf/selIsInsFeedLike?feedId=${feedId}`)
 }
 
 export const insFeed = async (data: InsFeedType) => {

@@ -1,6 +1,7 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery, useQuery, UseQueryResult } from '@tanstack/react-query'
 import { selIsInsFeedLike, selFeedList, selFeedCommentCnt, selFeedLikeCnt, selFeedPicture } from 'api/feed'
 import { useInsFeedQuery } from '@query/feed/mutate'
+import { BaseResponseType } from '@api/index'
 
 export const useSelFeedListInfiniteQuery = (cateSlct: number) => {
 	return useInfiniteQuery(
@@ -9,9 +10,9 @@ export const useSelFeedListInfiniteQuery = (cateSlct: number) => {
 			const res = await selFeedList({ cateSlct: cateSlct, pageNo: pageParam, pagePerCnt: 10 })
 			console.log('feedSelect : ', res)
 			return {
-				data: [...res.data],
+				data: [...res.data.data],
 				pageNo: pageParam,
-				isLast: res.data.length < 10,
+				isLast: res.data.data.length < 10,
 			}
 		},
 		{
@@ -45,7 +46,7 @@ export const useSelFeedLikeCntQuery = (feedId: number) => {
 		['selMainLikeCnt', feedId],
 		async () => {
 			const res = await selFeedLikeCnt(feedId)
-			return res.data
+			return res.data.data
 		},
 		{
 			refetchOnWindowFocus: false,
@@ -72,7 +73,7 @@ export const useSelFeedCommentCntQuery = (feedId: number) => {
 	)
 }
 
-export const useSelIsInsFeedLikeQuery = (feedId: number, userId: number | undefined) => {
+export const useSelIsInsFeedLikeQuery = (feedId: number, userId: number | undefined): UseQueryResult<BaseResponseType<string>> => {
 	return useQuery(
 		['selIsInsFeedLike', feedId],
 		async () => {

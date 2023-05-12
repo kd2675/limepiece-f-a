@@ -6,7 +6,7 @@ export const useFeedDetailQuery = (feedId: number) => {
 		['feedDetail', feedId],
 		async () => {
 			const res = await selFeedDetail({ feedId: feedId })
-			return res.data
+			return res.data.data
 		},
 		{
 			refetchOnWindowFocus: false,

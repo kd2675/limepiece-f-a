@@ -1,8 +1,8 @@
-import axios from '@api/index'
+import axios, { BaseResponseType } from '@api/index'
 import { FeedType, SelCommentListType, UserType } from 'api/feed'
 
 export const selFeedDetail = async ({ feedId }: { feedId: number }) => {
-	return await axios.get<FeedType>(`/api/feed/selFeedDetail/${feedId}`)
+	return await axios.get<BaseResponseType<FeedType>>(`/api/feed/selFeedDetail/${feedId}`)
 }
 
 export const selFeedComment = async ({ feedId, pageNo, pagePerCnt }: SelCommentListType) => {

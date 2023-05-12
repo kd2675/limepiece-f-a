@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import { selFeedDetail } from '@api/detail'
 import { selSiteVisitCnt } from '@api/site'
 
 export const useSelSiteVisitCntQuery = () => {

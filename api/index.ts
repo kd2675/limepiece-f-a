@@ -1,6 +1,12 @@
 import axiosLib from 'axios'
 import { tokenRefreshV1, TokenType } from '@api/auth'
 
+export type BaseResponseType<t> = {
+	code: number
+	data: t
+	message: string
+	success: boolean
+}
 export const axios = axiosLib.create({
 	baseURL: `${process.env.NEXT_PUBLIC_API_SERVER_URL}`, // typeof location !== "undefined"
 	// headers: {
