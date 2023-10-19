@@ -1,10 +1,11 @@
 import { setAuthorizationToken } from '@api/index'
-import { call, getContext, put, takeLeading } from '@redux-saga/core/effects'
+import { call, getContext, put, takeLeading, select } from '@redux-saga/core/effects'
 import { insSignUp, InsSignUpParamType, LoginParamType, loginV1, logoutV1, tokenRefreshV1, TokenType, userInfo, UserInfoType } from '@api/auth'
 import { PayloadAction } from '@reduxjs/toolkit'
 import { authActions } from '@redux/reducers/auth'
 import { alertActions } from '@redux/reducers/alert'
 import { NextRouter } from 'next/router'
+import { useSelector } from 'react-redux'
 
 function* signUpSaga(action: PayloadAction<InsSignUpParamType>) {
 	const router: NextRouter = yield getContext('router')
