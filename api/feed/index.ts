@@ -3,39 +3,39 @@ import { FeedInsRegisterSchemaType } from '@schema/feedIns'
 import { FeedUpdRegisterSchemaType } from '@schema/feedUpd'
 
 export const selFeedList = async ({ cateSlct, pageNo, pagePerCnt }: SelFeedListParamType) => {
-	return await axios.get<BaseResponseType<FeedType[]>>(`/api/feed/selFeedList/${cateSlct}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`)
+	return await axios.get<BaseResponseType<FeedType[]>>(`/api/limepiece/feed/selFeedList/${cateSlct}?pageNo=${pageNo}&pagePerCnt=${pagePerCnt}`)
 }
 
 export const selFeedPicture = async ({ feedId }: { feedId: number }) => {
-	return await axios.get(`/api/feed/selFeedPicture?feedId=${feedId}`)
+	return await axios.get(`/api/limepiece/feed/selFeedPicture?feedId=${feedId}`)
 }
 
 export const selFeedLikeCnt = async (feedId: number) => {
-	return await axios.get<BaseResponseType<number>>(`/api/feed/selFeedLikeCnt?feedId=${feedId}`)
+	return await axios.get<BaseResponseType<number>>(`/api/limepiece/feed/selFeedLikeCnt?feedId=${feedId}`)
 }
 
 export const selFeedCommentCnt = async (feedId: number) => {
-	return await axios.get<number>(`/api/feed/selFeedCommentCnt?feedId=${feedId}`)
+	return await axios.get<number>(`/api/limepiece/feed/selFeedCommentCnt?feedId=${feedId}`)
 }
 
 export const selIsInsFeedLike = async (feedId: number) => {
-	return await axios.get<BaseResponseType<string>>(`/api/feed/ctf/selIsInsFeedLike?feedId=${feedId}`)
+	return await axios.get<BaseResponseType<string>>(`/api/limepiece/feed/ctf/selIsInsFeedLike?feedId=${feedId}`)
 }
 
 export const insFeed = async (data: InsFeedType) => {
-	return await axios.post('/api/feed/ctf/insFeed', data)
+	return await axios.post('/api/limepiece/feed/ctf/insFeed', data)
 }
 
 export const insFeedLike = async (data: { feedId: number }) => {
-	return await axios.post('/api/feed/ctf/insFeedLike', data)
+	return await axios.post('/api/limepiece/feed/ctf/insFeedLike', data)
 }
 
 export const updFeed = async (data: UpdFeedType) => {
-	return await axios.post<void>(`/api/feed/ctf/updFeed`, data)
+	return await axios.post<void>(`/api/limepiece/feed/ctf/updFeed`, data)
 }
 
 export const delFeed = async (data: DelFeedType) => {
-	return await axios.post('/api/feed/ctf/delFeed', data)
+	return await axios.post('/api/limepiece/feed/ctf/delFeed', data)
 }
 
 export type FeedType = {
