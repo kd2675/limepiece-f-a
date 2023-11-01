@@ -36,15 +36,15 @@ function App({ Component, ...pageProps }: AppProps) {
 	const router = useRouter()
 	const isToken = store.getState().auth.isToken
 
-	useEffect(() => {
-		if (router.pathname == '/404') {
-			return
-		}
-		if (!isToken) {
-			store.dispatch(authActions.tokenRefresh())
-			console.log('app tokenRefresh')
-		}
-	}, [router.pathname])
+	// useEffect(() => {
+	// 	if (router.pathname == '/404') {
+	// 		return
+	// 	}
+	// 	if (!isToken) {
+	// 		store.dispatch(authActions.tokenRefresh())
+	// 		console.log('app tokenRefresh')
+	// 	}
+	// }, [router.pathname])
 
 	//스크롤 유지
 	// useEffect(() => {
